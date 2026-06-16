@@ -1,0 +1,28 @@
+# ── Project reference files (not for version control) ──────────────────────
+Tentative*syllabus*.pdf
+sl_project_context.md
+dataset_candidates.md
+analysis_proposals.md
+project_master_plan.md
+
+# ── R artifacts ─────────────────────────────────────────────────────────────
+.Rhistory
+.RData
+.Rproj.user/
+*.Rproj
+*.rds
+*.Rds
+
+# ── R Markdown / Quarto ──────────────────────────────────────────────────────
+*_cache/
+*_files/
+*.html          # rendered output (keep .Rmd/.qmd sources)
+
+# ── OS junk ─────────────────────────────────────────────────────────────────
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# ── Editor / IDE ─────────────────────────────────────────────────────────────
+.vscode/
+*.code-workspace
