@@ -1,10 +1,7 @@
 # ── Project reference files (not for version control) ──────────────────────
-Tentative*syllabus*.pdf
-sl_project_context.md
-dataset_candidates.md
-analysis_proposals.md
-project_master_plan.md
-code_output_for_report1.txt
+Reports/code_output_for_report1.txt
+Reports/code_output_for_report2.txt
+Plan\ Phase/
 
 # ── R artifacts ─────────────────────────────────────────────────────────────
 .Rhistory

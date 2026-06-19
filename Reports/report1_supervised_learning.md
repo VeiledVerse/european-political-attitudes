@@ -9,6 +9,7 @@ header-includes:
   - \makeatletter
   - \def\fps@figure{H}
   - \makeatother
+  - \usepackage{needspace}
 ---
 
 \begin{center}
@@ -22,17 +23,17 @@ header-includes:
 
 ## Abstract
 
-This report applies supervised classification methods to predict which European respondents hold restrictive immigration attitudes, using data from the European Social Survey Round 11 (ESS R11), collected across 30 countries in 2023/24. The binary outcome — *restrictionist* vs. *permissive* — is derived from a composite of three items measuring preferred immigration levels. Four models are estimated in sequence: logistic regression (with and without country fixed effects), Linear Discriminant Analysis (LDA), Random Forest, and Gradient Boosting (GBM). The central finding is that country of residence is by far the strongest single predictor of restrictionism, contributing an AUC gain of 5% over individual-level predictors alone. Among individual-level factors, EU attachment, left-right political position, and education level drive the largest effects. The best-performing model, GBM, achieves an AUC of 80.5%, confirmed by 10-fold cross-validation (mean AUC = 0.802, 95% CI: [0.781, 0.823]).
+This report applies supervised classification methods to predict which European respondents hold restrictive immigration attitudes, using data from the European Social Survey Round 11 (ESS R11), collected across 30 countries in 2023/24. The binary outcome — *restrictionist* vs. *permissive* — is derived from three items measuring preferred immigration levels. Four models are estimated in sequence: logistic regression (with and without country fixed effects), Linear Discriminant Analysis (LDA), Random Forest, and Gradient Boosting (GBM). The central finding is that country of residence is by far the strongest single predictor of restrictionism, contributing an AUC gain of 5% over individual-level predictors alone. Among individual-level factors, EU attachment, left-right political position, and education level drive the largest effects. The best-performing model, GBM, achieves an AUC of 80.5%, confirmed by 10-fold cross-validation (mean AUC = 0.802, 95% CI: [0.781, 0.823]).
 
 ---
 
 ## 1. Problem Statement and Dataset Description
 
-Immigration policy is among the most contested political issues in contemporary Europe. Yet survey data consistently show that attitudes toward immigration vary enormously — both across countries and across individuals within the same country. The core question this report addresses is:
+Immigration policy is among the most contested political issues in contemporary Europe, yet attitudes toward immigration vary enormously — across countries and across individuals within the same country. The core question this report addresses is:
 
 > **Can we predict who holds restrictive immigration attitudes from their socioeconomic profile, political values, and national context — and how much does the country someone lives in explain this variation?**
 
-This is not a trivial question. If country of residence explains most of the variance, then immigration attitudes are primarily a structural phenomenon — shaped by national context, institutional settings, and political culture — and individual-level predictors tell only part of the story. If individual characteristics dominate, then restrictionism is better understood as a function of personal traits, values, and economic circumstances.
+Whether individual traits or national context dominate this variation has direct implications for how immigration attitudes are theorised and measured.
 
 ### Dataset
 
@@ -83,42 +84,42 @@ These were averaged into a composite restrictionism score. The binary target was
 
 The most immediate finding from the data requires no modelling at all. Figure 1 ranks all 30 countries by the share of respondents classified as restrictionist.
 
-![Figure 1 — Immigration Restrictionism Rate by Country](Plots/supervised_p1_country_rates.png)
+![Figure 1 — Immigration Restrictionism Rate by Country](../Plots/supervised_p1_country_rates.png)
 *Figure 1. Each bar shows the proportion of respondents in that country classified as restrictionist (composite score above median). The dashed line marks the 50% threshold. Countries are ordered from most permissive (Sweden, 14.6%) to most restrictive (Hungary, 89.6%). ESS Round 11, N = 37,318 complete cases.*
 
 The range is striking. Sweden and Norway sit below 20%; Hungary and Cyprus exceed 80%. Italy, the reference country for this analysis, sits at 47.3% — slightly below the European average, meaningfully more permissive than Hungary, Slovakia, and Greece, but more restrictive than Germany, France, and the Nordic countries. This cross-national heterogeneity is the visual premise for the entire modelling strategy: any model that ignores country of residence is missing the most powerful structuring variable in the data.
 
 The country ordering does not perfectly reproduce the standard East–West political geography. Finland (49.9%) and Austria (62.4%) are more restrictive than Portugal (43.1%) or Croatia (44.5%), and Israel (70.3%) sits higher than most Eastern European countries in the sample. These deviations from naive geographic expectations are precisely what makes the formal modelling interesting.
 
-\newpage
+\needspace{20\baselineskip}
 
 #### 3.1.2 Restrictionism Rate by Education Level
 
 Figure 2 shows how restrictionism varies across the seven levels of the harmonised ES-ISCED education scale.
 
-![Figure 2 — Restrictionism Rate by Education Level](Plots/supervised_p2_education_rates.png)
+![Figure 2 — Restrictionism Rate by Education Level](../Plots/supervised_p2_education_rates.png)
 *Figure 2. Bars show the restrictionism rate at each level of the ES-ISCED scale, from below lower-secondary (level 1) to postgraduate (level 7). Sample sizes are annotated above each bar. ESS Round 11, N = 37,318.*
 
 The gradient is monotonic and steep. Respondents with below-lower-secondary education show a restrictionism rate around 65–70%, while those with postgraduate qualifications are below 35%. This is not a ceiling effect or artefact of small samples — each education category contains thousands of respondents. The relationship survives controls for country (see Section 3.2), confirming that education is an individual-level predictor in its own right, not simply a proxy for living in a more educated, more permissive country.
 
-\newpage
+\needspace{20\baselineskip}
 
 #### 3.1.3 Restrictionism Rate by Left–Right Self-Placement
 
 Figure 3 plots the restrictionism rate across the 0–10 left-right scale.
 
-![Figure 3 — Restrictionism Rate by Left-Right Political Self-Placement](Plots/supervised_p3_leftright_rates.png)
+![Figure 3 — Restrictionism Rate by Left-Right Political Self-Placement](../Plots/supervised_p3_leftright_rates.png)
 *Figure 3. Each point represents all respondents at that value of the left-right self-placement scale. Point size encodes the number of respondents. The shaded band shows a LOESS smooth with 95% confidence interval. Note: 14.9% of respondents did not answer this item and are excluded. ESS Round 11.*
 
 While the overall relationship is positive and strong, the plot reveals fascinating non-monotonicities at both extremes of the political spectrum. At the far left (scale value 0), the restrictionism rate is unexpectedly high at approximately 42%, which is significantly higher than the rates for moderate-left respondents at value 2 (32%) and value 3 (33%). This U-shaped pattern at the left end indicates that radical-left self-placement is associated with higher restrictionist attitudes than center-left positions, likely reflecting concerns about labor market protection or welfare chauvinism. From value 3 onwards, restrictionism rises monotonically and steeply, peaking at value 9 at just over 70%. Interestingly, at the extreme right (value 10), the rate dips slightly to around 68%, suggesting a saturation effect or a slight divergence in attitudes among the most extreme right-wing respondents, although it remains far higher than the sample average. The LOESS smooth captures this overall non-linear, S-shaped progression, highlighting that the relationship is steepest in the transition from the center-left to the center-right.
 
-\newpage
+\needspace{20\baselineskip}
 
 #### 3.1.4 Missing Data
 
 Figure 4 maps the share of missing observations per predictor before listwise deletion.
 
-![Figure 4 — Missing Data by Predictor Variable](Plots/supervised_p4_missingness.png)
+![Figure 4 — Missing Data by Predictor Variable](../Plots/supervised_p4_missingness.png)
 *Figure 4. Percentage of all 50,116 respondents with missing values on each predictor, after ESS-specific refusal and don't-know codes are recoded to NA. Variables with zero missingness are omitted. ESS Round 11.*
 
 Left-right scale (`lrscale`) has the highest missingness at 14.9%, followed by EU unification support (`euftf`) at 7.6%. Missingness is non-negligible but not catastrophic: after listwise deletion across all predictors simultaneously, 37,318 respondents (74.5%) remain, with class balance essentially unchanged. Imputation was not applied here; the omission is defensible given the large retained sample, and listwise deletion is conservative — it biases results toward the null if missing values are non-random in ways that correlate with outcome.
@@ -142,7 +143,7 @@ Both models were estimated on 80% of the data (N = 29,856 training observations)
 
 Figure 5 plots both ROC curves.
 
-![Figure 5 — ROC Curves: Logistic Regression With and Without Country Fixed Effects](Plots/supervised_p5_roc_logistic_comparison.png)
+![Figure 5 — ROC Curves: Logistic Regression With and Without Country Fixed Effects](../Plots/supervised_p5_roc_logistic_comparison.png)
 *Figure 5. ROC curves for Logistic A (no country, blue) and Logistic B (with country, red). The dashed diagonal represents a random classifier. AUCs are shown in the legend. ESS Round 11 test set, N = 7,462.*
 
 An AUC of 0.730 is already solid discrimination for a social survey dataset — the model without country correctly ranks a randomly chosen restrictionist above a randomly chosen permissive respondent 73% of the time. Adding country raises this to 78.4%. The 5.4-percentage-point AUC gain is the direct empirical answer to the research question: **a substantial share of the predictable variance in immigration attitudes is explained not by who the respondent is, but by where they live.** At the same time, the individual-level model is far from random, confirming that personal characteristics independently predict attitudes.
@@ -240,7 +241,7 @@ The Random Forest was trained with 500 trees and the default `mtry = floor(sqrt(
 
 Variable importance is measured by Mean Decrease in Accuracy (MDA): how much the model's accuracy drops when a given variable's values are randomly permuted in the OOB samples. A large drop indicates that the variable carries real information the model relies on.
 
-![Figure 6 — Variable Importance: Random Forest (Mean Decrease Accuracy)](Plots/supervised_p6_varImportance_rf.png)
+![Figure 6 — Variable Importance: Random Forest (Mean Decrease Accuracy)](../Plots/supervised_p6_varImportance_rf.png)
 *Figure 6. Random Forest variable importance measured by Mean Decrease in Accuracy. Each point shows how much model accuracy drops when that variable is permuted out-of-bag. ESS Round 11 training set, N = 29,856.*
 
 `cntry` has an MDA of 168.8 — more than twice the importance of the next variable (`euftf` at 88.0, `lrscale` at 71.3). The dominance of the country variable confirms the logistic regression result through a completely different, non-parametric methodology: **country is not just statistically associated with restrictionism — it is the most informative predictor by a wide margin.** Beyond country, education (`eisced`, 46.6), political trust (`trstplt`, 44.8), and age (`agea`, 43.9) follow, with a relatively flat importance distribution beyond the top five.
@@ -253,12 +254,12 @@ The Random Forest OOB confusion matrix shows that class errors are reasonably sy
 
 The GBM was trained with a Bernoulli distribution (binary outcome), using 1,000 trees, interaction depth of 4, a learning rate of 0.05, and 5-fold internal cross-validation to select the optimal number of trees. CV selected **978 trees** as optimal. The test set AUC is **0.805**, the best of the four models.
 
-![Figure 7 — Variable Importance: GBM (Relative Influence)](Plots/supervised_p7_varImportance_gbm.png)
+![Figure 7 — Variable Importance: GBM (Relative Influence)](../Plots/supervised_p7_varImportance_gbm.png)
 *Figure 7. GBM variable importance measured by relative influence (%), computed across all 978 optimal boosting iterations. ESS Round 11 training set, N = 29,856.*
 
 The GBM importance plot reinforces the Random Forest findings with striking consistency. `cntry` accounts for **54.5%** of total relative influence — more than half of all predictive information comes from knowing which country the respondent lives in. The second predictor, `euftf`, contributes 11.3%, and `lrscale` contributes 7.6%. Age (`agea`, 4.9%) and education (`eisced`, 4.4%) follow. All remaining variables contribute less than 3% individually.
 
-The redundancy across methods is analytically useful: three very different algorithms — a parametric linear model, a non-parametric ensemble averaging model, and a sequential boosting algorithm — all agree on the ranking of the most important predictors. This convergence makes the findings robust to any particular modelling assumption.
+Three methodologically independent algorithms agree on the predictor ranking, making the finding robust to modelling assumptions.
 
 #### Full Model Comparison
 
@@ -344,7 +345,7 @@ This analysis applied four supervised classification methods to predict immigrat
 
 **Finding 5 — The GBM achieves AUC = 0.805, and the result is robust.** The alternative impact-battery target yields AUC = 0.823 under the same model specification. Ten-fold cross-validation produces a mean AUC of 0.802 (95% CI: [0.781, 0.823]), confirming that the predictive structure is stable and does not depend on the train/test partition or the precise operationalisation of the outcome.
 
-Taken together, the analysis demonstrates that immigration restrictionism in Europe is a dual phenomenon: shaped by powerful cross-national structural forces that individual predictors cannot displace, and meaningfully predicted — even within countries — by a respondent's political values, education, and EU attachment. The model that best discriminates restrictionists from permissive respondents is one that knows both who the respondent is and where they live.
+Taken together, the analysis demonstrates that immigration restrictionism in Europe is a dual phenomenon: shaped by powerful cross-national structural forces that individual predictors cannot displace, and meaningfully predicted — even within countries — by a respondent's political values, education, and EU attachment. Restrictionism is both structural and individual — to predict it well, you need to know both who the respondent is and where they live.
 
 ---
 

@@ -20,8 +20,11 @@ library(pROC)          # ROC curves and AUC
 # Resolve conflict: randomForest overrides ggplot2's margin
 margin <- ggplot2::margin
 
-# Set working directory to project root (adjust path if needed, or open via .Rproj)
-setwd("d:/University/Master's Degree/University of Milan/1st Year/Machine Learning & Statistical Learning/Statistical Learning Module/Project")
+# Set working directory to project root (works if run from root or from Code/ folder)
+if (basename(getwd()) == "Code") {
+  setwd("..")
+}
+
 
 # Prevent Rplots.pdf creation in non-interactive sessions
 pdf(NULL)
