@@ -19,6 +19,7 @@ library(pROC)          # ROC curves and AUC
 
 # Resolve conflict: randomForest overrides ggplot2's margin
 margin <- ggplot2::margin
+
 # Set working directory to project root (adjust path if needed, or open via .Rproj)
 setwd("d:/University/Master's Degree/University of Milan/1st Year/Machine Learning & Statistical Learning/Statistical Learning Module/Project")
 
@@ -183,18 +184,6 @@ missingness <- sort(colSums(is.na(df[, model_vars])), decreasing = TRUE)
 print(missingness[missingness > 0])
 
 
-# ── STEP 3: Exploratory Data Analysis (EDA) ──────────────────────────────────
-#
-# Goal: Plots that tell the story before modelling.
-# All plots saved to a /Plots folder in the project root.
-
-dir.create("Plots", showWarnings = FALSE)
-
-# Work from df_model (complete cases only)
-# Temporary numeric helper for computing group means
-df_model$restrictionist_numeric <- as.numeric(as.character(df_model$restrictionist))
-
-
 # ── Shared palette & theme (define ONCE here, used by all plots) ──────────────
 CLR_LO <- "#74add1"   # muted blue  (low importance)
 CLR_HI <- "#d73027"   # red-orange  (high importance)
@@ -216,6 +205,18 @@ theme_report <- function(base_size = 12) {
       axis.title.y     = element_text(margin = margin(r = 8))
     )
 }
+
+
+# ── STEP 3: Exploratory Data Analysis (EDA) ──────────────────────────────────
+#
+# Goal: Plots that tell the story before modelling.
+# All plots saved to a /Plots folder in the project root.
+
+dir.create("Plots", showWarnings = FALSE)
+
+# Work from df_model (complete cases only)
+# Temporary numeric helper for computing group means
+df_model$restrictionist_numeric <- as.numeric(as.character(df_model$restrictionist))
 
 
 # ── PLOT 1: Restrictionism rate by country ────────────────────────────────────
