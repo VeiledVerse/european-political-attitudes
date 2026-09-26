@@ -1,7 +1,7 @@
 # ── Project reference files (not for version control) ──────────────────────
 Reports/code_output_for_report1.txt
 Reports/code_output_for_report2.txt
-Plan\ Phase/
+Plan Phase/
 
 # ── R artifacts ─────────────────────────────────────────────────────────────
 .Rhistory
@@ -14,7 +14,8 @@ Plan\ Phase/
 # ── R Markdown / Quarto ──────────────────────────────────────────────────────
 *_cache/
 *_files/
-*.html          # rendered output (keep .Rmd/.qmd sources)
+# Rendered output (keep the .Rmd/.qmd sources)
+*.html
 
 # ── OS junk ─────────────────────────────────────────────────────────────────
 .DS_Store
