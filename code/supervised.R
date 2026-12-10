@@ -20,8 +20,8 @@ library(pROC)          # ROC curves and AUC
 # Resolve conflict: randomForest overrides ggplot2's margin
 margin <- ggplot2::margin
 
-# Set working directory to project root (works if run from root or from Code/ folder)
-if (basename(getwd()) == "Code") {
+# Set working directory to project root (works if run from root or from code/ folder)
+if (basename(getwd()) == "code") {
   setwd("..")
 }
 
@@ -30,7 +30,7 @@ if (basename(getwd()) == "Code") {
 pdf(NULL)
 
 # Load the dataset
-ess_raw_50k <- read.csv("Dataset/ESS11e04_1.csv")
+ess_raw_50k <- read.csv("data/ESS11e04_1.csv")
 
 # Confirm load
 cat("Raw Dimensions:", dim(ess_raw_50k), "\n")          # Expect 50116 rows × 691 columns
@@ -215,7 +215,7 @@ theme_report <- function(base_size = 12) {
 # Goal: Plots that tell the story before modelling.
 # All plots saved to a /Plots folder in the project root.
 
-dir.create("Plots", showWarnings = FALSE)
+dir.create("figures", showWarnings = FALSE)
 
 # Work from df_model (complete cases only)
 # Temporary numeric helper for computing group means
@@ -250,7 +250,7 @@ p1 <- ggplot(country_restrictionism_rates, aes(x = cntry, y = rate, fill = rate)
     panel.grid.major.x = element_blank()
   )
 
-ggsave("Plots/supervised_p1_country_rates.png", p1, width = 10, height = 5.5, dpi = 200, bg = "white")
+ggsave("figures/supervised-p1-country-rates.png", p1, width = 10, height = 5.5, dpi = 200, bg = "white")
 print(p1)
 
 cat("\n── Restrictionism rate by country (low to high) ──\n")
@@ -291,7 +291,7 @@ p2 <- ggplot(education_restrictionism_rates, aes(x = factor(eisced), y = rate, f
   theme_report() +
   theme(panel.grid.major.x = element_blank())
 
-ggsave("Plots/supervised_p2_education_rates.png", p2, width = 8, height = 5.5, dpi = 200, bg = "white")
+ggsave("figures/supervised-p2-education-rates.png", p2, width = 8, height = 5.5, dpi = 200, bg = "white")
 print(p2)
 
 
@@ -320,7 +320,7 @@ p3 <- ggplot(leftright_restrictionism_rates, aes(x = lrscale, y = rate)) +
   theme_report() +
   theme(legend.position = "right")
 
-ggsave("Plots/supervised_p3_leftright_rates.png", p3, width = 8, height = 5, dpi = 200, bg = "white")
+ggsave("figures/supervised-p3-leftright-rates.png", p3, width = 8, height = 5, dpi = 200, bg = "white")
 print(p3)
 
 
@@ -352,7 +352,7 @@ p4 <- ggplot(missingness_df, aes(x = pct, y = variable, fill = pct)) +
   theme_report() +
   theme(panel.grid.major.y = element_blank())
 
-ggsave("Plots/supervised_p4_missingness.png", p4, width = 7, height = 5, dpi = 200, bg = "white")
+ggsave("figures/supervised-p4-missingness.png", p4, width = 7, height = 5, dpi = 200, bg = "white")
 print(p4)
 
 cat("\nEDA complete - 4 plots saved to /Plots\n")
@@ -487,7 +487,7 @@ p5 <- ggplot(roc_df, aes(x = fpr, y = tpr, colour = model)) +
     legend.key.width  = unit(1.5, "cm")
   )
 
-ggsave("Plots/supervised_p5_roc_logistic_comparison.png", p5,
+ggsave("figures/supervised-p5-roc-logistic-comparison.png", p5,
        width = 7, height = 7, dpi = 200, bg = "white")
 print(p5)
 
@@ -598,7 +598,7 @@ p6 <- ggplot(rf_plot_df, aes(x = MeanDecreaseAccuracy, y = variable)) +
   ) +
   theme_report()
 
-ggsave("Plots/supervised_p6_varImportance_rf.png", p6,
+ggsave("figures/supervised-p6-var-importance-rf.png", p6,
        width = 8, height = 6.5, dpi = 200, bg = "white")
 print(p6)
 
@@ -663,7 +663,7 @@ p7 <- ggplot(gbm_plot_df, aes(x = rel.inf, y = var, fill = rel.inf)) +
   ) +
   theme_report()
 
-ggsave("Plots/supervised_p7_varImportance_gbm.png", p7,
+ggsave("figures/supervised-p7-var-importance-gbm.png", p7,
        width = 8, height = 6, dpi = 200, bg = "white")
 print(p7)
 

@@ -84,7 +84,7 @@ These were averaged into a composite restrictionism score. The binary target was
 
 The most immediate finding from the data requires no modelling at all. Figure 1 ranks all 30 countries by the share of respondents classified as restrictionist.
 
-![Figure 1 — Immigration Restrictionism Rate by Country](../Plots/supervised_p1_country_rates.png)
+![Figure 1 — Immigration Restrictionism Rate by Country](../figures/supervised-p1-country-rates.png)
 *Figure 1. Each bar shows the proportion of respondents in that country classified as restrictionist (composite score above median). The dashed line marks the 50% threshold. Countries are ordered from most permissive (Sweden, 14.6%) to most restrictive (Hungary, 89.6%). ESS Round 11, N = 37,318 complete cases.*
 
 The range is striking. Sweden and Norway sit below 20%; Hungary and Cyprus exceed 80%. Italy, the reference country for this analysis, sits at 47.3% — slightly below the European average, meaningfully more permissive than Hungary, Slovakia, and Greece, but more restrictive than Germany, France, and the Nordic countries. This cross-national heterogeneity is the visual premise for the entire modelling strategy: any model that ignores country of residence is missing the most powerful structuring variable in the data.
@@ -97,7 +97,7 @@ The country ordering does not perfectly reproduce the standard East–West polit
 
 Figure 2 shows how restrictionism varies across the seven levels of the harmonised ES-ISCED education scale.
 
-![Figure 2 — Restrictionism Rate by Education Level](../Plots/supervised_p2_education_rates.png)
+![Figure 2 — Restrictionism Rate by Education Level](../figures/supervised-p2-education-rates.png)
 *Figure 2. Bars show the restrictionism rate at each level of the ES-ISCED scale, from below lower-secondary (level 1) to postgraduate (level 7). Sample sizes are annotated above each bar. ESS Round 11, N = 37,318.*
 
 The gradient is monotonic and steep. Respondents with below-lower-secondary education show a restrictionism rate around 65–70%, while those with postgraduate qualifications are below 35%. This is not a ceiling effect or artefact of small samples — each education category contains thousands of respondents. The relationship survives controls for country (see Section 3.2), confirming that education is an individual-level predictor in its own right, not simply a proxy for living in a more educated, more permissive country.
@@ -108,7 +108,7 @@ The gradient is monotonic and steep. Respondents with below-lower-secondary educ
 
 Figure 3 plots the restrictionism rate across the 0–10 left-right scale.
 
-![Figure 3 — Restrictionism Rate by Left-Right Political Self-Placement](../Plots/supervised_p3_leftright_rates.png)
+![Figure 3 — Restrictionism Rate by Left-Right Political Self-Placement](../figures/supervised-p3-leftright-rates.png)
 *Figure 3. Each point represents all respondents at that value of the left-right self-placement scale. Point size encodes the number of respondents. The shaded band shows a LOESS smooth with 95% confidence interval. Note: 14.9% of respondents did not answer this item and are excluded. ESS Round 11.*
 
 While the overall relationship is positive and strong, the plot reveals fascinating non-monotonicities at both extremes of the political spectrum. At the far left (scale value 0), the restrictionism rate is unexpectedly high at approximately 42%, which is significantly higher than the rates for moderate-left respondents at value 2 (32%) and value 3 (33%). This U-shaped pattern at the left end indicates that radical-left self-placement is associated with higher restrictionist attitudes than center-left positions, likely reflecting concerns about labor market protection or welfare chauvinism. From value 3 onwards, restrictionism rises monotonically and steeply, peaking at value 9 at just over 70%. Interestingly, at the extreme right (value 10), the rate dips slightly to around 68%, suggesting a saturation effect or a slight divergence in attitudes among the most extreme right-wing respondents, although it remains far higher than the sample average. The LOESS smooth captures this overall non-linear, S-shaped progression, highlighting that the relationship is steepest in the transition from the center-left to the center-right.
@@ -119,7 +119,7 @@ While the overall relationship is positive and strong, the plot reveals fascinat
 
 Figure 4 maps the share of missing observations per predictor before listwise deletion.
 
-![Figure 4 — Missing Data by Predictor Variable](../Plots/supervised_p4_missingness.png)
+![Figure 4 — Missing Data by Predictor Variable](../figures/supervised-p4-missingness.png)
 *Figure 4. Percentage of all 50,116 respondents with missing values on each predictor, after ESS-specific refusal and don't-know codes are recoded to NA. Variables with zero missingness are omitted. ESS Round 11.*
 
 Left-right scale (`lrscale`) has the highest missingness at 14.9%, followed by EU unification support (`euftf`) at 7.6%. Missingness is non-negligible but not catastrophic: after listwise deletion across all predictors simultaneously, 37,318 respondents (74.5%) remain, with class balance essentially unchanged. Imputation was not applied here; the omission is defensible given the large retained sample, and listwise deletion is conservative — it biases results toward the null if missing values are non-random in ways that correlate with outcome.
@@ -143,7 +143,7 @@ Both models were estimated on 80% of the data (N = 29,856 training observations)
 
 Figure 5 plots both ROC curves.
 
-![Figure 5 — ROC Curves: Logistic Regression With and Without Country Fixed Effects](../Plots/supervised_p5_roc_logistic_comparison.png)
+![Figure 5 — ROC Curves: Logistic Regression With and Without Country Fixed Effects](../figures/supervised-p5-roc-logistic-comparison.png)
 *Figure 5. ROC curves for Logistic A (no country, blue) and Logistic B (with country, red). The dashed diagonal represents a random classifier. AUCs are shown in the legend. ESS Round 11 test set, N = 7,462.*
 
 An AUC of 0.730 is already solid discrimination for a social survey dataset — the model without country correctly ranks a randomly chosen restrictionist above a randomly chosen permissive respondent 73% of the time. Adding country raises this to 78.4%. The 5.4-percentage-point AUC gain is the direct empirical answer to the research question: **a substantial share of the predictable variance in immigration attitudes is explained not by who the respondent is, but by where they live.** At the same time, the individual-level model is far from random, confirming that personal characteristics independently predict attitudes.
@@ -241,7 +241,7 @@ The Random Forest was trained with 500 trees and the default `mtry = floor(sqrt(
 
 Variable importance is measured by Mean Decrease in Accuracy (MDA): how much the model's accuracy drops when a given variable's values are randomly permuted in the OOB samples. A large drop indicates that the variable carries real information the model relies on.
 
-![Figure 6 — Variable Importance: Random Forest (Mean Decrease Accuracy)](../Plots/supervised_p6_varImportance_rf.png)
+![Figure 6 — Variable Importance: Random Forest (Mean Decrease Accuracy)](../figures/supervised-p6-var-importance-rf.png)
 *Figure 6. Random Forest variable importance measured by Mean Decrease in Accuracy. Each point shows how much model accuracy drops when that variable is permuted out-of-bag. ESS Round 11 training set, N = 29,856.*
 
 `cntry` has an MDA of 168.8 — more than twice the importance of the next variable (`euftf` at 88.0, `lrscale` at 71.3). The dominance of the country variable confirms the logistic regression result through a completely different, non-parametric methodology: **country is not just statistically associated with restrictionism — it is the most informative predictor by a wide margin.** Beyond country, education (`eisced`, 46.6), political trust (`trstplt`, 44.8), and age (`agea`, 43.9) follow, with a relatively flat importance distribution beyond the top five.
@@ -254,7 +254,7 @@ The Random Forest OOB confusion matrix shows that class errors are reasonably sy
 
 The GBM was trained with a Bernoulli distribution (binary outcome), using 1,000 trees, interaction depth of 4, a learning rate of 0.05, and 5-fold internal cross-validation to select the optimal number of trees. CV selected **978 trees** as optimal. The test set AUC is **0.805**, the best of the four models.
 
-![Figure 7 — Variable Importance: GBM (Relative Influence)](../Plots/supervised_p7_varImportance_gbm.png)
+![Figure 7 — Variable Importance: GBM (Relative Influence)](../figures/supervised-p7-var-importance-gbm.png)
 *Figure 7. GBM variable importance measured by relative influence (%), computed across all 978 optimal boosting iterations. ESS Round 11 training set, N = 29,856.*
 
 The GBM importance plot reinforces the Random Forest findings with striking consistency. `cntry` accounts for **54.5%** of total relative influence — more than half of all predictive information comes from knowing which country the respondent lives in. The second predictor, `euftf`, contributes 11.3%, and `lrscale` contributes 7.6%. Age (`agea`, 4.9%) and education (`eisced`, 4.4%) follow. All remaining variables contribute less than 3% individually.
@@ -382,7 +382,7 @@ setwd("d:/University/Master's Degree/University of Milan/1st Year/Machine Learni
 pdf(NULL)
 
 # Load the dataset
-ess_raw_50k <- read.csv("Dataset/ESS11e04_1.csv")
+ess_raw_50k <- read.csv("data/ESS11e04_1.csv")
 
 # Confirm load
 cat("Raw Dimensions:", dim(ess_raw_50k), "\n")          # Expect 50116 rows × 691 columns
@@ -544,7 +544,7 @@ print(missingness[missingness > 0])
 # Goal: Plots that tell the story before modelling.
 # All plots saved to a /Plots folder in the project root.
 
-dir.create("Plots", showWarnings = FALSE)
+dir.create("figures", showWarnings = FALSE)
 
 # Work from df_model (complete cases only)
 # Temporary numeric helper for computing group means
@@ -602,7 +602,7 @@ p1 <- ggplot(country_restrictionism_rates, aes(x = cntry, y = rate, fill = rate)
     panel.grid.major.x = element_blank()
   )
 
-ggsave("Plots/supervised_p1_country_rates.png", p1, width = 10, height = 5.5, dpi = 200, bg = "white")
+ggsave("figures/supervised-p1-country-rates.png", p1, width = 10, height = 5.5, dpi = 200, bg = "white")
 print(p1)
 
 cat("\n── Restrictionism rate by country (low to high) ──\n")
@@ -643,7 +643,7 @@ p2 <- ggplot(education_restrictionism_rates, aes(x = factor(eisced), y = rate, f
   theme_report() +
   theme(panel.grid.major.x = element_blank())
 
-ggsave("Plots/supervised_p2_education_rates.png", p2, width = 8, height = 5.5, dpi = 200, bg = "white")
+ggsave("figures/supervised-p2-education-rates.png", p2, width = 8, height = 5.5, dpi = 200, bg = "white")
 print(p2)
 
 
@@ -672,7 +672,7 @@ p3 <- ggplot(leftright_restrictionism_rates, aes(x = lrscale, y = rate)) +
   theme_report() +
   theme(legend.position = "right")
 
-ggsave("Plots/supervised_p3_leftright_rates.png", p3, width = 8, height = 5, dpi = 200, bg = "white")
+ggsave("figures/supervised-p3-leftright-rates.png", p3, width = 8, height = 5, dpi = 200, bg = "white")
 print(p3)
 
 
@@ -704,7 +704,7 @@ p4 <- ggplot(missingness_df, aes(x = pct, y = variable, fill = pct)) +
   theme_report() +
   theme(panel.grid.major.y = element_blank())
 
-ggsave("Plots/supervised_p4_missingness.png", p4, width = 7, height = 5, dpi = 200, bg = "white")
+ggsave("figures/supervised-p4-missingness.png", p4, width = 7, height = 5, dpi = 200, bg = "white")
 print(p4)
 
 cat("\nEDA complete - 4 plots saved to /Plots\n")
@@ -838,7 +838,7 @@ p5 <- ggplot(roc_df, aes(x = fpr, y = tpr, colour = model)) +
     legend.key.width  = unit(1.5, "cm")
   )
 
-ggsave("Plots/supervised_p5_roc_logistic_comparison.png", p5,
+ggsave("figures/supervised-p5-roc-logistic-comparison.png", p5,
        width = 7, height = 7, dpi = 200, bg = "white")
 print(p5)
 
@@ -948,7 +948,7 @@ p6 <- ggplot(rf_plot_df, aes(x = MeanDecreaseAccuracy, y = variable)) +
   ) +
   theme_report()
 
-ggsave("Plots/supervised_p6_varImportance_rf.png", p6,
+ggsave("figures/supervised-p6-var-importance-rf.png", p6,
        width = 8, height = 6.5, dpi = 200, bg = "white")
 print(p6)
 
@@ -1011,7 +1011,7 @@ p7 <- ggplot(gbm_plot_df, aes(x = rel.inf, y = var, fill = rel.inf)) +
   ) +
   theme_report()
 
-ggsave("Plots/supervised_p7_varImportance_gbm.png", p7,
+ggsave("figures/supervised-p7-var-importance-gbm.png", p7,
        width = 8, height = 6, dpi = 200, bg = "white")
 print(p7)
 

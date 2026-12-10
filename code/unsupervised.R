@@ -16,8 +16,8 @@ library(cluster)      # silhouette scores
 library(ggrepel)      # non-overlapping country labels on biplots
 library(dendextend)   # colored dendrograms
 
-# Set working directory to project root (works if run from root or from Code/ folder)
-if (basename(getwd()) == "Code") {
+# Set working directory to project root (works if run from root or from code/ folder)
+if (basename(getwd()) == "code") {
   setwd("..")
 }
 
@@ -26,7 +26,7 @@ if (basename(getwd()) == "Code") {
 pdf(NULL)
 
 # Load the dataset
-ess_raw_50k <- read.csv("Dataset/ESS11e04_1.csv")
+ess_raw_50k <- read.csv("data/ESS11e04_1.csv")
 
 # Confirm load
 cat("Raw Dimensions:", dim(ess_raw_50k), "\n")          # Expect 50116 rows x 691 columns
@@ -287,9 +287,9 @@ p1 <- ggplot(pca_scree_variance_top10, aes(x = PC)) +
   theme_report() +
   theme(panel.grid.major.x = element_blank())
 
-ggsave("Plots/unsupervised_p1_scree.png", p1, width = 8, height = 5, dpi = 200, bg = "white")
+ggsave("figures/unsupervised-p1-scree.png", p1, width = 8, height = 5, dpi = 200, bg = "white")
 print(p1)
-cat("\nScree plot saved -> Plots/unsupervised_p1_scree.png\n")
+cat("\nScree plot saved -> figures/unsupervised-p1-scree.png\n")
 
 
 # ── PLOT 2: PC Score Plot (countries in PC1-PC2 space, labelled) ──────────────
@@ -325,9 +325,9 @@ p2 <- ggplot(pca_country_scores_df, aes(x = PC1, y = PC2, label = cntry)) +
   ) +
   theme_report()
 
-ggsave("Plots/unsupervised_p2_pca_scores.png", p2, width = 9, height = 7, dpi = 200, bg = "white")
+ggsave("figures/unsupervised-p2-pca-scores.png", p2, width = 9, height = 7, dpi = 200, bg = "white")
 print(p2)
-cat("Score plot saved -> Plots/unsupervised_p2_pca_scores.png\n")
+cat("Score plot saved -> figures/unsupervised-p2-pca-scores.png\n")
 
 
 # ── PLOT 3: Loading Plot (variable contributions to PC1 and PC2) ──────────────
@@ -398,9 +398,9 @@ p3 <- ggplot(pca_loadings_plot_df, aes(x = PC1, y = PC2, colour = block)) +
   theme_report() +
   theme(legend.position = "right")
 
-ggsave("Plots/unsupervised_p3_loadings.png", p3, width = 9, height = 7, dpi = 200, bg = "white")
+ggsave("figures/unsupervised-p3-loadings.png", p3, width = 9, height = 7, dpi = 200, bg = "white")
 print(p3)
-cat("Loading plot saved -> Plots/unsupervised_p3_loadings.png\n")
+cat("Loading plot saved -> figures/unsupervised-p3-loadings.png\n")
 
 
 # ── STEP 4: K-Means Clustering on PC Scores ──────────────────────────────────
@@ -444,9 +444,9 @@ p4 <- ggplot(kmeans_elbow_evaluation_df, aes(x = k, y = wss)) +
   theme_report() +
   theme(panel.grid.major.x = element_blank())
 
-ggsave("Plots/unsupervised_p4_elbow.png", p4, width = 7, height = 5, dpi = 200, bg = "white")
+ggsave("figures/unsupervised-p4-elbow.png", p4, width = 7, height = 5, dpi = 200, bg = "white")
 print(p4)
-cat("Elbow plot saved -> Plots/unsupervised_p4_elbow.png\n")
+cat("Elbow plot saved -> figures/unsupervised-p4-elbow.png\n")
 
 
 # ── PLOT 5: Silhouette scores ─────────────────────────────────────────────────
@@ -477,9 +477,9 @@ p5 <- ggplot(kmeans_silhouette_evaluation_df, aes(x = k, y = avg_silhouette)) +
   theme_report() +
   theme(panel.grid.major.x = element_blank())
 
-ggsave("Plots/unsupervised_p5_silhouette.png", p5, width = 7, height = 5, dpi = 200, bg = "white")
+ggsave("figures/unsupervised-p5-silhouette.png", p5, width = 7, height = 5, dpi = 200, bg = "white")
 print(p5)
-cat("Silhouette plot saved -> Plots/unsupervised_p5_silhouette.png\n")
+cat("Silhouette plot saved -> figures/unsupervised-p5-silhouette.png\n")
 
 
 # ── Select optimal k and fit final K-Means ────────────────────────────────────
@@ -571,10 +571,10 @@ p6 <- ggplot(pca_country_scores_df, aes(x = PC1, y = PC2, colour = km_cluster, l
   theme_report() +
   theme(legend.position = "right")
 
-ggsave("Plots/unsupervised_p6_kmeans_biplot.png", p6,
+ggsave("figures/unsupervised-p6-kmeans-biplot.png", p6,
        width = 9, height = 7, dpi = 200, bg = "white")
 print(p6)
-cat("K-Means biplot saved -> Plots/unsupervised_p6_kmeans_biplot.png\n")
+cat("K-Means biplot saved -> figures/unsupervised-p6-kmeans-biplot.png\n")
 
 
 # ── STEP 5: Hierarchical Clustering ──────────────────────────────────────────
@@ -673,10 +673,10 @@ p7 <- fviz_dend(
     panel.grid.major.x = element_blank()
   )
 
-ggsave("Plots/unsupervised_p7_dendrogram.png", p7,
+ggsave("figures/unsupervised-p7-dendrogram.png", p7,
        width = 12, height = 7, dpi = 200, bg = "white")
 print(p7)
-cat("Dendrogram saved -> Plots/unsupervised_p7_dendrogram.png\n")
+cat("Dendrogram saved -> figures/unsupervised-p7-dendrogram.png\n")
 
 
 # ── STEP 6: Cluster Characterization ─────────────────────────────────────────
@@ -779,11 +779,11 @@ p8 <- ggplot(cluster_standardized_means_long, aes(x = km_cluster, y = variable, 
     axis.text.y      = element_text(size = 10)
   )
 
-ggsave("Plots/unsupervised_p8_profile_heatmap.png", p8,
+ggsave("figures/unsupervised-p8-profile-heatmap.png", p8,
        width = 7, height = 8, dpi = 200, bg = "white")
 print(p8)
 
-cat("Profile heatmap saved -> Plots/unsupervised_p8_profile_heatmap.png\n")
+cat("Profile heatmap saved -> figures/unsupervised-p8-profile-heatmap.png\n")
 
 
 # ── PLOT 9: Full Biplot (PCA arrows + country points colored by K-Means) ────
@@ -852,10 +852,10 @@ p9 <- ggplot() +
   theme_report() +
   theme(legend.position = "right")
 
-ggsave("Plots/unsupervised_p9_biplot.png", p9,
+ggsave("figures/unsupervised-p9-biplot.png", p9,
        width = 11, height = 8.5, dpi = 200, bg = "white")
 print(p9)
-cat("Full biplot saved -> Plots/unsupervised_p9_biplot.png\n")
+cat("Full biplot saved -> figures/unsupervised-p9-biplot.png\n")
 
 
 

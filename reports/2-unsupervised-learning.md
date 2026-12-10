@@ -78,7 +78,7 @@ The raw ESS R11 dataset (50,116 individuals × 691 variables) was subset to the 
 
 PCA was applied to the standardized 30×19 matrix. Figure 1 shows the scree plot with individual and cumulative variance for the first ten components.
 
-![Figure 1 — PCA Scree Plot: Variance Explained by Component](../Plots/unsupervised_p1_scree.png)
+![Figure 1 — PCA Scree Plot: Variance Explained by Component](../figures/unsupervised-p1-scree.png)
 *Figure 1. Bars show each PC's individual share of total variance; the dashed line shows cumulative variance. ESS Round 11, 30 countries × 19 attitude variables.*
 
 The drop from PC1 (56.5%) to PC2 (15.6%) is the defining feature of this scree plot — a 40-point drop, unusually large for social science data. It signals that Europe's country-level attitudes are not organized along many roughly equal dimensions; they share one overwhelmingly dominant structure. PC1 alone explains more variance than PC2 through PC10 combined. The two-component solution (PC1 + PC2 = 72.1%) captures the bulk of the structure. Adding PC3 brings this to 78.3%; subsequent components each contribute less than 5% and are not retained for clustering.
@@ -89,7 +89,7 @@ The drop from PC1 (56.5%) to PC2 (15.6%) is the defining feature of this scree p
 
 Figure 2 shows the loading plot — arrow directions indicate each variable's alignment with the two components, and arrow length indicates contribution strength.
 
-![Figure 2 — PCA Loading Plot: Variable Contributions to PC1 and PC2](../Plots/unsupervised_p3_loadings.png)
+![Figure 2 — PCA Loading Plot: Variable Contributions to PC1 and PC2](../figures/unsupervised-p3-loadings.png)
 *Figure 2. Each arrow represents one of 19 attitude variables, colored by thematic block. Arrow direction = alignment with PC1 (horizontal) and PC2 (vertical). Arrow length = loading magnitude. ESS Round 11.*
 
 **PC1 — The Trust and Satisfaction Axis.** The loadings table below shows that PC1 is entirely and coherently dominated by institutional trust and political/economic satisfaction. All five trust variables and all four satisfaction variables load in the same direction (negatively on PC1), meaning they move together across countries — if a country has high parliamentary trust, it almost certainly also has high trust in politicians, parties, and the legal system, and is simultaneously more satisfied with its democracy and economy. The immigration evaluative variables (`imbgeco`, `imwbcnt`) also load negatively on PC1, suggesting that countries with stronger institutions also view immigration more favourably in absolute terms. The variables loading positively on PC1 — `polintr` and, weakly, `lrscale` — indicate that high-distrust countries tend to have somewhat higher political interest (possibly reflecting alienation-driven engagement) and slightly more right-leaning electorates.
@@ -128,7 +128,7 @@ Figure 2 shows the loading plot — arrow directions indicate each variable's al
 
 Figure 3 maps all 30 countries in the PC1–PC2 plane. Italy is highlighted in red.
 
-![Figure 3 — Country Positions in PC1–PC2 Space](../Plots/unsupervised_p2_pca_scores.png)
+![Figure 3 — Country Positions in PC1–PC2 Space](../figures/unsupervised-p2-pca-scores.png)
 *Figure 3. Each point represents one European country. The horizontal axis is PC1 (institutional trust/satisfaction); the vertical axis is PC2 (immigration restrictionism vs. EU enthusiasm). Italy (IT) highlighted in red. ESS Round 11.*
 
 The plot is remarkably structured. From left (most trusting) to right (least trusting), the PC1 axis produces almost a perfect political geography: Switzerland and Norway at the far left, Ukraine and Bulgaria at the far right. The PC2 axis breaks countries out of this trust gradient in revealing ways. Hungary (HU) sits high and to the right — high distrust *and* high restrictionism — while Iceland (IS) and Spain (ES) sit low and to the centre-left, reflecting immigration permissiveness and EU enthusiasm. Germany (DE), Belgium (BE) and Iceland (IS) are clustered tightly at negative PC1 values with near-zero PC2, suggesting they are uniformly high-trust without a strong secondary attitudinal signature.
@@ -144,10 +144,10 @@ Italy (PC1 = +1.23, PC2 = +0.95) sits in the upper-right quadrant: slightly belo
 
 Clustering was performed on the first three PC scores (which together account for 78.3% of variance). Figures 4 and 5 show the within-cluster sum of squares (WSS) elbow curve and average silhouette width for k=2 through k=6.
 
-![Figure 4 — K-Means Elbow Curve](../Plots/unsupervised_p4_elbow.png)
+![Figure 4 — K-Means Elbow Curve](../figures/unsupervised-p4-elbow.png)
 *Figure 4. Total within-cluster sum of squares for k=2 to k=6. Clustering on the first three PC scores. ESS Round 11, 30 countries.*
 
-![Figure 5 — Average Silhouette Width by Number of Clusters](../Plots/unsupervised_p5_silhouette.png)
+![Figure 5 — Average Silhouette Width by Number of Clusters](../figures/unsupervised-p5-silhouette.png)
 *Figure 5. Average silhouette width for k=2 to k=6. Higher values indicate better cluster separation. ESS Round 11, 30 countries.*
 
 The WSS elbow (Figure 4) shows a relatively gradual decline — there is no sharp single elbow point, which is common with only 30 observations. The curve bends most noticeably between k=2 and k=3, and again more gently between k=3 and k=4. The silhouette plot (Figure 5) is unambiguous: k=2 achieves the highest average silhouette (0.441), after which the curve drops to 0.341 at k=3 and stabilises near 0.337 at k=4 before falling further.
@@ -169,7 +169,7 @@ The WSS elbow (Figure 4) shows a relatively gradual decline — there is no shar
 
 Figure 6 shows the final four-cluster partition in the PC1–PC2 plane. Country membership is listed in Table 3.
 
-![Figure 6 — K-Means Clustering (k=4) in PC1–PC2 Space](../Plots/unsupervised_p6_kmeans_biplot.png)
+![Figure 6 — K-Means Clustering (k=4) in PC1–PC2 Space](../figures/unsupervised-p6-kmeans-biplot.png)
 *Figure 6. Each point = one European country, coloured by K-Means cluster membership. Clustering was performed on the first three PC scores. ESS Round 11.*
 
 | Cluster | Countries (n) | Descriptive Label |
@@ -198,7 +198,7 @@ The four clusters have clear and distinct political identities:
 
 Hierarchical clustering was fitted independently of PCA — on the full standardized 19-variable matrix rather than on PC scores — using Euclidean distances and Ward's D2 linkage, which minimizes total within-cluster variance at each merge. Figure 7 shows the resulting dendrogram cut at k=4.
 
-![Figure 7 — Hierarchical Clustering Dendrogram (Ward's D2, k=4)](../Plots/unsupervised_p7_dendrogram.png)
+![Figure 7 — Hierarchical Clustering Dendrogram (Ward's D2, k=4)](../figures/unsupervised-p7-dendrogram.png)
 *Figure 7. Dendrogram of the 30-country hierarchical clustering solution. Branches are colored by the four-cluster assignment. The dashed horizontal line marks the cut height for k=4. ESS Round 11, 30 countries × 19 attitude variables, Euclidean distance.*
 
 The dendrogram reveals the merge structure clearly. The first major branch separates the nine Western/Nordic countries (hierarchical Cluster 1: AT, BE, CH, DE, FI, IS, NL, NO, SE) from the rest at a height of approximately 21 — a very large jump that confirms how different these countries are from the others. Within this branch, Switzerland, Finland, and Norway merge first (lowest internal distances), then the Benelux and German-speaking group joins. Ireland, which in K-Means was assigned to the high-trust cluster, merges with the Sceptical Middle group in the hierarchical solution — this is one of the four disagreements between methods.
@@ -221,7 +221,7 @@ The remaining 21 countries split into the Sceptical Middle (hierarchical Cluster
 
 Figure 8 shows the standardized cluster means for all 19 variables across the four K-Means clusters. Each cell shows the cluster's z-score relative to the cross-country mean.
 
-![Figure 8 — Cluster Attitude Profiles: Standardized Means](../Plots/unsupervised_p8_profile_heatmap.png)
+![Figure 8 — Cluster Attitude Profiles: Standardized Means](../figures/unsupervised-p8-profile-heatmap.png)
 *Figure 8. Each cell shows the standardized mean (z-score) for that variable in that cluster, where the reference is the overall cross-country mean. Blue = above average; red = below average. ESS Round 11.*
 
 The heatmap makes the cluster identities visually immediate:
@@ -241,7 +241,7 @@ The heatmap makes the cluster identities visually immediate:
 
 Figure 9 is the centrepiece visualization — a biplot that overlays country scores and variable loadings in the PC1–PC2 plane, with countries coloured by cluster.
 
-![Figure 9 — PCA Biplot: Country Clusters and Attitude Dimensions](../Plots/unsupervised_p9_biplot.png)
+![Figure 9 — PCA Biplot: Country Clusters and Attitude Dimensions](../figures/unsupervised-p9-biplot.png)
 *Figure 9. Full biplot combining country positions (colored points) and variable loadings (arrows, colored by thematic block). The horizontal axis is PC1 (trust/satisfaction); the vertical axis is PC2 (immigration restrictionism vs. EU enthusiasm). ESS Round 11.*
 
 The biplot brings the entire analysis into one frame. The trust block arrows (dark blue) all point strongly to the left, confirming that Cluster 2 countries anchor that direction. The immigration level arrows (`imsmetn`, `imdfetn`, red) point upper-right toward Hungary and Slovakia. The EU enthusiasm arrow (`euftf`, orange) points straight down, toward Iceland and Spain. The social meeting arrow (`sclmeet`, light blue) points lower-left, consistent with the Nordic cluster's higher social participation.
@@ -326,7 +326,7 @@ setwd("d:/University/Master's Degree/University of Milan/1st Year/Machine Learni
 pdf(NULL)
 
 # Load the dataset
-ess_raw_50k <- read.csv("Dataset/ESS11e04_1.csv")
+ess_raw_50k <- read.csv("data/ESS11e04_1.csv")
 
 # Confirm load
 cat("Raw Dimensions:", dim(ess_raw_50k), "\n")          # Expect 50116 rows x 691 columns
@@ -563,7 +563,7 @@ p1 <- ggplot(pca_scree_variance_top10, aes(x = PC)) +
   theme_report() +
   theme(panel.grid.major.x = element_blank())
 
-ggsave("Plots/unsupervised_p1_scree.png", p1, width = 8, height = 5, dpi = 200, bg = "white")
+ggsave("figures/unsupervised-p1-scree.png", p1, width = 8, height = 5, dpi = 200, bg = "white")
 print(p1)
 
 
@@ -598,7 +598,7 @@ p2 <- ggplot(pca_country_scores_df, aes(x = PC1, y = PC2, label = cntry)) +
   ) +
   theme_report()
 
-ggsave("Plots/unsupervised_p2_pca_scores.png", p2, width = 9, height = 7, dpi = 200, bg = "white")
+ggsave("figures/unsupervised-p2-pca-scores.png", p2, width = 9, height = 7, dpi = 200, bg = "white")
 print(p2)
 
 
@@ -656,7 +656,7 @@ p3 <- ggplot(pca_loadings_plot_df, aes(x = PC1, y = PC2, colour = block)) +
   theme_report() +
   theme(legend.position = "right")
 
-ggsave("Plots/unsupervised_p3_loadings.png", p3, width = 9, height = 7, dpi = 200, bg = "white")
+ggsave("figures/unsupervised-p3-loadings.png", p3, width = 9, height = 7, dpi = 200, bg = "white")
 print(p3)
 
 
@@ -693,7 +693,7 @@ p4 <- ggplot(kmeans_elbow_evaluation_df, aes(x = k, y = wss)) +
   theme_report() +
   theme(panel.grid.major.x = element_blank())
 
-ggsave("Plots/unsupervised_p4_elbow.png", p4, width = 7, height = 5, dpi = 200, bg = "white")
+ggsave("figures/unsupervised-p4-elbow.png", p4, width = 7, height = 5, dpi = 200, bg = "white")
 print(p4)
 
 
@@ -725,7 +725,7 @@ p5 <- ggplot(kmeans_silhouette_evaluation_df, aes(x = k, y = avg_silhouette)) +
   theme_report() +
   theme(panel.grid.major.x = element_blank())
 
-ggsave("Plots/unsupervised_p5_silhouette.png", p5, width = 7, height = 5, dpi = 200, bg = "white")
+ggsave("figures/unsupervised-p5-silhouette.png", p5, width = 7, height = 5, dpi = 200, bg = "white")
 print(p5)
 
 
@@ -797,7 +797,7 @@ p6 <- ggplot(pca_country_scores_df, aes(x = PC1, y = PC2, colour = km_cluster, l
   theme_report() +
   theme(legend.position = "right")
 
-ggsave("Plots/unsupervised_p6_kmeans_biplot.png", p6,
+ggsave("figures/unsupervised-p6-kmeans-biplot.png", p6,
        width = 9, height = 7, dpi = 200, bg = "white")
 print(p6)
 
@@ -876,7 +876,7 @@ p7 <- fviz_dend(
     panel.grid.major.x = element_blank()
   )
 
-ggsave("Plots/unsupervised_p7_dendrogram.png", p7,
+ggsave("figures/unsupervised-p7-dendrogram.png", p7,
        width = 12, height = 7, dpi = 200, bg = "white")
 print(p7)
 
@@ -965,7 +965,7 @@ p8 <- ggplot(cluster_standardized_means_long, aes(x = km_cluster, y = variable, 
     axis.text.y      = element_text(size = 10)
   )
 
-ggsave("Plots/unsupervised_p8_profile_heatmap.png", p8,
+ggsave("figures/unsupervised-p8-profile-heatmap.png", p8,
        width = 7, height = 8, dpi = 200, bg = "white")
 print(p8)
 
@@ -1029,7 +1029,7 @@ p9 <- ggplot() +
   theme_report() +
   theme(legend.position = "right")
 
-ggsave("Plots/unsupervised_p9_biplot.png", p9,
+ggsave("figures/unsupervised-p9-biplot.png", p9,
        width = 11, height = 8.5, dpi = 200, bg = "white")
 print(p9)
 ```

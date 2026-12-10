@@ -1,6 +1,6 @@
 # ── Project reference files (not for version control) ──────────────────────
-Reports/code_output_for_report1.txt
-Reports/code_output_for_report2.txt
+reports/code_output_for_report1.txt
+reports/code_output_for_report2.txt
 Plan Phase/
 
 # ── R artifacts ─────────────────────────────────────────────────────────────
