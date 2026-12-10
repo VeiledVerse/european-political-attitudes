@@ -1,27 +1,3 @@
-# ── Project reference files (not for version control) ──────────────────────
-reports/code_output_for_report1.txt
-reports/code_output_for_report2.txt
-Plan Phase/
-
-# ── R artifacts ─────────────────────────────────────────────────────────────
 .Rhistory
 .RData
 .Rproj.user/
-*.Rproj
-*.rds
-*.Rds
-
-# ── R Markdown / Quarto ──────────────────────────────────────────────────────
-*_cache/
-*_files/
-# Rendered output (keep the .Rmd/.qmd sources)
-*.html
-
-# ── OS junk ─────────────────────────────────────────────────────────────────
-.DS_Store
-Thumbs.db
-desktop.ini
-
-# ── Editor / IDE ─────────────────────────────────────────────────────────────
-.vscode/
-*.code-workspace
