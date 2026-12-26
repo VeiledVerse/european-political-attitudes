@@ -79,6 +79,13 @@ by_country <- data.frame(code = rownames(by_country),
                          country = country_names[rownames(by_country)], by_country)
 by_country <- arrange(by_country, weighted)
 
+# The same rates with the line halfway between "some" and "a few", to see how
+# much hangs on where it's drawn.
+has_score <- !is.na(score)
+higher_line <- weighted_means(data.frame(above = as.numeric(score[has_score] > 2.5)),
+                              as.character(survey$cntry[has_score]),
+                              survey$pspwght[has_score])[, 1]
+
 by_answer <- function(question) {
   # "%02d" keeps the answers in order: as text, "10" sorts before "2".
   d <- answered[!is.na(answered[[question]]), ]
@@ -274,8 +281,13 @@ jobs$coefficients <- function() {
   fit <- survey::svyglm(reformulate(predictors, "restrictive"), design,
                         family = quasibinomial)
   table <- coef(summary(fit))
-  data.frame(term = rownames(table), estimate = table[, 1], error = table[, 2],
-             p = table[, 4], row.names = NULL)
+  # "Unemployed" and "in paid work" are separate questions, so each is compared
+  # with pensioners, students and others. This compares them with each other.
+  against_work <- survey::svycontrast(fit, c(uempla1 = 1, pdwrk1 = -1))
+  list(table = data.frame(term = rownames(table), estimate = table[, 1],
+                          error = table[, 2], p = table[, 4], row.names = NULL),
+       unemployed_against_work = list(estimate = unname(coef(against_work)),
+                                      error = unname(survey::SE(against_work)[1])))
 }
 
 done <- run_side_by_side(jobs, workers = 7, needs = c(
@@ -375,7 +387,11 @@ save_results("people", list(
   importance = importance,
   country_test = c(list(people = nrow(contest)),
                    setNames(done[paste0("test_", names(contest_weights))], names(contest_weights))),
-  coefficients = done$coefficients,
+  coefficients = done$coefficients$table,
+  unemployed_against_work = done$coefficients$unemployed_against_work,
+  higher_line = list(line = 2.5, sweden = higher_line[["SE"]], hungary = higher_line[["HU"]],
+                     rank_correlation = cor(higher_line[by_country$code], by_country$weighted,
+                                            method = "spearman")),
   second_target = list(auc = auc(second_test$restrictive, done$second_target$predicted),
                        people = nrow(second), trees = done$second_target$trees)
 ))

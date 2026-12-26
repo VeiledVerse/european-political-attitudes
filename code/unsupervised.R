@@ -49,6 +49,11 @@ predictors <- c("gndr", "agea", "eisced", "domicil", "hincfel", "pdwrk",
                 "uempla", "lrscale", "polintr", "gincdif", "trstplt", "trstprl",
                 "stfgov", "euftf", "ppltrst", "pplfair", "rlgblg", "rlgatnd",
                 "brncntr", "netusoft")
+# Step 6 asks what a country's trust explains. Comparing only people with equal
+# trust would take the answer away before asking, so it leaves these out.
+about_trust <- c("trstplt", "trstprl", "stfgov", "ppltrst", "pplfair")
+background <- c("gndr", "agea", "eisced", "domicil", "hincfel", "pdwrk",
+                "uempla", "brncntr")
 target_items <- c("imsmetn", "imdfetn", "impcntr")
 
 survey <- load_survey(unique(c(names(items), predictors, target_items)))
@@ -202,8 +207,8 @@ no_groups <- function() {
 
 # ── STEP 6: Does trust explain study 1's country effect? ─────────────────────
 # A multilevel model gives each country its own level of restrictive views, among
-# people with the same answers otherwise. If trust is why countries differ, adding
-# a country's trust should shrink the differences between those levels.
+# people with the same answers otherwise. As far as trust is why countries differ,
+# adding a country's trust shrinks the differences between those levels.
 
 # The same line as study 1 draws: above 2, "allow some".
 survey$restrictive <- as.integer(rowMeans(survey[target_items]) > 2)
@@ -222,9 +227,10 @@ standardised <- people
 standardised[predictors] <- scale(people[predictors])
 standardised[names(country_facts)] <- scale(country_facts)[people$cntry, ]
 
-# How much countries differ, and how well the model fits, with `extra` added.
-multilevel <- function(extra = NULL) {
-  formula <- reformulate(c(predictors, extra, "(1 | cntry)"), "restrictive")
+# How much countries differ among people alike on `alike_on`, and how well the
+# model fits, with a country fact added.
+multilevel <- function(alike_on, fact = NULL) {
+  formula <- reformulate(c(alike_on, fact, "(1 | cntry)"), "restrictive")
   # nAGQ = 0 is a rougher approximation than the default, 1, and much faster.
   fit <- lme4::glmer(formula, standardised, binomial, nAGQ = 0)
   list(variance = as.numeric(lme4::VarCorr(fit)$cntry),
@@ -237,12 +243,18 @@ country_effect <- function(w) {
   people$cntry <- relevel(factor(people$cntry), "IT")
   people$w <- w
   # quasibinomial, because binomial warns about weights that aren't whole numbers.
-  fit <- glm(reformulate(c("cntry", predictors), "restrictive"),
+  fit <- glm(reformulate(c("cntry", setdiff(predictors, about_trust)), "restrictive"),
              quasibinomial, people, weights = w)
   setNames(c(cntryIT = 0, coef(fit))[paste0("cntry", countries)], countries)
 }
 effect <- country_effect(rep(1, nrow(people)))
 effect_weighted <- country_effect(people$pspwght)
+
+# One country can sway 30 rows, so the link is also measured without each in turn.
+trust_link <- cor.test(effect, country_facts$average_trust)
+r2_without_one <- sapply(seq_along(countries), function(i) {
+  cor(effect[-i], country_facts$average_trust[-i])^2
+})
 
 
 # ── STEP 7: Run the slow parts side by side ──────────────────────────────────
@@ -257,22 +269,27 @@ batch <- function(seed, by_unit) {
     replicate(REDRAWS / 4, redraw(by_unit), simplify = FALSE)
   }
 }
-model <- function(extra) { force(extra); function() multilevel(extra) }
+alike <- list(main = setdiff(predictors, about_trust), background = background,
+              own_trust_too = predictors)
+model_jobs <- list()
+for (set in names(alike)) for (fact in c("none", names(country_facts))) {
+  # bquote writes both values into the function, as in study 1.
+  model_jobs[[paste(set, fact)]] <- eval(bquote(function() {
+    multilevel(alike[[.(set)]], if (.(fact) != "none") .(fact))
+  }))
+}
 
 jobs <- c(
   setNames(lapply(SEED + 1:4, batch, by_unit = FALSE), paste0("people", 1:4)),
   setNames(lapply(SEED + 5:8, batch, by_unit = TRUE), paste0("units", 1:4)),
-  model_people = model(NULL),
-  model_average_trust = model("average_trust"),
-  model_pc1 = model("pc1"),
-  model_pc1_no_immigration = model("pc1_no_immigration"),
+  model_jobs,
   no_groups = function() { set.seed(SEED); replicate(1000, no_groups()) }
 )
 done <- run_side_by_side(jobs, WORKERS, needs = c(
   "SEED", "REDRAWS", "redraw", "pca", "groups_of", "higher_trust", "same_groups",
   "weighted_means", "answers", "averages", "country", "weight", "rows_by_country",
   "sampling_unit", "full_groups", "high", "no_groups", "silhouette_of",
-  "silhouette", "correlations", "multilevel", "standardised", "predictors"))
+  "silhouette", "correlations", "multilevel", "standardised", "alike"))
 
 redraw_results <- function(kind) {
   runs <- unlist(done[paste0(kind, 1:4)], recursive = FALSE)
@@ -285,13 +302,15 @@ by_unit <- redraw_results("units")
 
 # The share of the differences between countries that goes away with a country
 # fact added, and the p of the likelihood-ratio test for adding it.
-explained <- function(fact) {
-  before <- done$model_people
-  after <- done[[paste0("model_", fact)]]
+explained <- function(fact, set = "main") {
+  before <- done[[paste(set, "none")]]
+  after <- done[[paste(set, fact)]]
   list(share = 1 - after$variance / before$variance,
        p = pchisq(before$deviance - after$deviance, 1, lower.tail = FALSE))
 }
 bridge <- lapply(setNames(nm = names(country_facts)), explained)
+bridge_own_trust_too <- lapply(setNames(nm = names(country_facts)), explained,
+                               set = "own_trust_too")
 
 
 # ── STEP 8: Figures ──────────────────────────────────────────────────────────
@@ -362,10 +381,11 @@ save_figure("unsupervised-p3-countries", width = 9, height = 6.5, plot =
 
 measures <- c("How well countries fit their group (silhouette)",
               "How often the same groups come back")
+# From the redraws of whole places: single people would look steadier than they are.
 checks <- data.frame(
   k = c(cluster_counts, 2:4),
-  value = c(silhouettes, by_person$same),
-  label = c(formatC(silhouettes, 2, format = "f"), percent(by_person$same, 1)),
+  value = c(silhouettes, by_unit$same),
+  label = c(formatC(silhouettes, 2, format = "f"), percent(by_unit$same, 1)),
   measure = factor(rep(measures, c(5, 3)), measures))
 save_figure("unsupervised-p4-how-many-groups", width = 9, height = 4, plot =
   ggplot(checks, aes(factor(k), value, fill = k == 2)) +
@@ -465,8 +485,8 @@ save_figure("unsupervised-p7-trust-and-immigration", width = 10, height = 5.5, p
   facet_wrap(~panel) +
   scale_colour_manual(values = group_colours) +
   scale_shape_manual(values = group_shapes) +
-  labs(title = "Trust explains little of why countries differ on immigration",
-       subtitle = "Up: more restrictive than Italy (0), among people alike on the other 20 predictors",
+  labs(title = "Trust explains some of why countries differ on immigration, not most",
+       subtitle = "Up: more restrictive than Italy (0), among people alike on 15 answers, none about trust",
        x = "Trust, in standard deviations (right: more)",
        y = "Country effect (log-odds)", caption = SOURCE) +
   theme_study())
@@ -496,7 +516,7 @@ save_results("countries", list(
   weight_range = range(weight),
   variance_percent = 100 * axes$share[1:3],
   variance_percent_unweighted = 100 * axes_unweighted$share[1:3],
-  variance_percent_pc1_interval = 100 * by_person$share,
+  variance_percent_pc1_interval = 100 * by_unit$share,
   eigenvalues = axes$sdev[1:4]^2,
   loadings = loading_table(axes),
   loadings_unweighted = loading_table(axes_unweighted),
@@ -511,6 +531,7 @@ save_results("countries", list(
   scores_unweighted = data.frame(code = countries, axes_unweighted$x[, 1:3]),
   averages = data.frame(code = countries, averages),
   averages_unweighted = data.frame(code = countries, averages_unweighted),
+  same_2_groups_on_2_axes = same_groups(kmeans(axes$x[, 1:2], 2, nstart = 100)$cluster, high),
   higher_trust_group = names_of(countries[high]),
   same_2_groups_unweighted = all(high == high_unweighted),
   groups = data.frame(k = cluster_counts, silhouette = silhouettes,
@@ -537,9 +558,15 @@ save_results("countries", list(
                                p = plain_link$p.value),
   bridge = c(
     list(people = nrow(people),
-         predictors = length(predictors) + 1,
-         between_country_share = done$model_people$variance /
-           (done$model_people$variance + pi^2 / 3),
+         alike_on = length(alike$main),
+         between_country_share = done[["main none"]]$variance /
+           (done[["main none"]]$variance + pi^2 / 3),
+         link = list(r = unname(trust_link$estimate), interval = trust_link$conf.int[1:2],
+                     p = trust_link$p.value, r2_without_one = range(r2_without_one),
+                     lowest_without = countries[which.min(r2_without_one)],
+                     highest_without = countries[which.max(r2_without_one)]),
+         background_only = explained("average_trust", "background"),
+         own_trust_too = bridge_own_trust_too,
          pc1_correlation_without_immigration =
            cor(axes$x[, 1], axes_no_immigration$x[, 1])),
     lapply(setNames(nm = names(bridge)), function(fact) list(

@@ -474,18 +474,12 @@
     ],
     "country_gain": {
       "gap": 0.05376,
-      "interval": [
-        0.046198,
-        0.061323
-      ],
+      "interval": [0.046198, 0.061323],
       "p": 4.010904e-44
     },
     "boosting_lead": {
       "gap": 0.00294,
-      "interval": [
-        -0.000732,
-        0.006612
-      ],
+      "interval": [-0.000732, 0.006612],
       "p": 0.116585
     },
     "boosting_trees": 978,
@@ -497,22 +491,8 @@
     "cross_validation": {
       "mean": 0.806258,
       "sd": 0.004939,
-      "interval": [
-        0.802725,
-        0.809791
-      ],
-      "folds": [
-        0.795508,
-        0.809122,
-        0.803767,
-        0.811084,
-        0.802026,
-        0.808413,
-        0.804808,
-        0.806214,
-        0.810755,
-        0.810881
-      ]
+      "interval": [0.802725, 0.809791],
+      "folds": [0.795508, 0.809122, 0.803767, 0.811084, 0.802026, 0.808413, 0.804808, 0.806214, 0.810755, 0.810881]
     },
     "importance": [
       {
@@ -711,64 +691,28 @@
         "country": 0.71032,
         "three": 0.649886,
         "three_curved": 0.665049,
-        "gap_other_people": [
-          0.053472,
-          0.067443
-        ],
-        "gap_other_countries": [
-          -0.020256,
-          0.0948
-        ],
-        "gap_curved_other_people": [
-          0.038383,
-          0.052305
-        ],
-        "gap_curved_other_countries": [
-          -0.028745,
-          0.076809
-        ]
+        "gap_other_people": [0.053472, 0.067443],
+        "gap_other_countries": [-0.020256, 0.0948],
+        "gap_curved_other_people": [0.038383, 0.052305],
+        "gap_curved_other_countries": [-0.028745, 0.076809]
       },
       "country": {
         "country": 0.709163,
         "three": 0.641132,
         "three_curved": 0.656277,
-        "gap_other_people": [
-          0.06099,
-          0.076926
-        ],
-        "gap_other_countries": [
-          -0.015408,
-          0.106523
-        ],
-        "gap_curved_other_people": [
-          0.044648,
-          0.06187
-        ],
-        "gap_curved_other_countries": [
-          -0.023289,
-          0.085002
-        ]
+        "gap_other_people": [0.06099, 0.076926],
+        "gap_other_countries": [-0.015408, 0.106523],
+        "gap_curved_other_people": [0.044648, 0.06187],
+        "gap_curved_other_countries": [-0.023289, 0.085002]
       },
       "population": {
         "country": 0.651657,
         "three": 0.691685,
         "three_curved": 0.702689,
-        "gap_other_people": [
-          -0.050504,
-          -0.028257
-        ],
-        "gap_other_countries": [
-          -0.120881,
-          0.035688
-        ],
-        "gap_curved_other_people": [
-          -0.061466,
-          -0.038705
-        ],
-        "gap_curved_other_countries": [
-          -0.132803,
-          0.025991
-        ]
+        "gap_other_people": [-0.050504, -0.028257],
+        "gap_other_countries": [-0.120881, 0.035688],
+        "gap_curved_other_people": [-0.061466, -0.038705],
+        "gap_curved_other_countries": [-0.132803, 0.025991]
       }
     },
     "coefficients": [
@@ -1073,6 +1017,16 @@
         "p": 4.949048e-08
       }
     ],
+    "unemployed_against_work": {
+      "estimate": -0.276169,
+      "error": 0.086806
+    },
+    "higher_line": {
+      "line": 2.5,
+      "sweden": 0.093626,
+      "hungary": 0.828165,
+      "rank_correlation": 0.976863
+    },
     "second_target": {
       "auc": 0.822778,
       "people": 36883,
@@ -1086,13 +1040,35 @@
     "columns_in_file": 691,
     "largest_missing_share": 0.149433,
     "largest_missing_question": "lrscale",
-    "interview_days": ["2023-03-11", "2024-12-01"],
+    "interview_days": [
+      "2023-03-11",
+      "2024-12-01"
+    ],
     "countries_with_clusters": 22,
-    "weight_range": [0.039726, 6.131321],
-    "variance_percent": [55.770822, 15.841451, 5.980885],
-    "variance_percent_unweighted": [56.498985, 15.554981, 6.249644],
-    "variance_percent_pc1_interval": [54.710557, 56.465817],
-    "eigenvalues": [10.596456, 3.009876, 1.136368, 0.953129],
+    "weight_range": [
+      0.039726,
+      6.131321
+    ],
+    "variance_percent": [
+      55.770822,
+      15.841451,
+      5.980885
+    ],
+    "variance_percent_unweighted": [
+      56.498985,
+      15.554981,
+      6.249644
+    ],
+    "variance_percent_pc1_interval": [
+      54.527638,
+      56.568647
+    ],
+    "eigenvalues": [
+      10.596456,
+      3.009876,
+      1.136368,
+      0.953129
+    ],
     "loadings": [
       {
         "item": "trstprl",
@@ -1338,7 +1314,7 @@
         "changes_side_by_sampling_unit": 0,
         "average_trust": 0.74098,
         "restrictive_share": 0.541659,
-        "country_effect": 0.972518
+        "country_effect": 0.817427
       },
       {
         "code": "BE",
@@ -1352,7 +1328,7 @@
         "changes_side_by_sampling_unit": 0,
         "average_trust": 0.315193,
         "restrictive_share": 0.319129,
-        "country_effect": -0.189397
+        "country_effect": -0.256362
       },
       {
         "code": "BG",
@@ -1366,7 +1342,7 @@
         "changes_side_by_sampling_unit": 0,
         "average_trust": -1.347104,
         "restrictive_share": 0.638888,
-        "country_effect": 0.821179
+        "country_effect": 0.94427
       },
       {
         "code": "CH",
@@ -1380,7 +1356,7 @@
         "changes_side_by_sampling_unit": 0,
         "average_trust": 1.620949,
         "restrictive_share": 0.33063,
-        "country_effect": -0.134156
+        "country_effect": -0.297525
       },
       {
         "code": "CY",
@@ -1394,7 +1370,7 @@
         "changes_side_by_sampling_unit": 0,
         "average_trust": -0.874562,
         "restrictive_share": 0.808539,
-        "country_effect": 2.172845
+        "country_effect": 2.247804
       },
       {
         "code": "DE",
@@ -1408,7 +1384,7 @@
         "changes_side_by_sampling_unit": 0.032,
         "average_trust": 0.451071,
         "restrictive_share": 0.358008,
-        "country_effect": 0.02054
+        "country_effect": -0.033012
       },
       {
         "code": "EE",
@@ -1422,7 +1398,7 @@
         "changes_side_by_sampling_unit": 0,
         "average_trust": 0.376787,
         "restrictive_share": 0.620524,
-        "country_effect": 1.109967
+        "country_effect": 1.013952
       },
       {
         "code": "ES",
@@ -1436,7 +1412,7 @@
         "changes_side_by_sampling_unit": 0.18,
         "average_trust": -0.207705,
         "restrictive_share": 0.297002,
-        "country_effect": -0.415302
+        "country_effect": -0.428655
       },
       {
         "code": "FI",
@@ -1450,7 +1426,7 @@
         "changes_side_by_sampling_unit": 0,
         "average_trust": 1.831633,
         "restrictive_share": 0.511427,
-        "country_effect": 0.737799
+        "country_effect": 0.476267
       },
       {
         "code": "FR",
@@ -1464,7 +1440,7 @@
         "changes_side_by_sampling_unit": 0,
         "average_trust": -0.056349,
         "restrictive_share": 0.35104,
-        "country_effect": -0.314842
+        "country_effect": -0.344346
       },
       {
         "code": "GB",
@@ -1478,7 +1454,7 @@
         "changes_side_by_sampling_unit": 0.01,
         "average_trust": -0.263035,
         "restrictive_share": 0.290642,
-        "country_effect": -0.370589
+        "country_effect": -0.415891
       },
       {
         "code": "GR",
@@ -1492,7 +1468,7 @@
         "changes_side_by_sampling_unit": 0,
         "average_trust": -0.564438,
         "restrictive_share": 0.77756,
-        "country_effect": 1.735274
+        "country_effect": 1.772301
       },
       {
         "code": "HR",
@@ -1506,7 +1482,7 @@
         "changes_side_by_sampling_unit": 0,
         "average_trust": -1.388327,
         "restrictive_share": 0.470182,
-        "country_effect": -0.016538
+        "country_effect": 0.04962
       },
       {
         "code": "HU",
@@ -1520,7 +1496,7 @@
         "changes_side_by_sampling_unit": 0,
         "average_trust": 0.282748,
         "restrictive_share": 0.900129,
-        "country_effect": 2.476271
+        "country_effect": 2.421944
       },
       {
         "code": "IE",
@@ -1534,7 +1510,7 @@
         "changes_side_by_sampling_unit": 0,
         "average_trust": 0.491935,
         "restrictive_share": 0.378218,
-        "country_effect": 0.004509
+        "country_effect": -0.094122
       },
       {
         "code": "IL",
@@ -1548,7 +1524,7 @@
         "changes_side_by_sampling_unit": 0,
         "average_trust": -0.611015,
         "restrictive_share": 0.733782,
-        "country_effect": 1.400905
+        "country_effect": 1.384759
       },
       {
         "code": "IS",
@@ -1562,7 +1538,7 @@
         "changes_side_by_sampling_unit": 0,
         "average_trust": 0.835875,
         "restrictive_share": 0.214118,
-        "country_effect": -0.311324
+        "country_effect": -0.512114
       },
       {
         "code": "IT",
@@ -1590,7 +1566,7 @@
         "changes_side_by_sampling_unit": 0,
         "average_trust": -0.007291,
         "restrictive_share": 0.502537,
-        "country_effect": 0.526679
+        "country_effect": 0.516646
       },
       {
         "code": "LV",
@@ -1604,7 +1580,7 @@
         "changes_side_by_sampling_unit": 0,
         "average_trust": -0.931212,
         "restrictive_share": 0.544825,
-        "country_effect": 0.385733
+        "country_effect": 0.416782
       },
       {
         "code": "ME",
@@ -1618,7 +1594,7 @@
         "changes_side_by_sampling_unit": 0,
         "average_trust": -0.494916,
         "restrictive_share": 0.459652,
-        "country_effect": 0.273007
+        "country_effect": 0.300908
       },
       {
         "code": "NL",
@@ -1632,7 +1608,7 @@
         "changes_side_by_sampling_unit": 0,
         "average_trust": 1.135997,
         "restrictive_share": 0.402861,
-        "country_effect": 0.281475
+        "country_effect": 0.124368
       },
       {
         "code": "NO",
@@ -1646,7 +1622,7 @@
         "changes_side_by_sampling_unit": 0,
         "average_trust": 1.740444,
         "restrictive_share": 0.167819,
-        "country_effect": -0.913371
+        "country_effect": -1.139591
       },
       {
         "code": "PL",
@@ -1660,7 +1636,7 @@
         "changes_side_by_sampling_unit": 0,
         "average_trust": -0.73535,
         "restrictive_share": 0.584774,
-        "country_effect": 0.633038
+        "country_effect": 0.689369
       },
       {
         "code": "PT",
@@ -1674,7 +1650,7 @@
         "changes_side_by_sampling_unit": 0,
         "average_trust": -0.433064,
         "restrictive_share": 0.458213,
-        "country_effect": 0.125698
+        "country_effect": 0.144059
       },
       {
         "code": "RS",
@@ -1688,7 +1664,7 @@
         "changes_side_by_sampling_unit": 0,
         "average_trust": -0.724574,
         "restrictive_share": 0.491077,
-        "country_effect": 0.218633
+        "country_effect": 0.255788
       },
       {
         "code": "SE",
@@ -1702,7 +1678,7 @@
         "changes_side_by_sampling_unit": 0,
         "average_trust": 1.301943,
         "restrictive_share": 0.149334,
-        "country_effect": -1.150468
+        "country_effect": -1.315558
       },
       {
         "code": "SI",
@@ -1716,7 +1692,7 @@
         "changes_side_by_sampling_unit": 0,
         "average_trust": -0.23949,
         "restrictive_share": 0.366812,
-        "country_effect": -0.064393
+        "country_effect": -0.041091
       },
       {
         "code": "SK",
@@ -1730,7 +1706,7 @@
         "changes_side_by_sampling_unit": 0,
         "average_trust": -0.125996,
         "restrictive_share": 0.759543,
-        "country_effect": 1.493594
+        "country_effect": 1.503037
       },
       {
         "code": "UA",
@@ -1744,7 +1720,7 @@
         "changes_side_by_sampling_unit": 0,
         "average_trust": -2.085198,
         "restrictive_share": 0.383323,
-        "country_effect": 0.204456
+        "country_effect": 0.350146
       }
     ],
     "scores_unweighted": [
@@ -3253,7 +3229,19 @@
         "lrscale": 5.240964
       }
     ],
-    "higher_trust_group": ["Austria", "Belgium", "Switzerland", "Germany", "Finland", "Ireland", "Iceland", "Netherlands", "Norway", "Sweden"],
+    "same_2_groups_on_2_axes": true,
+    "higher_trust_group": [
+      "Austria",
+      "Belgium",
+      "Switzerland",
+      "Germany",
+      "Finland",
+      "Ireland",
+      "Iceland",
+      "Netherlands",
+      "Norway",
+      "Sweden"
+    ],
     "same_2_groups_unweighted": true,
     "groups": [
       {
@@ -3319,36 +3307,79 @@
       "k2_unweighted": 29,
       "k4_unweighted": 26,
       "k2_differs": "Germany",
-      "last_2_joins": [10.253649, 20.882652]
+      "last_2_joins": [
+        10.253649,
+        20.882652
+      ]
     },
-    "lowest_eu_support": ["Slovakia", "Hungary", "Italy"],
-    "lowest_eu_support_unweighted": ["Slovakia", "Austria", "Hungary"],
+    "lowest_eu_support": [
+      "Slovakia",
+      "Hungary",
+      "Italy"
+    ],
+    "lowest_eu_support_unweighted": [
+      "Slovakia",
+      "Austria",
+      "Hungary"
+    ],
     "trust_and_plain_share": {
       "r2": 0.15436,
       "p": 0.031737
     },
     "bridge": {
       "people": 37318,
-      "predictors": 21,
-      "between_country_share": 0.171209,
+      "alike_on": 15,
+      "between_country_share": 0.183615,
+      "link": {
+        "r": -0.37961,
+        "interval": [
+          -0.650866,
+          -0.022405
+        ],
+        "p": 0.038543,
+        "r2_without_one": [
+          0.091492,
+          0.204498
+        ],
+        "lowest_without": "NO",
+        "highest_without": "HU"
+      },
+      "background_only": {
+        "share": 0.142021,
+        "p": 0.032234
+      },
+      "own_trust_too": {
+        "average_trust": {
+          "share": 0.076511,
+          "p": 0.120892
+        },
+        "pc1": {
+          "share": 0.242481,
+          "p": 0.003939
+        },
+        "pc1_no_immigration": {
+          "share": 0.122742,
+          "p": 0.047285
+        }
+      },
       "pc1_correlation_without_immigration": 0.981502,
       "average_trust": {
-        "explained_percent": 7.651118,
-        "p": 0.120892,
-        "r2_with_country_effect": 0.078115,
-        "r2_with_country_effect_weighted": 0.06455
+        "explained_percent": 14.318552,
+        "p": 0.031312,
+        "r2_with_country_effect": 0.144104,
+        "r2_with_country_effect_weighted": 0.132513
       },
       "pc1": {
-        "explained_percent": 24.248077,
-        "p": 0.003939,
-        "r2_with_country_effect": 0.243244,
-        "r2_with_country_effect_weighted": 0.226888
+        "explained_percent": 33.905941,
+        "p": 0.000438,
+        "r2_with_country_effect": 0.338661,
+        "r2_with_country_effect_weighted": 0.32929
       },
       "pc1_no_immigration": {
-        "explained_percent": 12.274246,
-        "p": 0.047285,
-        "r2_with_country_effect": 0.123995,
-        "r2_with_country_effect_weighted": 0.108714
+        "explained_percent": 20.035694,
+        "p": 0.009709,
+        "r2_with_country_effect": 0.200638,
+        "r2_with_country_effect_weighted": 0.189594
       }
     }
   }
