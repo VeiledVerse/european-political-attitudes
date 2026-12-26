@@ -1,0 +1,21 @@
+project:
+  render:
+    - "reports/*.qmd"
+  execute-dir: project
+
+lang: en
+date-format: "D MMMM YYYY"
+
+execute:
+  echo: false
+  warning: false
+  message: false
+
+format:
+  typst:
+    papersize: a4
+    margin: {x: 2.4cm, y: 2.4cm}
+    mainfont: Libertinus Serif
+    fontsize: 11pt
+    section-numbering: "1."
+    tbl-cap-location: top

@@ -1,0 +1,3355 @@
+{
+  "people": {
+    "data": {
+      "people": 50116,
+      "countries": 30,
+      "columns": 691,
+      "predictors": 21,
+      "first_interview": "2023-03-11",
+      "last_interview": "2024-12-01",
+      "by_video": 1846,
+      "answered": 48239,
+      "complete": 37318,
+      "train": 29856,
+      "test": 7462,
+      "clusters": 20835,
+      "alpha": 0.874434,
+      "median_score": 2,
+      "exactly_median": 0.276954,
+      "restrictive_dropped": 0.522846
+    },
+    "restrictive": {
+      "complete": 0.481644,
+      "answered": 0.490972,
+      "population": 0.409296
+    },
+    "missing": {
+      "lrscale": 0.149433,
+      "euftf": 0.075605,
+      "restrictive": 0.037453,
+      "stfgov": 0.03011,
+      "trstprl": 0.019914,
+      "gincdif": 0.018896,
+      "trstplt": 0.015544,
+      "hincfel": 0.014067,
+      "agea": 0.007842,
+      "eisced": 0.007622,
+      "rlgblg": 0.007343,
+      "pplfair": 0.006505,
+      "rlgatnd": 0.006206,
+      "ppltrst": 0.002873,
+      "domicil": 0.002075,
+      "polintr": 0.001896,
+      "netusoft": 0.000998,
+      "brncntr": 0.000639,
+      "gndr": 0,
+      "pdwrk": 0,
+      "uempla": 0
+    },
+    "by_country": [
+      {
+        "code": "SE",
+        "country": "Sweden",
+        "weighted": 0.149334,
+        "unweighted": 0.145833,
+        "in_models": 0.146161,
+        "answered": 1200,
+        "kept": 0.878862
+      },
+      {
+        "code": "NO",
+        "country": "Norway",
+        "weighted": 0.167819,
+        "unweighted": 0.162755,
+        "in_models": 0.17128,
+        "answered": 1321,
+        "kept": 0.864622
+      },
+      {
+        "code": "IS",
+        "country": "Iceland",
+        "weighted": 0.214118,
+        "unweighted": 0.245353,
+        "in_models": 0.243243,
+        "answered": 807,
+        "kept": 0.834917
+      },
+      {
+        "code": "GB",
+        "country": "United Kingdom",
+        "weighted": 0.290642,
+        "unweighted": 0.332495,
+        "in_models": 0.305851,
+        "answered": 1591,
+        "kept": 0.669834
+      },
+      {
+        "code": "ES",
+        "country": "Spain",
+        "weighted": 0.297002,
+        "unweighted": 0.295073,
+        "in_models": 0.286472,
+        "answered": 1786,
+        "kept": 0.817787
+      },
+      {
+        "code": "BE",
+        "country": "Belgium",
+        "weighted": 0.319129,
+        "unweighted": 0.309615,
+        "in_models": 0.307966,
+        "answered": 1560,
+        "kept": 0.882058
+      },
+      {
+        "code": "CH",
+        "country": "Switzerland",
+        "weighted": 0.33063,
+        "unweighted": 0.337594,
+        "in_models": 0.328597,
+        "answered": 1330,
+        "kept": 0.813584
+      },
+      {
+        "code": "FR",
+        "country": "France",
+        "weighted": 0.35104,
+        "unweighted": 0.343248,
+        "in_models": 0.32942,
+        "answered": 1681,
+        "kept": 0.769622
+      },
+      {
+        "code": "DE",
+        "country": "Germany",
+        "weighted": 0.358008,
+        "unweighted": 0.336344,
+        "in_models": 0.337226,
+        "answered": 2325,
+        "kept": 0.884711
+      },
+      {
+        "code": "SI",
+        "country": "Slovenia",
+        "weighted": 0.366812,
+        "unweighted": 0.364463,
+        "in_models": 0.369399,
+        "answered": 1210,
+        "kept": 0.733173
+      },
+      {
+        "code": "IE",
+        "country": "Ireland",
+        "weighted": 0.378218,
+        "unweighted": 0.410178,
+        "in_models": 0.394613,
+        "answered": 1965,
+        "kept": 0.736242
+      },
+      {
+        "code": "UA",
+        "country": "Ukraine",
+        "weighted": 0.383323,
+        "unweighted": 0.407407,
+        "in_models": 0.450962,
+        "answered": 2376,
+        "kept": 0.409996
+      },
+      {
+        "code": "NL",
+        "country": "Netherlands",
+        "weighted": 0.402861,
+        "unweighted": 0.395545,
+        "in_models": 0.394526,
+        "answered": 1661,
+        "kept": 0.883776
+      },
+      {
+        "code": "PT",
+        "country": "Portugal",
+        "weighted": 0.458213,
+        "unweighted": 0.456716,
+        "in_models": 0.43129,
+        "answered": 1340,
+        "kept": 0.689002
+      },
+      {
+        "code": "ME",
+        "country": "Montenegro",
+        "weighted": 0.459652,
+        "unweighted": 0.482892,
+        "in_models": 0.482282,
+        "answered": 1549,
+        "kept": 0.71908
+      },
+      {
+        "code": "IT",
+        "country": "Italy",
+        "weighted": 0.461831,
+        "unweighted": 0.464957,
+        "in_models": 0.472868,
+        "answered": 2768,
+        "kept": 0.675393
+      },
+      {
+        "code": "HR",
+        "country": "Croatia",
+        "weighted": 0.470182,
+        "unweighted": 0.466447,
+        "in_models": 0.444895,
+        "answered": 1520,
+        "kept": 0.789507
+      },
+      {
+        "code": "RS",
+        "country": "Serbia",
+        "weighted": 0.491077,
+        "unweighted": 0.514537,
+        "in_models": 0.493151,
+        "answered": 1479,
+        "kept": 0.560461
+      },
+      {
+        "code": "LT",
+        "country": "Lithuania",
+        "weighted": 0.502537,
+        "unweighted": 0.504164,
+        "in_models": 0.490426,
+        "answered": 1321,
+        "kept": 0.688645
+      },
+      {
+        "code": "FI",
+        "country": "Finland",
+        "weighted": 0.511427,
+        "unweighted": 0.507237,
+        "in_models": 0.49895,
+        "answered": 1520,
+        "kept": 0.914267
+      },
+      {
+        "code": "AT",
+        "country": "Austria",
+        "weighted": 0.541659,
+        "unweighted": 0.617918,
+        "in_models": 0.624475,
+        "answered": 2277,
+        "kept": 0.808836
+      },
+      {
+        "code": "LV",
+        "country": "Latvia",
+        "weighted": 0.544825,
+        "unweighted": 0.577682,
+        "in_models": 0.55794,
+        "answered": 1165,
+        "kept": 0.558307
+      },
+      {
+        "code": "PL",
+        "country": "Poland",
+        "weighted": 0.584774,
+        "unweighted": 0.578947,
+        "in_models": 0.573864,
+        "answered": 1387,
+        "kept": 0.732316
+      },
+      {
+        "code": "EE",
+        "country": "Estonia",
+        "weighted": 0.620524,
+        "unweighted": 0.621902,
+        "in_models": 0.599407,
+        "answered": 1251,
+        "kept": 0.781903
+      },
+      {
+        "code": "BG",
+        "country": "Bulgaria",
+        "weighted": 0.638888,
+        "unweighted": 0.631072,
+        "in_models": 0.635152,
+        "answered": 2182,
+        "kept": 0.736936
+      },
+      {
+        "code": "IL",
+        "country": "Israel",
+        "weighted": 0.733782,
+        "unweighted": 0.736047,
+        "in_models": 0.702703,
+        "answered": 860,
+        "kept": 0.571744
+      },
+      {
+        "code": "SK",
+        "country": "Slovakia",
+        "weighted": 0.759543,
+        "unweighted": 0.778255,
+        "in_models": 0.779736,
+        "answered": 1398,
+        "kept": 0.787101
+      },
+      {
+        "code": "GR",
+        "country": "Greece",
+        "weighted": 0.77756,
+        "unweighted": 0.802291,
+        "in_models": 0.804032,
+        "answered": 2706,
+        "kept": 0.773667
+      },
+      {
+        "code": "CY",
+        "country": "Cyprus",
+        "weighted": 0.808539,
+        "unweighted": 0.82406,
+        "in_models": 0.845545,
+        "answered": 665,
+        "kept": 0.737226
+      },
+      {
+        "code": "HU",
+        "country": "Hungary",
+        "weighted": 0.900129,
+        "unweighted": 0.905299,
+        "in_models": 0.895532,
+        "answered": 2038,
+        "kept": 0.750236
+      }
+    ],
+    "by_education": [
+      {
+        "answer": 1,
+        "population": 0.539277,
+        "unweighted": 0.6083,
+        "people": 2964
+      },
+      {
+        "answer": 2,
+        "population": 0.468682,
+        "unweighted": 0.53396,
+        "people": 7023
+      },
+      {
+        "answer": 3,
+        "population": 0.502295,
+        "unweighted": 0.572686,
+        "people": 6817
+      },
+      {
+        "answer": 4,
+        "population": 0.430571,
+        "unweighted": 0.551582,
+        "people": 11884
+      },
+      {
+        "answer": 5,
+        "population": 0.349169,
+        "unweighted": 0.443061,
+        "people": 5945
+      },
+      {
+        "answer": 6,
+        "population": 0.299355,
+        "unweighted": 0.400097,
+        "people": 6181
+      },
+      {
+        "answer": 7,
+        "population": 0.260419,
+        "unweighted": 0.337186,
+        "people": 7094
+      }
+    ],
+    "by_leftright": [
+      {
+        "answer": 0,
+        "population": 0.297132,
+        "unweighted": 0.439977,
+        "people": 1741
+      },
+      {
+        "answer": 1,
+        "population": 0.253379,
+        "unweighted": 0.381651,
+        "people": 1090
+      },
+      {
+        "answer": 2,
+        "population": 0.23598,
+        "unweighted": 0.328834,
+        "people": 2445
+      },
+      {
+        "answer": 3,
+        "population": 0.246678,
+        "unweighted": 0.337084,
+        "people": 4177
+      },
+      {
+        "answer": 4,
+        "population": 0.305059,
+        "unweighted": 0.40884,
+        "people": 3982
+      },
+      {
+        "answer": 5,
+        "population": 0.409237,
+        "unweighted": 0.494484,
+        "people": 13505
+      },
+      {
+        "answer": 6,
+        "population": 0.425249,
+        "unweighted": 0.501759,
+        "people": 3980
+      },
+      {
+        "answer": 7,
+        "population": 0.51739,
+        "unweighted": 0.557221,
+        "people": 4404
+      },
+      {
+        "answer": 8,
+        "population": 0.617226,
+        "unweighted": 0.616307,
+        "people": 3336
+      },
+      {
+        "answer": 9,
+        "population": 0.698084,
+        "unweighted": 0.698543,
+        "people": 1098
+      },
+      {
+        "answer": 10,
+        "population": 0.689676,
+        "unweighted": 0.679539,
+        "people": 1735
+      }
+    ],
+    "models": [
+      {
+        "model": "Logistic, without country",
+        "auc": 0.730087,
+        "low": 0.718815,
+        "high": 0.741359,
+        "accuracy": 0.667515,
+        "auc_population": 0.75407
+      },
+      {
+        "model": "Logistic, with country",
+        "auc": 0.783847,
+        "low": 0.773649,
+        "high": 0.794046,
+        "accuracy": 0.703699,
+        "auc_population": 0.791319
+      },
+      {
+        "model": "Linear discriminant",
+        "auc": 0.784146,
+        "low": 0.773955,
+        "high": 0.794336,
+        "accuracy": 0.703565,
+        "auc_population": 0.791157
+      },
+      {
+        "model": "Random forest",
+        "auc": 0.801736,
+        "low": 0.791929,
+        "high": 0.811543,
+        "accuracy": 0.723801,
+        "auc_population": 0.799476
+      },
+      {
+        "model": "Gradient boosting",
+        "auc": 0.804676,
+        "low": 0.794935,
+        "high": 0.814418,
+        "accuracy": 0.727553,
+        "auc_population": 0.806875
+      }
+    ],
+    "country_gain": {
+      "gap": 0.05376,
+      "interval": [
+        0.046198,
+        0.061323
+      ],
+      "p": 4.010904e-44
+    },
+    "boosting_lead": {
+      "gap": 0.00294,
+      "interval": [
+        -0.000732,
+        0.006612
+      ],
+      "p": 0.116585
+    },
+    "boosting_trees": 978,
+    "population_model": {
+      "with_country": 0.792119,
+      "without_country": 0.757599
+    },
+    "country_only": 0.710775,
+    "cross_validation": {
+      "mean": 0.806258,
+      "sd": 0.004939,
+      "interval": [
+        0.802725,
+        0.809791
+      ],
+      "folds": [
+        0.795508,
+        0.809122,
+        0.803767,
+        0.811084,
+        0.802026,
+        0.808413,
+        0.804808,
+        0.806214,
+        0.810755,
+        0.810881
+      ]
+    },
+    "importance": [
+      {
+        "question": "cntry",
+        "name": "Country",
+        "forest": 0.059179,
+        "boosting": 0.54511,
+        "left_out": 0.05376,
+        "left_out_population": 0.03452,
+        "second_target": 0.413937
+      },
+      {
+        "question": "euftf",
+        "name": "View on EU unification",
+        "forest": 0.020274,
+        "boosting": 0.112532,
+        "left_out": 0.013884,
+        "left_out_population": 0.014532,
+        "second_target": 0.171557
+      },
+      {
+        "question": "lrscale",
+        "name": "Left-right position",
+        "forest": 0.016234,
+        "boosting": 0.076383,
+        "left_out": 0.007174,
+        "left_out_population": 0.007361,
+        "second_target": 0.053862
+      },
+      {
+        "question": "agea",
+        "name": "Age",
+        "forest": 0.008074,
+        "boosting": 0.048588,
+        "left_out": 0.00353,
+        "left_out_population": 0.005666,
+        "second_target": 0.028677
+      },
+      {
+        "question": "eisced",
+        "name": "Education",
+        "forest": 0.009367,
+        "boosting": 0.044059,
+        "left_out": 0.001708,
+        "left_out_population": 0.004626,
+        "second_target": 0.024529
+      },
+      {
+        "question": "ppltrst",
+        "name": "People can be trusted",
+        "forest": 0.007476,
+        "boosting": 0.026403,
+        "left_out": 0.001533,
+        "left_out_population": 0.002498,
+        "second_target": 0.082871
+      },
+      {
+        "question": "netusoft",
+        "name": "Internet use",
+        "forest": 0.007095,
+        "boosting": 0.021879,
+        "left_out": 0.001021,
+        "left_out_population": 0.001345,
+        "second_target": 0.011407
+      },
+      {
+        "question": "trstprl",
+        "name": "Trust in parliament",
+        "forest": 0.008511,
+        "boosting": 0.017358,
+        "left_out": 0.000016,
+        "left_out_population": 0.000312,
+        "second_target": 0.070202
+      },
+      {
+        "question": "trstplt",
+        "name": "Trust in politicians",
+        "forest": 0.007873,
+        "boosting": 0.015963,
+        "left_out": 0.000378,
+        "left_out_population": 0.000364,
+        "second_target": 0.032356
+      },
+      {
+        "question": "pplfair",
+        "name": "People are fair",
+        "forest": 0.00504,
+        "boosting": 0.014713,
+        "left_out": 0.000445,
+        "left_out_population": 0.001785,
+        "second_target": 0.03348
+      },
+      {
+        "question": "gincdif",
+        "name": "View on income gaps",
+        "forest": 0.001906,
+        "boosting": 0.010877,
+        "left_out": 0.000347,
+        "left_out_population": 0.002871,
+        "second_target": 0.00741
+      },
+      {
+        "question": "rlgatnd",
+        "name": "Attends services",
+        "forest": 0.00495,
+        "boosting": 0.010287,
+        "left_out": -0.000126,
+        "left_out_population": 0.000084,
+        "second_target": 0.006304
+      },
+      {
+        "question": "stfgov",
+        "name": "Satisfied with government",
+        "forest": 0.004384,
+        "boosting": 0.010095,
+        "left_out": 0.000276,
+        "left_out_population": -0.000265,
+        "second_target": 0.012919
+      },
+      {
+        "question": "polintr",
+        "name": "Interest in politics",
+        "forest": 0.003199,
+        "boosting": 0.009833,
+        "left_out": 0.000318,
+        "left_out_population": -0.000407,
+        "second_target": 0.010575
+      },
+      {
+        "question": "domicil",
+        "name": "City or countryside",
+        "forest": 0.001387,
+        "boosting": 0.009317,
+        "left_out": 0.000461,
+        "left_out_population": 0.000434,
+        "second_target": 0.00893
+      },
+      {
+        "question": "hincfel",
+        "name": "Coping on income",
+        "forest": 0.006332,
+        "boosting": 0.008703,
+        "left_out": 0.001056,
+        "left_out_population": 0.001184,
+        "second_target": 0.009132
+      },
+      {
+        "question": "brncntr",
+        "name": "Born in the country",
+        "forest": 0.001585,
+        "boosting": 0.007093,
+        "left_out": 0.000727,
+        "left_out_population": 0.001187,
+        "second_target": 0.011811
+      },
+      {
+        "question": "rlgblg",
+        "name": "Belongs to a religion",
+        "forest": 0.004155,
+        "boosting": 0.004035,
+        "left_out": 0.000124,
+        "left_out_population": 9.369175e-06,
+        "second_target": 0.006204
+      },
+      {
+        "question": "gndr",
+        "name": "Gender",
+        "forest": 0.000378,
+        "boosting": 0.002976,
+        "left_out": 0.000604,
+        "left_out_population": 0.000217,
+        "second_target": 0.001507
+      },
+      {
+        "question": "uempla",
+        "name": "Unemployed",
+        "forest": 0.00025,
+        "boosting": 0.002106,
+        "left_out": -0.000175,
+        "left_out_population": -5.729432e-07,
+        "second_target": 0.000627
+      },
+      {
+        "question": "pdwrk",
+        "name": "In paid work",
+        "forest": 0.001274,
+        "boosting": 0.001691,
+        "left_out": 0.000367,
+        "left_out_population": 0.000608,
+        "second_target": 0.001704
+      }
+    ],
+    "country_test": {
+      "people": 40968,
+      "person": {
+        "country": 0.71032,
+        "three": 0.649886,
+        "three_curved": 0.665049,
+        "gap_other_people": [
+          0.053472,
+          0.067443
+        ],
+        "gap_other_countries": [
+          -0.020256,
+          0.0948
+        ],
+        "gap_curved_other_people": [
+          0.038383,
+          0.052305
+        ],
+        "gap_curved_other_countries": [
+          -0.028745,
+          0.076809
+        ]
+      },
+      "country": {
+        "country": 0.709163,
+        "three": 0.641132,
+        "three_curved": 0.656277,
+        "gap_other_people": [
+          0.06099,
+          0.076926
+        ],
+        "gap_other_countries": [
+          -0.015408,
+          0.106523
+        ],
+        "gap_curved_other_people": [
+          0.044648,
+          0.06187
+        ],
+        "gap_curved_other_countries": [
+          -0.023289,
+          0.085002
+        ]
+      },
+      "population": {
+        "country": 0.651657,
+        "three": 0.691685,
+        "three_curved": 0.702689,
+        "gap_other_people": [
+          -0.050504,
+          -0.028257
+        ],
+        "gap_other_countries": [
+          -0.120881,
+          0.035688
+        ],
+        "gap_curved_other_people": [
+          -0.061466,
+          -0.038705
+        ],
+        "gap_curved_other_countries": [
+          -0.132803,
+          0.025991
+        ]
+      }
+    },
+    "coefficients": [
+      {
+        "term": "(Intercept)",
+        "estimate": -0.499259,
+        "error": 0.178404,
+        "p": 0.00514
+      },
+      {
+        "term": "cntryAT",
+        "estimate": 0.936459,
+        "error": 0.108101,
+        "p": 4.959256e-18
+      },
+      {
+        "term": "cntryBE",
+        "estimate": -0.126574,
+        "error": 0.108249,
+        "p": 0.2423
+      },
+      {
+        "term": "cntryBG",
+        "estimate": 0.927938,
+        "error": 0.109246,
+        "p": 2.139344e-17
+      },
+      {
+        "term": "cntryCH",
+        "estimate": -0.075074,
+        "error": 0.107368,
+        "p": 0.484418
+      },
+      {
+        "term": "cntryCY",
+        "estimate": 2.184421,
+        "error": 0.178877,
+        "p": 3.590359e-34
+      },
+      {
+        "term": "cntryDE",
+        "estimate": 0.122125,
+        "error": 0.108984,
+        "p": 0.262485
+      },
+      {
+        "term": "cntryEE",
+        "estimate": 1.125309,
+        "error": 0.110175,
+        "p": 1.984006e-24
+      },
+      {
+        "term": "cntryES",
+        "estimate": -0.320389,
+        "error": 0.108301,
+        "p": 0.003097
+      },
+      {
+        "term": "cntryFI",
+        "estimate": 0.815982,
+        "error": 0.103793,
+        "p": 3.990691e-15
+      },
+      {
+        "term": "cntryFR",
+        "estimate": -0.258697,
+        "error": 0.106995,
+        "p": 0.015623
+      },
+      {
+        "term": "cntryGB",
+        "estimate": -0.455057,
+        "error": 0.117214,
+        "p": 0.000104
+      },
+      {
+        "term": "cntryGR",
+        "estimate": 1.696064,
+        "error": 0.11138,
+        "p": 4.643945e-52
+      },
+      {
+        "term": "cntryHR",
+        "estimate": 0.020162,
+        "error": 0.10558,
+        "p": 0.848554
+      },
+      {
+        "term": "cntryHU",
+        "estimate": 2.575797,
+        "error": 0.140584,
+        "p": 2.34719e-74
+      },
+      {
+        "term": "cntryIE",
+        "estimate": 0.121553,
+        "error": 0.119264,
+        "p": 0.308124
+      },
+      {
+        "term": "cntryIL",
+        "estimate": 1.455559,
+        "error": 0.132685,
+        "p": 6.435676e-28
+      },
+      {
+        "term": "cntryIS",
+        "estimate": -0.351402,
+        "error": 0.143069,
+        "p": 0.014052
+      },
+      {
+        "term": "cntryLT",
+        "estimate": 0.639423,
+        "error": 0.121943,
+        "p": 1.591112e-07
+      },
+      {
+        "term": "cntryLV",
+        "estimate": 0.273499,
+        "error": 0.146003,
+        "p": 0.06105
+      },
+      {
+        "term": "cntryME",
+        "estimate": 0.413527,
+        "error": 0.130437,
+        "p": 0.001525
+      },
+      {
+        "term": "cntryNL",
+        "estimate": 0.358881,
+        "error": 0.103977,
+        "p": 0.000559
+      },
+      {
+        "term": "cntryNO",
+        "estimate": -0.86676,
+        "error": 0.124305,
+        "p": 3.205767e-12
+      },
+      {
+        "term": "cntryPL",
+        "estimate": 0.653311,
+        "error": 0.11407,
+        "p": 1.035632e-08
+      },
+      {
+        "term": "cntryPT",
+        "estimate": 0.241925,
+        "error": 0.122224,
+        "p": 0.047791
+      },
+      {
+        "term": "cntryRS",
+        "estimate": 0.220017,
+        "error": 0.120367,
+        "p": 0.067582
+      },
+      {
+        "term": "cntrySE",
+        "estimate": -1.018596,
+        "error": 0.137372,
+        "p": 1.267876e-13
+      },
+      {
+        "term": "cntrySI",
+        "estimate": -0.022524,
+        "error": 0.11262,
+        "p": 0.841483
+      },
+      {
+        "term": "cntrySK",
+        "estimate": 1.635406,
+        "error": 0.134461,
+        "p": 6.534744e-34
+      },
+      {
+        "term": "cntryUA",
+        "estimate": 0.117055,
+        "error": 0.130877,
+        "p": 0.371125
+      },
+      {
+        "term": "gndr2",
+        "estimate": -0.127764,
+        "error": 0.028762,
+        "p": 8.955705e-06
+      },
+      {
+        "term": "agea",
+        "estimate": 0.014479,
+        "error": 0.000989,
+        "p": 2.738815e-48
+      },
+      {
+        "term": "eisced",
+        "estimate": -0.10159,
+        "error": 0.009534,
+        "p": 1.939399e-26
+      },
+      {
+        "term": "domicil",
+        "estimate": 0.059185,
+        "error": 0.012773,
+        "p": 3.614922e-06
+      },
+      {
+        "term": "hincfel",
+        "estimate": 0.105112,
+        "error": 0.020525,
+        "p": 3.066384e-07
+      },
+      {
+        "term": "pdwrk1",
+        "estimate": 0.195475,
+        "error": 0.033928,
+        "p": 8.468651e-09
+      },
+      {
+        "term": "uempla1",
+        "estimate": -0.080693,
+        "error": 0.088767,
+        "p": 0.363336
+      },
+      {
+        "term": "lrscale",
+        "estimate": 0.157877,
+        "error": 0.006645,
+        "p": 5.350129e-123
+      },
+      {
+        "term": "polintr",
+        "estimate": 0.096722,
+        "error": 0.018026,
+        "p": 8.161584e-08
+      },
+      {
+        "term": "gincdif",
+        "estimate": 0.072108,
+        "error": 0.015119,
+        "p": 1.862627e-06
+      },
+      {
+        "term": "trstplt",
+        "estimate": -0.028392,
+        "error": 0.00957,
+        "p": 0.003014
+      },
+      {
+        "term": "trstprl",
+        "estimate": -0.041309,
+        "error": 0.009095,
+        "p": 5.608404e-06
+      },
+      {
+        "term": "stfgov",
+        "estimate": 0.01732,
+        "error": 0.007841,
+        "p": 0.02719
+      },
+      {
+        "term": "euftf",
+        "estimate": -0.148038,
+        "error": 0.005789,
+        "p": 6.860589e-142
+      },
+      {
+        "term": "ppltrst",
+        "estimate": -0.056268,
+        "error": 0.007703,
+        "p": 2.891716e-13
+      },
+      {
+        "term": "pplfair",
+        "estimate": -0.031682,
+        "error": 0.008187,
+        "p": 0.000109
+      },
+      {
+        "term": "rlgblg2",
+        "estimate": -0.04195,
+        "error": 0.03675,
+        "p": 0.253674
+      },
+      {
+        "term": "rlgatnd",
+        "estimate": -0.014016,
+        "error": 0.012244,
+        "p": 0.25234
+      },
+      {
+        "term": "brncntr2",
+        "estimate": -0.365557,
+        "error": 0.058077,
+        "p": 3.153297e-10
+      },
+      {
+        "term": "netusoft",
+        "estimate": -0.075134,
+        "error": 0.013773,
+        "p": 4.949048e-08
+      }
+    ],
+    "second_target": {
+      "auc": 0.822778,
+      "people": 36883,
+      "trees": 998
+    }
+  },
+  "countries": {
+    "people": 50116,
+    "countries": 30,
+    "questions": 19,
+    "columns_in_file": 691,
+    "largest_missing_share": 0.149433,
+    "largest_missing_question": "lrscale",
+    "interview_days": ["2023-03-11", "2024-12-01"],
+    "countries_with_clusters": 22,
+    "weight_range": [0.039726, 6.131321],
+    "variance_percent": [55.770822, 15.841451, 5.980885],
+    "variance_percent_unweighted": [56.498985, 15.554981, 6.249644],
+    "variance_percent_pc1_interval": [54.710557, 56.465817],
+    "eigenvalues": [10.596456, 3.009876, 1.136368, 0.953129],
+    "loadings": [
+      {
+        "item": "trstprl",
+        "PC1": -0.288086,
+        "PC2": 0.135046,
+        "PC3": 0.104264
+      },
+      {
+        "item": "trstlgl",
+        "PC1": -0.266103,
+        "PC2": 0.157483,
+        "PC3": 0.016157
+      },
+      {
+        "item": "trstplc",
+        "PC1": -0.252459,
+        "PC2": 0.096271,
+        "PC3": 0.072567
+      },
+      {
+        "item": "trstplt",
+        "PC1": -0.276342,
+        "PC2": 0.179864,
+        "PC3": 0.089331
+      },
+      {
+        "item": "trstprt",
+        "PC1": -0.277875,
+        "PC2": 0.1742,
+        "PC3": 0.083932
+      },
+      {
+        "item": "stfgov",
+        "PC1": -0.2153,
+        "PC2": 0.254662,
+        "PC3": 0.226416
+      },
+      {
+        "item": "stfdem",
+        "PC1": -0.288497,
+        "PC2": 0.10726,
+        "PC3": 0.012801
+      },
+      {
+        "item": "stfeco",
+        "PC1": -0.254171,
+        "PC2": 0.151803,
+        "PC3": 0.004718
+      },
+      {
+        "item": "stfhlth",
+        "PC1": -0.222431,
+        "PC2": -0.038336,
+        "PC3": -0.254444
+      },
+      {
+        "item": "happy",
+        "PC1": -0.264036,
+        "PC2": -0.013441,
+        "PC3": -0.097021
+      },
+      {
+        "item": "ppltrst",
+        "PC1": -0.286629,
+        "PC2": -0.014303,
+        "PC3": -0.131362
+      },
+      {
+        "item": "polintr",
+        "PC1": 0.246909,
+        "PC2": 0.04293,
+        "PC3": 0.212184
+      },
+      {
+        "item": "sclmeet",
+        "PC1": -0.133007,
+        "PC2": -0.258047,
+        "PC3": 0.055785
+      },
+      {
+        "item": "imsmetn",
+        "PC1": 0.131459,
+        "PC2": 0.407217,
+        "PC3": 0.275663
+      },
+      {
+        "item": "imdfetn",
+        "PC1": 0.189948,
+        "PC2": 0.403766,
+        "PC3": -0.140348
+      },
+      {
+        "item": "imbgeco",
+        "PC1": -0.211116,
+        "PC2": -0.336316,
+        "PC3": -0.09306
+      },
+      {
+        "item": "imwbcnt",
+        "PC1": -0.22547,
+        "PC2": -0.299373,
+        "PC3": -0.030984
+      },
+      {
+        "item": "euftf",
+        "PC1": 0.04021,
+        "PC2": -0.37986,
+        "PC3": 0.152379
+      },
+      {
+        "item": "lrscale",
+        "PC1": 0.065624,
+        "PC2": 0.198571,
+        "PC3": -0.805639
+      }
+    ],
+    "loadings_unweighted": [
+      {
+        "item": "trstprl",
+        "PC1": -0.284672,
+        "PC2": 0.145781,
+        "PC3": 0.095613
+      },
+      {
+        "item": "trstlgl",
+        "PC1": -0.266276,
+        "PC2": 0.164215,
+        "PC3": -0.017048
+      },
+      {
+        "item": "trstplc",
+        "PC1": -0.254001,
+        "PC2": 0.097445,
+        "PC3": 0.030304
+      },
+      {
+        "item": "trstplt",
+        "PC1": -0.273233,
+        "PC2": 0.185586,
+        "PC3": 0.076109
+      },
+      {
+        "item": "trstprt",
+        "PC1": -0.273427,
+        "PC2": 0.18713,
+        "PC3": 0.073524
+      },
+      {
+        "item": "stfgov",
+        "PC1": -0.204451,
+        "PC2": 0.275639,
+        "PC3": 0.177007
+      },
+      {
+        "item": "stfdem",
+        "PC1": -0.286082,
+        "PC2": 0.116968,
+        "PC3": -0.00831
+      },
+      {
+        "item": "stfeco",
+        "PC1": -0.252498,
+        "PC2": 0.157662,
+        "PC3": -0.009196
+      },
+      {
+        "item": "stfhlth",
+        "PC1": -0.223214,
+        "PC2": -0.039987,
+        "PC3": -0.152544
+      },
+      {
+        "item": "happy",
+        "PC1": -0.266006,
+        "PC2": -0.017016,
+        "PC3": -0.110578
+      },
+      {
+        "item": "ppltrst",
+        "PC1": -0.285401,
+        "PC2": -0.013708,
+        "PC3": -0.156257
+      },
+      {
+        "item": "polintr",
+        "PC1": 0.247932,
+        "PC2": 0.044439,
+        "PC3": 0.155363
+      },
+      {
+        "item": "sclmeet",
+        "PC1": -0.140368,
+        "PC2": -0.259477,
+        "PC3": 0.30342
+      },
+      {
+        "item": "imsmetn",
+        "PC1": 0.145383,
+        "PC2": 0.402253,
+        "PC3": 0.184955
+      },
+      {
+        "item": "imdfetn",
+        "PC1": 0.19877,
+        "PC2": 0.389841,
+        "PC3": -0.157449
+      },
+      {
+        "item": "imbgeco",
+        "PC1": -0.218561,
+        "PC2": -0.324503,
+        "PC3": -0.113719
+      },
+      {
+        "item": "imwbcnt",
+        "PC1": -0.229332,
+        "PC2": -0.289272,
+        "PC3": -0.085597
+      },
+      {
+        "item": "euftf",
+        "PC1": 0.009987,
+        "PC2": -0.401383,
+        "PC3": -0.06133
+      },
+      {
+        "item": "lrscale",
+        "PC1": 0.049062,
+        "PC2": 0.151851,
+        "PC3": -0.829356
+      }
+    ],
+    "scores": [
+      {
+        "code": "AT",
+        "country": "Austria",
+        "group": "Higher trust",
+        "PC1": -2.851934,
+        "PC2": 0.806631,
+        "PC3": -0.182112,
+        "silhouette": 0.544548,
+        "changes_side": 0,
+        "changes_side_by_sampling_unit": 0,
+        "average_trust": 0.74098,
+        "restrictive_share": 0.541659,
+        "country_effect": 0.972518
+      },
+      {
+        "code": "BE",
+        "country": "Belgium",
+        "group": "Higher trust",
+        "PC1": -1.851259,
+        "PC2": -0.571431,
+        "PC3": -0.190527,
+        "silhouette": 0.367269,
+        "changes_side": 0,
+        "changes_side_by_sampling_unit": 0,
+        "average_trust": 0.315193,
+        "restrictive_share": 0.319129,
+        "country_effect": -0.189397
+      },
+      {
+        "code": "BG",
+        "country": "Bulgaria",
+        "group": "Lower trust",
+        "PC1": 5.566975,
+        "PC2": -0.065592,
+        "PC3": -0.2459,
+        "silhouette": 0.516408,
+        "changes_side": 0,
+        "changes_side_by_sampling_unit": 0,
+        "average_trust": -1.347104,
+        "restrictive_share": 0.638888,
+        "country_effect": 0.821179
+      },
+      {
+        "code": "CH",
+        "country": "Switzerland",
+        "group": "Higher trust",
+        "PC1": -6.363651,
+        "PC2": 1.512306,
+        "PC3": 0.347384,
+        "silhouette": 0.592152,
+        "changes_side": 0,
+        "changes_side_by_sampling_unit": 0,
+        "average_trust": 1.620949,
+        "restrictive_share": 0.33063,
+        "country_effect": -0.134156
+      },
+      {
+        "code": "CY",
+        "country": "Cyprus",
+        "group": "Lower trust",
+        "PC1": 3.744514,
+        "PC2": 1.538354,
+        "PC3": 0.179015,
+        "silhouette": 0.545692,
+        "changes_side": 0,
+        "changes_side_by_sampling_unit": 0,
+        "average_trust": -0.874562,
+        "restrictive_share": 0.808539,
+        "country_effect": 2.172845
+      },
+      {
+        "code": "DE",
+        "country": "Germany",
+        "group": "Higher trust",
+        "PC1": -1.506358,
+        "PC2": -1.19182,
+        "PC3": 0.646193,
+        "silhouette": 0.242389,
+        "changes_side": 0.015,
+        "changes_side_by_sampling_unit": 0.032,
+        "average_trust": 0.451071,
+        "restrictive_share": 0.358008,
+        "country_effect": 0.02054
+      },
+      {
+        "code": "EE",
+        "country": "Estonia",
+        "group": "Lower trust",
+        "PC1": -0.004199,
+        "PC2": 0.65445,
+        "PC3": -1.334935,
+        "silhouette": 0.198917,
+        "changes_side": 0,
+        "changes_side_by_sampling_unit": 0,
+        "average_trust": 0.376787,
+        "restrictive_share": 0.620524,
+        "country_effect": 1.109967
+      },
+      {
+        "code": "ES",
+        "country": "Spain",
+        "group": "Lower trust",
+        "PC1": -0.587644,
+        "PC2": -2.483132,
+        "PC3": 0.706623,
+        "silhouette": -0.015709,
+        "changes_side": 0.166,
+        "changes_side_by_sampling_unit": 0.18,
+        "average_trust": -0.207705,
+        "restrictive_share": 0.297002,
+        "country_effect": -0.415302
+      },
+      {
+        "code": "FI",
+        "country": "Finland",
+        "group": "Higher trust",
+        "PC1": -5.515641,
+        "PC2": 1.101491,
+        "PC3": -0.991834,
+        "silhouette": 0.622121,
+        "changes_side": 0,
+        "changes_side_by_sampling_unit": 0,
+        "average_trust": 1.831633,
+        "restrictive_share": 0.511427,
+        "country_effect": 0.737799
+      },
+      {
+        "code": "FR",
+        "country": "France",
+        "group": "Lower trust",
+        "PC1": 0.499463,
+        "PC2": -0.677443,
+        "PC3": -0.009486,
+        "silhouette": 0.349216,
+        "changes_side": 0,
+        "changes_side_by_sampling_unit": 0,
+        "average_trust": -0.056349,
+        "restrictive_share": 0.35104,
+        "country_effect": -0.314842
+      },
+      {
+        "code": "GB",
+        "country": "United Kingdom",
+        "group": "Lower trust",
+        "PC1": -0.050853,
+        "PC2": -2.366401,
+        "PC3": 0.432668,
+        "silhouette": 0.138798,
+        "changes_side": 0.003,
+        "changes_side_by_sampling_unit": 0.01,
+        "average_trust": -0.263035,
+        "restrictive_share": 0.290642,
+        "country_effect": -0.370589
+      },
+      {
+        "code": "GR",
+        "country": "Greece",
+        "group": "Lower trust",
+        "PC1": 3.568748,
+        "PC2": 1.215908,
+        "PC3": -0.098955,
+        "silhouette": 0.559001,
+        "changes_side": 0,
+        "changes_side_by_sampling_unit": 0,
+        "average_trust": -0.564438,
+        "restrictive_share": 0.77756,
+        "country_effect": 1.735274
+      },
+      {
+        "code": "HR",
+        "country": "Croatia",
+        "group": "Lower trust",
+        "PC1": 2.913633,
+        "PC2": -1.2406,
+        "PC3": -0.575225,
+        "silhouette": 0.535245,
+        "changes_side": 0,
+        "changes_side_by_sampling_unit": 0,
+        "average_trust": -1.388327,
+        "restrictive_share": 0.470182,
+        "country_effect": -0.016538
+      },
+      {
+        "code": "HU",
+        "country": "Hungary",
+        "group": "Lower trust",
+        "PC1": 2.452652,
+        "PC2": 5.111355,
+        "PC3": 0.325685,
+        "silhouette": 0.303468,
+        "changes_side": 0,
+        "changes_side_by_sampling_unit": 0,
+        "average_trust": 0.282748,
+        "restrictive_share": 0.900129,
+        "country_effect": 2.476271
+      },
+      {
+        "code": "IE",
+        "country": "Ireland",
+        "group": "Higher trust",
+        "PC1": -2.110098,
+        "PC2": 0.252792,
+        "PC3": 0.934548,
+        "silhouette": 0.414929,
+        "changes_side": 0,
+        "changes_side_by_sampling_unit": 0,
+        "average_trust": 0.491935,
+        "restrictive_share": 0.378218,
+        "country_effect": 0.004509
+      },
+      {
+        "code": "IL",
+        "country": "Israel",
+        "group": "Lower trust",
+        "PC1": 0.808761,
+        "PC2": 0.624706,
+        "PC3": -2.931049,
+        "silhouette": 0.280309,
+        "changes_side": 0,
+        "changes_side_by_sampling_unit": 0,
+        "average_trust": -0.611015,
+        "restrictive_share": 0.733782,
+        "country_effect": 1.400905
+      },
+      {
+        "code": "IS",
+        "country": "Iceland",
+        "group": "Higher trust",
+        "PC1": -3.805029,
+        "PC2": -2.20699,
+        "PC3": 0.294601,
+        "silhouette": 0.531857,
+        "changes_side": 0,
+        "changes_side_by_sampling_unit": 0,
+        "average_trust": 0.835875,
+        "restrictive_share": 0.214118,
+        "country_effect": -0.311324
+      },
+      {
+        "code": "IT",
+        "country": "Italy",
+        "group": "Lower trust",
+        "PC1": 1.294445,
+        "PC2": 1.109613,
+        "PC3": 0.329284,
+        "silhouette": 0.453324,
+        "changes_side": 0,
+        "changes_side_by_sampling_unit": 0,
+        "average_trust": -0.035929,
+        "restrictive_share": 0.461831,
+        "country_effect": 0
+      },
+      {
+        "code": "LT",
+        "country": "Lithuania",
+        "group": "Lower trust",
+        "PC1": 0.219385,
+        "PC2": -0.56334,
+        "PC3": -0.174794,
+        "silhouette": 0.283523,
+        "changes_side": 0,
+        "changes_side_by_sampling_unit": 0,
+        "average_trust": -0.007291,
+        "restrictive_share": 0.502537,
+        "country_effect": 0.526679
+      },
+      {
+        "code": "LV",
+        "country": "Latvia",
+        "group": "Lower trust",
+        "PC1": 3.270236,
+        "PC2": 0.197959,
+        "PC3": -1.992066,
+        "silhouette": 0.513262,
+        "changes_side": 0,
+        "changes_side_by_sampling_unit": 0,
+        "average_trust": -0.931212,
+        "restrictive_share": 0.544825,
+        "country_effect": 0.385733
+      },
+      {
+        "code": "ME",
+        "country": "Montenegro",
+        "group": "Lower trust",
+        "PC1": 2.211267,
+        "PC2": -0.279433,
+        "PC3": 3.052959,
+        "silhouette": 0.392716,
+        "changes_side": 0,
+        "changes_side_by_sampling_unit": 0,
+        "average_trust": -0.494916,
+        "restrictive_share": 0.459652,
+        "country_effect": 0.273007
+      },
+      {
+        "code": "NL",
+        "country": "Netherlands",
+        "group": "Higher trust",
+        "PC1": -3.940216,
+        "PC2": 0.54665,
+        "PC3": -0.035851,
+        "silhouette": 0.656107,
+        "changes_side": 0,
+        "changes_side_by_sampling_unit": 0,
+        "average_trust": 1.135997,
+        "restrictive_share": 0.402861,
+        "country_effect": 0.281475
+      },
+      {
+        "code": "NO",
+        "country": "Norway",
+        "group": "Higher trust",
+        "PC1": -5.944917,
+        "PC2": -0.047987,
+        "PC3": -0.336007,
+        "silhouette": 0.647867,
+        "changes_side": 0,
+        "changes_side_by_sampling_unit": 0,
+        "average_trust": 1.740444,
+        "restrictive_share": 0.167819,
+        "country_effect": -0.913371
+      },
+      {
+        "code": "PL",
+        "country": "Poland",
+        "group": "Lower trust",
+        "PC1": 1.133848,
+        "PC2": 0.896229,
+        "PC3": -0.893478,
+        "silhouette": 0.433544,
+        "changes_side": 0,
+        "changes_side_by_sampling_unit": 0,
+        "average_trust": -0.73535,
+        "restrictive_share": 0.584774,
+        "country_effect": 0.633038
+      },
+      {
+        "code": "PT",
+        "country": "Portugal",
+        "group": "Lower trust",
+        "PC1": 1.758766,
+        "PC2": -1.239037,
+        "PC3": 0.916025,
+        "silhouette": 0.475192,
+        "changes_side": 0,
+        "changes_side_by_sampling_unit": 0,
+        "average_trust": -0.433064,
+        "restrictive_share": 0.458213,
+        "country_effect": 0.125698
+      },
+      {
+        "code": "RS",
+        "country": "Serbia",
+        "group": "Lower trust",
+        "PC1": 2.028065,
+        "PC2": -0.298229,
+        "PC3": 0.761413,
+        "silhouette": 0.529686,
+        "changes_side": 0,
+        "changes_side_by_sampling_unit": 0,
+        "average_trust": -0.724574,
+        "restrictive_share": 0.491077,
+        "country_effect": 0.218633
+      },
+      {
+        "code": "SE",
+        "country": "Sweden",
+        "group": "Higher trust",
+        "PC1": -4.606251,
+        "PC2": -0.722456,
+        "PC3": -0.075584,
+        "silhouette": 0.664263,
+        "changes_side": 0,
+        "changes_side_by_sampling_unit": 0,
+        "average_trust": 1.301943,
+        "restrictive_share": 0.149334,
+        "country_effect": -1.150468
+      },
+      {
+        "code": "SI",
+        "country": "Slovenia",
+        "group": "Lower trust",
+        "PC1": 0.105667,
+        "PC2": -0.458509,
+        "PC3": 0.499819,
+        "silhouette": 0.241089,
+        "changes_side": 0,
+        "changes_side_by_sampling_unit": 0,
+        "average_trust": -0.23949,
+        "restrictive_share": 0.366812,
+        "country_effect": -0.064393
+      },
+      {
+        "code": "SK",
+        "country": "Slovakia",
+        "group": "Lower trust",
+        "PC1": 2.43385,
+        "PC2": 3.03455,
+        "PC3": 1.457354,
+        "silhouette": 0.407571,
+        "changes_side": 0,
+        "changes_side_by_sampling_unit": 0,
+        "average_trust": -0.125996,
+        "restrictive_share": 0.759543,
+        "country_effect": 1.493594
+      },
+      {
+        "code": "UA",
+        "country": "Ukraine",
+        "group": "Lower trust",
+        "PC1": 5.127772,
+        "PC2": -4.190594,
+        "PC3": -0.815769,
+        "silhouette": 0.39046,
+        "changes_side": 0,
+        "changes_side_by_sampling_unit": 0,
+        "average_trust": -2.085198,
+        "restrictive_share": 0.383323,
+        "country_effect": 0.204456
+      }
+    ],
+    "scores_unweighted": [
+      {
+        "code": "AT",
+        "PC1": -2.038173,
+        "PC2": 1.457542,
+        "PC3": 0.198004
+      },
+      {
+        "code": "BE",
+        "PC1": -2.1697,
+        "PC2": -0.727815,
+        "PC3": -0.1669
+      },
+      {
+        "code": "BG",
+        "PC1": 5.246968,
+        "PC2": -0.474122,
+        "PC3": 0.030321
+      },
+      {
+        "code": "CH",
+        "PC1": -6.118046,
+        "PC2": 1.652691,
+        "PC3": 0.417268
+      },
+      {
+        "code": "CY",
+        "PC1": 3.595846,
+        "PC2": 1.295283,
+        "PC3": -0.37629
+      },
+      {
+        "code": "DE",
+        "PC1": -2.269277,
+        "PC2": -1.214776,
+        "PC3": 0.58714
+      },
+      {
+        "code": "EE",
+        "PC1": -0.120825,
+        "PC2": 0.46284,
+        "PC3": -1.785201
+      },
+      {
+        "code": "ES",
+        "PC1": -0.631578,
+        "PC2": -2.548453,
+        "PC3": 0.617863
+      },
+      {
+        "code": "FI",
+        "PC1": -5.565704,
+        "PC2": 1.042597,
+        "PC3": -1.404957
+      },
+      {
+        "code": "FR",
+        "PC1": 0.411002,
+        "PC2": -0.826232,
+        "PC3": 0.400781
+      },
+      {
+        "code": "GB",
+        "PC1": 0.41219,
+        "PC2": -2.032746,
+        "PC3": 0.327199
+      },
+      {
+        "code": "GR",
+        "PC1": 3.67832,
+        "PC2": 1.192785,
+        "PC3": -0.407727
+      },
+      {
+        "code": "HR",
+        "PC1": 2.897405,
+        "PC2": -1.450401,
+        "PC3": -0.093047
+      },
+      {
+        "code": "HU",
+        "PC1": 2.689443,
+        "PC2": 5.014799,
+        "PC3": -0.589336
+      },
+      {
+        "code": "IE",
+        "PC1": -1.884536,
+        "PC2": 0.695905,
+        "PC3": 0.214743
+      },
+      {
+        "code": "IL",
+        "PC1": 0.870131,
+        "PC2": 0.381483,
+        "PC3": -2.115329
+      },
+      {
+        "code": "IS",
+        "PC1": -4.381103,
+        "PC2": -1.902261,
+        "PC3": -0.056648
+      },
+      {
+        "code": "IT",
+        "PC1": 1.227317,
+        "PC2": 0.952468,
+        "PC3": 0.477755
+      },
+      {
+        "code": "LT",
+        "PC1": 0.361669,
+        "PC2": -0.564572,
+        "PC3": -0.615687
+      },
+      {
+        "code": "LV",
+        "PC1": 3.296402,
+        "PC2": 0.181983,
+        "PC3": -1.858145
+      },
+      {
+        "code": "ME",
+        "PC1": 2.132217,
+        "PC2": -0.037255,
+        "PC3": 2.680324
+      },
+      {
+        "code": "NL",
+        "PC1": -3.937783,
+        "PC2": 0.482661,
+        "PC3": 0.139537
+      },
+      {
+        "code": "NO",
+        "PC1": -6.10955,
+        "PC2": -0.052909,
+        "PC3": 0.072386
+      },
+      {
+        "code": "PL",
+        "PC1": 1.226223,
+        "PC2": 0.630559,
+        "PC3": -1.284085
+      },
+      {
+        "code": "PT",
+        "PC1": 1.775993,
+        "PC2": -1.353915,
+        "PC3": 1.082501
+      },
+      {
+        "code": "RS",
+        "PC1": 1.979142,
+        "PC2": -0.003439,
+        "PC3": 1.617158
+      },
+      {
+        "code": "SE",
+        "PC1": -4.698881,
+        "PC2": -0.737371,
+        "PC3": 0.354721
+      },
+      {
+        "code": "SI",
+        "PC1": 0.041441,
+        "PC2": -0.569237,
+        "PC3": 0.364193
+      },
+      {
+        "code": "SK",
+        "PC1": 3.091161,
+        "PC2": 3.156831,
+        "PC3": 2.198384
+      },
+      {
+        "code": "UA",
+        "PC1": 4.992285,
+        "PC2": -4.104921,
+        "PC3": -1.026924
+      }
+    ],
+    "averages": [
+      {
+        "code": "AT",
+        "trstprl": 5.254721,
+        "trstlgl": 6.693033,
+        "trstplc": 7.121728,
+        "trstplt": 3.957397,
+        "trstprt": 3.919119,
+        "stfgov": 4.139804,
+        "stfdem": 5.853021,
+        "stfeco": 5.574129,
+        "stfhlth": 6.588257,
+        "happy": 7.850068,
+        "ppltrst": 6.020479,
+        "polintr": 2.412316,
+        "sclmeet": 4.970541,
+        "imsmetn": 1.975966,
+        "imdfetn": 2.458516,
+        "imbgeco": 6.0085,
+        "imwbcnt": 4.791337,
+        "euftf": 4.87301,
+        "lrscale": 4.764947
+      },
+      {
+        "code": "BE",
+        "trstprl": 4.626037,
+        "trstlgl": 5.342442,
+        "trstplc": 6.530834,
+        "trstplt": 4.13972,
+        "trstprt": 3.908764,
+        "stfgov": 4.41432,
+        "stfdem": 5.223386,
+        "stfeco": 5.034422,
+        "stfhlth": 7.197071,
+        "happy": 7.698229,
+        "ppltrst": 5.393793,
+        "polintr": 2.628578,
+        "sclmeet": 5.0984,
+        "imsmetn": 1.892311,
+        "imdfetn": 2.083949,
+        "imbgeco": 5.515423,
+        "imwbcnt": 5.317082,
+        "euftf": 5.72777,
+        "lrscale": 5.018782
+      },
+      {
+        "code": "BG",
+        "trstprl": 2.43495,
+        "trstlgl": 3.948343,
+        "trstplc": 5.115191,
+        "trstplt": 2.165999,
+        "trstprt": 2.220346,
+        "stfgov": 2.681308,
+        "stfdem": 3.364115,
+        "stfeco": 3.02316,
+        "stfhlth": 3.841288,
+        "happy": 6.327705,
+        "ppltrst": 3.710035,
+        "polintr": 2.887991,
+        "sclmeet": 4.962106,
+        "imsmetn": 2.269735,
+        "imdfetn": 2.747924,
+        "imbgeco": 3.97415,
+        "imwbcnt": 3.779793,
+        "euftf": 5.710219,
+        "lrscale": 5.38485
+      },
+      {
+        "code": "CH",
+        "trstprl": 6.422798,
+        "trstlgl": 6.847473,
+        "trstplc": 7.320816,
+        "trstplt": 5.521379,
+        "trstprt": 5.305648,
+        "stfgov": 6.566056,
+        "stfdem": 7.532563,
+        "stfeco": 6.881082,
+        "stfhlth": 6.861425,
+        "happy": 8.137239,
+        "ppltrst": 5.829151,
+        "polintr": 2.391495,
+        "sclmeet": 5.124463,
+        "imsmetn": 1.838443,
+        "imdfetn": 2.096652,
+        "imbgeco": 6.477168,
+        "imwbcnt": 5.832762,
+        "euftf": 5.003811,
+        "lrscale": 5.009101
+      },
+      {
+        "code": "CY",
+        "trstprl": 3.856058,
+        "trstlgl": 4.294383,
+        "trstplc": 5.093593,
+        "trstplt": 2.682821,
+        "trstprt": 2.482863,
+        "stfgov": 3.926779,
+        "stfdem": 4.406779,
+        "stfeco": 3.621005,
+        "stfhlth": 5.576021,
+        "happy": 6.987721,
+        "ppltrst": 4.092466,
+        "polintr": 2.975958,
+        "sclmeet": 4.063566,
+        "imsmetn": 2.374443,
+        "imdfetn": 2.880309,
+        "imbgeco": 3.682878,
+        "imwbcnt": 3.740407,
+        "euftf": 5.792117,
+        "lrscale": 5.202103
+      },
+      {
+        "code": "DE",
+        "trstprl": 4.726065,
+        "trstlgl": 6.110024,
+        "trstplc": 6.99063,
+        "trstplt": 3.728494,
+        "trstprt": 3.812816,
+        "stfgov": 3.66508,
+        "stfdem": 5.52137,
+        "stfeco": 4.562842,
+        "stfhlth": 5.120945,
+        "happy": 7.594106,
+        "ppltrst": 4.908746,
+        "polintr": 2.271568,
+        "sclmeet": 4.813694,
+        "imsmetn": 1.735742,
+        "imdfetn": 2.117855,
+        "imbgeco": 5.773398,
+        "imwbcnt": 5.073254,
+        "euftf": 5.913846,
+        "lrscale": 4.533989
+      },
+      {
+        "code": "EE",
+        "trstprl": 4.525211,
+        "trstlgl": 6.123379,
+        "trstplc": 7.369068,
+        "trstplt": 3.431153,
+        "trstprt": 3.548695,
+        "stfgov": 3.433945,
+        "stfdem": 5.083063,
+        "stfeco": 3.843483,
+        "stfhlth": 5.688108,
+        "happy": 7.313832,
+        "ppltrst": 5.579423,
+        "polintr": 2.639177,
+        "sclmeet": 4.246329,
+        "imsmetn": 2.070124,
+        "imdfetn": 2.476396,
+        "imbgeco": 5.251904,
+        "imwbcnt": 4.734008,
+        "euftf": 5.66942,
+        "lrscale": 5.648299
+      },
+      {
+        "code": "ES",
+        "trstprl": 4.288805,
+        "trstlgl": 5.20539,
+        "trstplc": 6.924615,
+        "trstplt": 2.763866,
+        "trstprt": 2.756888,
+        "stfgov": 3.755484,
+        "stfdem": 4.745046,
+        "stfeco": 4.31889,
+        "stfhlth": 5.499582,
+        "happy": 7.864414,
+        "ppltrst": 5.269169,
+        "polintr": 2.751547,
+        "sclmeet": 5.258016,
+        "imsmetn": 1.905998,
+        "imdfetn": 2.016842,
+        "imbgeco": 6.199274,
+        "imwbcnt": 5.882289,
+        "euftf": 6.238283,
+        "lrscale": 4.628822
+      },
+      {
+        "code": "FI",
+        "trstprl": 6.389143,
+        "trstlgl": 7.314753,
+        "trstplc": 8.225917,
+        "trstplt": 5.272334,
+        "trstprt": 5.354647,
+        "stfgov": 4.782055,
+        "stfdem": 6.740897,
+        "stfeco": 5.517224,
+        "stfhlth": 6.379218,
+        "happy": 8.037696,
+        "ppltrst": 6.808296,
+        "polintr": 2.261617,
+        "sclmeet": 4.898252,
+        "imsmetn": 1.944539,
+        "imdfetn": 2.318688,
+        "imbgeco": 6.324834,
+        "imwbcnt": 5.982682,
+        "euftf": 5.46095,
+        "lrscale": 5.462932
+      },
+      {
+        "code": "FR",
+        "trstprl": 4.101354,
+        "trstlgl": 5.038514,
+        "trstplc": 6.361731,
+        "trstplt": 3.737302,
+        "trstprt": 3.374203,
+        "stfgov": 3.709487,
+        "stfdem": 4.219331,
+        "stfeco": 3.625264,
+        "stfhlth": 5.403176,
+        "happy": 7.430988,
+        "ppltrst": 4.470868,
+        "polintr": 2.695144,
+        "sclmeet": 5.262303,
+        "imsmetn": 1.969845,
+        "imdfetn": 2.162787,
+        "imbgeco": 5.361595,
+        "imwbcnt": 5.066561,
+        "euftf": 5.187769,
+        "lrscale": 5.043201
+      },
+      {
+        "code": "GB",
+        "trstprl": 3.805066,
+        "trstlgl": 5.628603,
+        "trstplc": 5.909621,
+        "trstplt": 3.054416,
+        "trstprt": 3.253937,
+        "stfgov": 3.04853,
+        "stfdem": 4.489901,
+        "stfeco": 3.3174,
+        "stfhlth": 4.822539,
+        "happy": 7.495553,
+        "ppltrst": 5.39841,
+        "polintr": 2.516889,
+        "sclmeet": 4.773601,
+        "imsmetn": 1.914593,
+        "imdfetn": 1.99221,
+        "imbgeco": 6.387866,
+        "imwbcnt": 6.325202,
+        "euftf": 5.405276,
+        "lrscale": 4.486998
+      },
+      {
+        "code": "GR",
+        "trstprl": 3.223494,
+        "trstlgl": 5.385869,
+        "trstplc": 5.980381,
+        "trstplt": 2.68976,
+        "trstprt": 2.79372,
+        "stfgov": 3.567057,
+        "stfdem": 4.208413,
+        "stfeco": 3.355833,
+        "stfhlth": 3.28754,
+        "happy": 6.79857,
+        "ppltrst": 4.457911,
+        "polintr": 2.958282,
+        "sclmeet": 4.174033,
+        "imsmetn": 2.033806,
+        "imdfetn": 2.888041,
+        "imbgeco": 4.155114,
+        "imwbcnt": 4.226733,
+        "euftf": 5.217062,
+        "lrscale": 5.295072
+      },
+      {
+        "code": "HR",
+        "trstprl": 3.007914,
+        "trstlgl": 3.100011,
+        "trstplc": 5.407544,
+        "trstplt": 1.995298,
+        "trstprt": 2.104925,
+        "stfgov": 3.334458,
+        "stfdem": 4.45696,
+        "stfeco": 3.726357,
+        "stfhlth": 5.338849,
+        "happy": 7.52671,
+        "ppltrst": 4.584231,
+        "polintr": 3.078943,
+        "sclmeet": 5.282536,
+        "imsmetn": 2.036565,
+        "imdfetn": 2.332099,
+        "imbgeco": 4.941282,
+        "imwbcnt": 4.902461,
+        "euftf": 5.313294,
+        "lrscale": 5.24101
+      },
+      {
+        "code": "HU",
+        "trstprl": 4.573703,
+        "trstlgl": 5.39312,
+        "trstplc": 6.238215,
+        "trstplt": 4.118591,
+        "trstprt": 4.05853,
+        "stfgov": 4.302094,
+        "stfdem": 4.350055,
+        "stfeco": 4.195817,
+        "stfhlth": 3.616023,
+        "happy": 7.216017,
+        "ppltrst": 4.523104,
+        "polintr": 2.812091,
+        "sclmeet": 3.479215,
+        "imsmetn": 2.921729,
+        "imdfetn": 3.291837,
+        "imbgeco": 3.613241,
+        "imwbcnt": 3.866503,
+        "euftf": 4.615212,
+        "lrscale": 5.51422
+      },
+      {
+        "code": "IE",
+        "trstprl": 5.03555,
+        "trstlgl": 5.711035,
+        "trstplc": 6.350645,
+        "trstplt": 4.229128,
+        "trstprt": 4.187365,
+        "stfgov": 4.954682,
+        "stfdem": 5.876984,
+        "stfeco": 5.285092,
+        "stfhlth": 4.565758,
+        "happy": 7.712034,
+        "ppltrst": 5.439057,
+        "polintr": 2.65188,
+        "sclmeet": 4.281899,
+        "imsmetn": 2.049758,
+        "imdfetn": 2.194955,
+        "imbgeco": 6.206723,
+        "imwbcnt": 6.259204,
+        "euftf": 5.341813,
+        "lrscale": 4.777742
+      },
+      {
+        "code": "IL",
+        "trstprl": 3.858466,
+        "trstlgl": 4.548565,
+        "trstplc": 4.754371,
+        "trstplt": 3.217737,
+        "trstprt": 3.354865,
+        "stfgov": 3.843909,
+        "stfdem": 4.254068,
+        "stfeco": 4.670288,
+        "stfhlth": 6.504923,
+        "happy": 7.410085,
+        "ppltrst": 5.177623,
+        "polintr": 2.440266,
+        "sclmeet": 5.380408,
+        "imsmetn": 1.822924,
+        "imdfetn": 2.941631,
+        "imbgeco": 4.926477,
+        "imwbcnt": 4.75062,
+        "euftf": 4.853536,
+        "lrscale": 5.964723
+      },
+      {
+        "code": "IS",
+        "trstprl": 5.411748,
+        "trstlgl": 5.872194,
+        "trstplc": 6.911861,
+        "trstplt": 4.562213,
+        "trstprt": 4.528525,
+        "stfgov": 4.112078,
+        "stfdem": 5.853904,
+        "stfeco": 4.427523,
+        "stfhlth": 5.1343,
+        "happy": 7.854848,
+        "ppltrst": 6.413057,
+        "polintr": 2.383594,
+        "sclmeet": 5.278108,
+        "imsmetn": 1.597384,
+        "imdfetn": 1.823758,
+        "imbgeco": 6.716944,
+        "imwbcnt": 6.953022,
+        "euftf": 5.629568,
+        "lrscale": 4.677422
+      },
+      {
+        "code": "IT",
+        "trstprl": 4.304917,
+        "trstlgl": 5.409956,
+        "trstplc": 6.537115,
+        "trstplt": 3.294797,
+        "trstprt": 3.256894,
+        "stfgov": 4.128866,
+        "stfdem": 4.916252,
+        "stfeco": 3.996548,
+        "stfhlth": 4.91666,
+        "happy": 6.868678,
+        "ppltrst": 4.48958,
+        "polintr": 2.986981,
+        "sclmeet": 4.733542,
+        "imsmetn": 2.150592,
+        "imdfetn": 2.384541,
+        "imbgeco": 5.035352,
+        "imwbcnt": 4.443143,
+        "euftf": 4.750211,
+        "lrscale": 5.155207
+      },
+      {
+        "code": "LT",
+        "trstprl": 3.792114,
+        "trstlgl": 5.348798,
+        "trstplc": 6.842727,
+        "trstplt": 3.507308,
+        "trstprt": 3.398079,
+        "stfgov": 4.086057,
+        "stfdem": 4.685907,
+        "stfeco": 4.638666,
+        "stfhlth": 4.548493,
+        "happy": 7.499094,
+        "ppltrst": 5.103781,
+        "polintr": 2.754998,
+        "sclmeet": 4.305828,
+        "imsmetn": 1.887459,
+        "imdfetn": 2.327921,
+        "imbgeco": 5.622491,
+        "imwbcnt": 5.221917,
+        "euftf": 6.238296,
+        "lrscale": 5.276986
+      },
+      {
+        "code": "LV",
+        "trstprl": 3.151861,
+        "trstlgl": 4.254566,
+        "trstplc": 5.356252,
+        "trstplt": 2.71575,
+        "trstprt": 2.580505,
+        "stfgov": 3.246377,
+        "stfdem": 4.391833,
+        "stfeco": 3.638858,
+        "stfhlth": 4.352971,
+        "happy": 6.948023,
+        "ppltrst": 3.917888,
+        "polintr": 2.92782,
+        "sclmeet": 4.319948,
+        "imsmetn": 1.852997,
+        "imdfetn": 2.477469,
+        "imbgeco": 5.102661,
+        "imwbcnt": 4.654769,
+        "euftf": 4.81667,
+        "lrscale": 5.964068
+      },
+      {
+        "code": "ME",
+        "trstprl": 3.952796,
+        "trstlgl": 4.120949,
+        "trstplc": 5.223902,
+        "trstplt": 3.420752,
+        "trstprt": 3.541063,
+        "stfgov": 4.474624,
+        "stfdem": 4.193339,
+        "stfeco": 4.233716,
+        "stfhlth": 4.758414,
+        "happy": 6.581848,
+        "ppltrst": 4.238065,
+        "polintr": 3.005693,
+        "sclmeet": 4.875191,
+        "imsmetn": 2.235893,
+        "imdfetn": 2.33666,
+        "imbgeco": 4.271544,
+        "imwbcnt": 4.778029,
+        "euftf": 6.019068,
+        "lrscale": 4.070008
+      },
+      {
+        "code": "NL",
+        "trstprl": 5.310071,
+        "trstlgl": 6.495286,
+        "trstplc": 7.098682,
+        "trstplt": 4.911662,
+        "trstprt": 5.040936,
+        "stfgov": 4.58936,
+        "stfdem": 5.976025,
+        "stfeco": 5.676032,
+        "stfhlth": 6.617707,
+        "happy": 7.897225,
+        "ppltrst": 6.188816,
+        "polintr": 2.338363,
+        "sclmeet": 5.409898,
+        "imsmetn": 2.120432,
+        "imdfetn": 2.176137,
+        "imbgeco": 5.682517,
+        "imwbcnt": 5.476465,
+        "euftf": 5.560991,
+        "lrscale": 5.061345
+      },
+      {
+        "code": "NO",
+        "trstprl": 6.470436,
+        "trstlgl": 7.413775,
+        "trstplc": 7.569257,
+        "trstplt": 5.269953,
+        "trstprt": 5.388797,
+        "stfgov": 4.824707,
+        "stfdem": 7.146508,
+        "stfeco": 5.579236,
+        "stfhlth": 7.032058,
+        "happy": 7.897561,
+        "ppltrst": 6.535098,
+        "polintr": 2.500085,
+        "sclmeet": 5.636651,
+        "imsmetn": 1.688308,
+        "imdfetn": 1.746302,
+        "imbgeco": 5.999129,
+        "imwbcnt": 6.260857,
+        "euftf": 5.111947,
+        "lrscale": 5.152232
+      },
+      {
+        "code": "PL",
+        "trstprl": 3.912215,
+        "trstlgl": 4.010218,
+        "trstplc": 5.267307,
+        "trstplt": 2.888747,
+        "trstprt": 2.980801,
+        "stfgov": 4.556454,
+        "stfdem": 5.164339,
+        "stfeco": 5.303813,
+        "stfhlth": 4.171498,
+        "happy": 7.611299,
+        "ppltrst": 4.55878,
+        "polintr": 2.545797,
+        "sclmeet": 3.948223,
+        "imsmetn": 2.290785,
+        "imdfetn": 2.663553,
+        "imbgeco": 5.484551,
+        "imwbcnt": 5.508663,
+        "euftf": 5.601895,
+        "lrscale": 5.634397
+      },
+      {
+        "code": "PT",
+        "trstprl": 4.306109,
+        "trstlgl": 4.305655,
+        "trstplc": 6.328281,
+        "trstplt": 2.870495,
+        "trstprt": 2.857836,
+        "stfgov": 3.482737,
+        "stfdem": 4.668601,
+        "stfeco": 3.735266,
+        "stfhlth": 3.889837,
+        "happy": 7.229257,
+        "ppltrst": 4.259017,
+        "polintr": 2.813818,
+        "sclmeet": 5.683417,
+        "imsmetn": 2.371594,
+        "imdfetn": 2.469602,
+        "imbgeco": 6.214342,
+        "imwbcnt": 4.636107,
+        "euftf": 6.371045,
+        "lrscale": 5.038255
+      },
+      {
+        "code": "RS",
+        "trstprl": 4.110804,
+        "trstlgl": 4.213322,
+        "trstplc": 5.314149,
+        "trstplt": 2.789318,
+        "trstprt": 2.7401,
+        "stfgov": 4.239198,
+        "stfdem": 3.882662,
+        "stfeco": 4.127092,
+        "stfhlth": 4.211533,
+        "happy": 7.386319,
+        "ppltrst": 4.434976,
+        "polintr": 3.015858,
+        "sclmeet": 5.268229,
+        "imsmetn": 1.839222,
+        "imdfetn": 2.396077,
+        "imbgeco": 4.63911,
+        "imwbcnt": 4.771992,
+        "euftf": 4.853569,
+        "lrscale": 4.777271
+      },
+      {
+        "code": "SE",
+        "trstprl": 6.280328,
+        "trstlgl": 6.515153,
+        "trstplc": 7.090298,
+        "trstplt": 4.846562,
+        "trstprt": 5.045827,
+        "stfgov": 4.306279,
+        "stfdem": 6.547605,
+        "stfeco": 4.743837,
+        "stfhlth": 5.741616,
+        "happy": 7.681774,
+        "ppltrst": 6.141367,
+        "polintr": 2.145236,
+        "sclmeet": 5.480782,
+        "imsmetn": 1.715144,
+        "imdfetn": 1.767749,
+        "imbgeco": 5.923512,
+        "imwbcnt": 6.283956,
+        "euftf": 5.150903,
+        "lrscale": 4.928096
+      },
+      {
+        "code": "SI",
+        "trstprl": 4.160186,
+        "trstlgl": 4.818487,
+        "trstplc": 6.375434,
+        "trstplt": 3.172969,
+        "trstprt": 3.160468,
+        "stfgov": 4.312311,
+        "stfdem": 4.905142,
+        "stfeco": 5.202574,
+        "stfhlth": 4.570352,
+        "happy": 7.772531,
+        "ppltrst": 4.680392,
+        "polintr": 2.746491,
+        "sclmeet": 4.635344,
+        "imsmetn": 1.867923,
+        "imdfetn": 2.21464,
+        "imbgeco": 5.464843,
+        "imwbcnt": 4.866651,
+        "euftf": 5.674662,
+        "lrscale": 4.88994
+      },
+      {
+        "code": "SK",
+        "trstprl": 4.067612,
+        "trstlgl": 5.026202,
+        "trstplc": 5.555227,
+        "trstplt": 3.781926,
+        "trstprt": 3.809184,
+        "stfgov": 4.218029,
+        "stfdem": 4.806818,
+        "stfeco": 3.908711,
+        "stfhlth": 4.057371,
+        "happy": 6.789943,
+        "ppltrst": 4.083012,
+        "polintr": 2.763483,
+        "sclmeet": 4.722785,
+        "imsmetn": 2.579981,
+        "imdfetn": 2.905732,
+        "imbgeco": 3.929076,
+        "imwbcnt": 3.588889,
+        "euftf": 4.474655,
+        "lrscale": 4.766955
+      },
+      {
+        "code": "UA",
+        "trstprl": 2.138198,
+        "trstlgl": 2.590997,
+        "trstplc": 3.461544,
+        "trstplt": 1.932719,
+        "trstprt": 1.829988,
+        "stfgov": 2.515744,
+        "stfdem": 2.973391,
+        "stfeco": 2.804022,
+        "stfhlth": 4.443449,
+        "happy": 6.328264,
+        "ppltrst": 3.702499,
+        "polintr": 2.767435,
+        "sclmeet": 4.492066,
+        "imsmetn": 1.616991,
+        "imdfetn": 2.098259,
+        "imbgeco": 6.102828,
+        "imwbcnt": 5.302707,
+        "euftf": 6.606962,
+        "lrscale": 5.17639
+      }
+    ],
+    "averages_unweighted": [
+      {
+        "code": "AT",
+        "trstprl": 5.08634,
+        "trstlgl": 6.686191,
+        "trstplc": 7.348085,
+        "trstplt": 3.773545,
+        "trstprt": 3.723961,
+        "stfgov": 4.016457,
+        "stfdem": 5.74536,
+        "stfeco": 5.409032,
+        "stfhlth": 6.536627,
+        "happy": 7.78157,
+        "ppltrst": 5.881054,
+        "polintr": 2.41989,
+        "sclmeet": 4.891628,
+        "imsmetn": 2.079914,
+        "imdfetn": 2.604429,
+        "imbgeco": 5.639387,
+        "imwbcnt": 4.403787,
+        "euftf": 4.52296,
+        "lrscale": 4.819803
+      },
+      {
+        "code": "BE",
+        "trstprl": 4.684345,
+        "trstlgl": 5.444023,
+        "trstplc": 6.619975,
+        "trstplt": 4.172808,
+        "trstprt": 3.942565,
+        "stfgov": 4.445576,
+        "stfdem": 5.267516,
+        "stfeco": 5.226955,
+        "stfhlth": 7.233522,
+        "happy": 7.778545,
+        "ppltrst": 5.544256,
+        "polintr": 2.544256,
+        "sclmeet": 5.145009,
+        "imsmetn": 1.86904,
+        "imdfetn": 2.065438,
+        "imbgeco": 5.623888,
+        "imwbcnt": 5.372137,
+        "euftf": 5.820645,
+        "lrscale": 5.075198
+      },
+      {
+        "code": "BG",
+        "trstprl": 2.491877,
+        "trstlgl": 3.915138,
+        "trstplc": 5.111462,
+        "trstplt": 2.211998,
+        "trstprt": 2.270027,
+        "stfgov": 2.693213,
+        "stfdem": 3.298037,
+        "stfeco": 3.041894,
+        "stfhlth": 3.846395,
+        "happy": 6.359284,
+        "ppltrst": 3.732199,
+        "polintr": 2.826476,
+        "sclmeet": 4.974474,
+        "imsmetn": 2.243625,
+        "imdfetn": 2.732637,
+        "imbgeco": 4.064546,
+        "imwbcnt": 3.883623,
+        "euftf": 5.644828,
+        "lrscale": 5.277288
+      },
+      {
+        "code": "CH",
+        "trstprl": 6.41629,
+        "trstlgl": 6.838159,
+        "trstplc": 7.340348,
+        "trstplt": 5.540824,
+        "trstprt": 5.292646,
+        "stfgov": 6.574963,
+        "stfdem": 7.525727,
+        "stfeco": 6.881268,
+        "stfhlth": 6.841224,
+        "happy": 8.154348,
+        "ppltrst": 5.843592,
+        "polintr": 2.375723,
+        "sclmeet": 5.10275,
+        "imsmetn": 1.851661,
+        "imdfetn": 2.110947,
+        "imbgeco": 6.472914,
+        "imwbcnt": 5.816083,
+        "euftf": 5.017557,
+        "lrscale": 5.044393
+      },
+      {
+        "code": "CY",
+        "trstprl": 3.934911,
+        "trstlgl": 4.362146,
+        "trstplc": 5.082474,
+        "trstplt": 2.681481,
+        "trstprt": 2.497041,
+        "stfgov": 4.003077,
+        "stfdem": 4.496252,
+        "stfeco": 3.58284,
+        "stfhlth": 5.733138,
+        "happy": 6.969118,
+        "ppltrst": 4.059854,
+        "polintr": 2.925439,
+        "sclmeet": 4.005839,
+        "imsmetn": 2.365385,
+        "imdfetn": 2.89037,
+        "imbgeco": 3.688889,
+        "imwbcnt": 3.781388,
+        "euftf": 5.897036,
+        "lrscale": 5.269868
+      },
+      {
+        "code": "DE",
+        "trstprl": 5.049958,
+        "trstlgl": 6.367347,
+        "trstplc": 7.116819,
+        "trstplt": 4.004165,
+        "trstprt": 3.974069,
+        "stfgov": 3.822166,
+        "stfdem": 5.69654,
+        "stfeco": 4.761647,
+        "stfhlth": 5.155187,
+        "happy": 7.762929,
+        "ppltrst": 5.189669,
+        "polintr": 2.159983,
+        "sclmeet": 4.845676,
+        "imsmetn": 1.704459,
+        "imdfetn": 2.083263,
+        "imbgeco": 5.95264,
+        "imwbcnt": 5.214526,
+        "euftf": 5.997881,
+        "lrscale": 4.548123
+      },
+      {
+        "code": "EE",
+        "trstprl": 4.579072,
+        "trstlgl": 6.163378,
+        "trstplc": 7.404372,
+        "trstplt": 3.443226,
+        "trstprt": 3.554589,
+        "stfgov": 3.451484,
+        "stfdem": 5.108394,
+        "stfeco": 3.87011,
+        "stfhlth": 5.644134,
+        "happy": 7.353763,
+        "ppltrst": 5.691712,
+        "polintr": 2.598138,
+        "sclmeet": 4.212684,
+        "imsmetn": 2.066719,
+        "imdfetn": 2.473312,
+        "imbgeco": 5.303415,
+        "imwbcnt": 4.754839,
+        "euftf": 5.685691,
+        "lrscale": 5.672383
+      },
+      {
+        "code": "ES",
+        "trstprl": 4.301393,
+        "trstlgl": 5.224972,
+        "trstplc": 6.952743,
+        "trstplt": 2.784035,
+        "trstprt": 2.776864,
+        "stfgov": 3.741629,
+        "stfdem": 4.760244,
+        "stfeco": 4.317434,
+        "stfhlth": 5.506536,
+        "happy": 7.847991,
+        "ppltrst": 5.29837,
+        "polintr": 2.749322,
+        "sclmeet": 5.254338,
+        "imsmetn": 1.893511,
+        "imdfetn": 2.011719,
+        "imbgeco": 6.250689,
+        "imwbcnt": 5.903261,
+        "euftf": 6.260266,
+        "lrscale": 4.654599
+      },
+      {
+        "code": "FI",
+        "trstprl": 6.479795,
+        "trstlgl": 7.422879,
+        "trstplc": 8.265045,
+        "trstplt": 5.310897,
+        "trstprt": 5.374356,
+        "stfgov": 4.824951,
+        "stfdem": 6.77879,
+        "stfeco": 5.549613,
+        "stfhlth": 6.365385,
+        "happy": 8.073718,
+        "ppltrst": 6.90647,
+        "polintr": 2.201024,
+        "sclmeet": 4.871236,
+        "imsmetn": 1.926576,
+        "imdfetn": 2.305195,
+        "imbgeco": 6.459897,
+        "imwbcnt": 6.049064,
+        "euftf": 5.502621,
+        "lrscale": 5.556069
+      },
+      {
+        "code": "FR",
+        "trstprl": 4.149971,
+        "trstlgl": 5.094671,
+        "trstplc": 6.404075,
+        "trstplt": 3.763263,
+        "trstprt": 3.361397,
+        "stfgov": 3.713953,
+        "stfdem": 4.233699,
+        "stfeco": 3.647879,
+        "stfhlth": 5.298635,
+        "happy": 7.426712,
+        "ppltrst": 4.555114,
+        "polintr": 2.636158,
+        "sclmeet": 5.241379,
+        "imsmetn": 1.957185,
+        "imdfetn": 2.161705,
+        "imbgeco": 5.40058,
+        "imwbcnt": 5.068248,
+        "euftf": 5.220381,
+        "lrscale": 5.033715
+      },
+      {
+        "code": "GB",
+        "trstprl": 3.649817,
+        "trstlgl": 5.52442,
+        "trstplc": 5.926037,
+        "trstplt": 2.958106,
+        "trstprt": 3.122474,
+        "stfgov": 2.968902,
+        "stfdem": 4.345155,
+        "stfeco": 3.262967,
+        "stfhlth": 4.84988,
+        "happy": 7.434705,
+        "ppltrst": 5.401786,
+        "polintr": 2.517262,
+        "sclmeet": 4.752228,
+        "imsmetn": 2.00186,
+        "imdfetn": 2.079581,
+        "imbgeco": 6.221881,
+        "imwbcnt": 6.138037,
+        "euftf": 5.27058,
+        "lrscale": 4.631467
+      },
+      {
+        "code": "GR",
+        "trstprl": 3.223804,
+        "trstlgl": 5.349015,
+        "trstplc": 6.008382,
+        "trstplt": 2.687844,
+        "trstprt": 2.790376,
+        "stfgov": 3.554416,
+        "stfdem": 4.168568,
+        "stfeco": 3.366959,
+        "stfhlth": 3.288574,
+        "happy": 6.736096,
+        "ppltrst": 4.455406,
+        "polintr": 2.951724,
+        "sclmeet": 4.097056,
+        "imsmetn": 2.091109,
+        "imdfetn": 2.930933,
+        "imbgeco": 4.103896,
+        "imwbcnt": 4.18649,
+        "euftf": 5.172266,
+        "lrscale": 5.313032
+      },
+      {
+        "code": "HR",
+        "trstprl": 2.992131,
+        "trstlgl": 3.139778,
+        "trstplc": 5.45871,
+        "trstplt": 1.99158,
+        "trstprt": 2.091499,
+        "stfgov": 3.298408,
+        "stfdem": 4.425938,
+        "stfeco": 3.696689,
+        "stfhlth": 5.405423,
+        "happy": 7.551702,
+        "ppltrst": 4.572803,
+        "polintr": 3.101217,
+        "sclmeet": 5.267479,
+        "imsmetn": 2.035088,
+        "imdfetn": 2.3329,
+        "imbgeco": 4.910714,
+        "imwbcnt": 4.858653,
+        "euftf": 5.332643,
+        "lrscale": 5.206845
+      },
+      {
+        "code": "HU",
+        "trstprl": 4.55977,
+        "trstlgl": 5.361405,
+        "trstplc": 6.268036,
+        "trstplt": 4.10086,
+        "trstprt": 4.043207,
+        "stfgov": 4.424723,
+        "stfdem": 4.445362,
+        "stfeco": 4.266507,
+        "stfhlth": 3.694073,
+        "happy": 7.10322,
+        "ppltrst": 4.46736,
+        "polintr": 2.877899,
+        "sclmeet": 3.456738,
+        "imsmetn": 2.930322,
+        "imdfetn": 3.30462,
+        "imbgeco": 3.592138,
+        "imwbcnt": 3.823035,
+        "euftf": 4.605542,
+        "lrscale": 5.664143
+      },
+      {
+        "code": "IE",
+        "trstprl": 5.041344,
+        "trstlgl": 5.684157,
+        "trstplc": 6.507754,
+        "trstplt": 4.273005,
+        "trstprt": 4.18865,
+        "stfgov": 5.007078,
+        "stfdem": 5.850104,
+        "stfeco": 5.287932,
+        "stfhlth": 4.52997,
+        "happy": 7.689484,
+        "ppltrst": 5.436165,
+        "polintr": 2.593145,
+        "sclmeet": 4.193548,
+        "imsmetn": 2.117027,
+        "imdfetn": 2.268477,
+        "imbgeco": 6.051541,
+        "imwbcnt": 6.123046,
+        "euftf": 5.295243,
+        "lrscale": 4.930955
+      },
+      {
+        "code": "IL",
+        "trstprl": 3.84633,
+        "trstlgl": 4.562286,
+        "trstplc": 4.72779,
+        "trstplt": 3.214123,
+        "trstprt": 3.353952,
+        "stfgov": 3.844186,
+        "stfdem": 4.244755,
+        "stfeco": 4.676471,
+        "stfhlth": 6.492705,
+        "happy": 7.435216,
+        "ppltrst": 5.207087,
+        "polintr": 2.461369,
+        "sclmeet": 5.414175,
+        "imsmetn": 1.83882,
+        "imdfetn": 2.945915,
+        "imbgeco": 4.906032,
+        "imwbcnt": 4.736721,
+        "euftf": 4.871875,
+        "lrscale": 5.968235
+      },
+      {
+        "code": "IS",
+        "trstprl": 5.591127,
+        "trstlgl": 6.213429,
+        "trstplc": 7.311456,
+        "trstplt": 4.815217,
+        "trstprt": 4.668281,
+        "stfgov": 4.18315,
+        "stfdem": 5.918591,
+        "stfeco": 4.536145,
+        "stfhlth": 5.361575,
+        "happy": 8.07381,
+        "ppltrst": 6.62114,
+        "polintr": 2.243468,
+        "sclmeet": 5.272295,
+        "imsmetn": 1.610909,
+        "imdfetn": 1.898034,
+        "imbgeco": 6.741818,
+        "imwbcnt": 7.020457,
+        "euftf": 5.75871,
+        "lrscale": 4.851485
+      },
+      {
+        "code": "IT",
+        "trstprl": 4.338199,
+        "trstlgl": 5.404991,
+        "trstplc": 6.55469,
+        "trstplt": 3.345145,
+        "trstprt": 3.300923,
+        "stfgov": 4.17927,
+        "stfdem": 4.917724,
+        "stfeco": 4.008853,
+        "stfhlth": 4.898653,
+        "happy": 6.886819,
+        "ppltrst": 4.530154,
+        "polintr": 2.976207,
+        "sclmeet": 4.770014,
+        "imsmetn": 2.153682,
+        "imdfetn": 2.391242,
+        "imbgeco": 5.070423,
+        "imwbcnt": 4.464657,
+        "euftf": 4.782577,
+        "lrscale": 5.171535
+      },
+      {
+        "code": "LT",
+        "trstprl": 3.751846,
+        "trstlgl": 5.299925,
+        "trstplc": 6.834686,
+        "trstplt": 3.492193,
+        "trstprt": 3.365152,
+        "stfgov": 4.040878,
+        "stfdem": 4.637066,
+        "stfeco": 4.585693,
+        "stfhlth": 4.49115,
+        "happy": 7.412197,
+        "ppltrst": 5.099265,
+        "polintr": 2.736996,
+        "sclmeet": 4.280766,
+        "imsmetn": 1.898659,
+        "imdfetn": 2.345007,
+        "imbgeco": 5.544622,
+        "imwbcnt": 5.194765,
+        "euftf": 6.083717,
+        "lrscale": 5.209615
+      },
+      {
+        "code": "LV",
+        "trstprl": 3.214403,
+        "trstlgl": 4.255263,
+        "trstplc": 5.317316,
+        "trstplt": 2.745066,
+        "trstprt": 2.577019,
+        "stfgov": 3.32806,
+        "stfdem": 4.423377,
+        "stfeco": 3.688725,
+        "stfhlth": 4.241129,
+        "happy": 6.812199,
+        "ppltrst": 3.947917,
+        "polintr": 2.861489,
+        "sclmeet": 4.205293,
+        "imsmetn": 1.880299,
+        "imdfetn": 2.537634,
+        "imbgeco": 5.040438,
+        "imwbcnt": 4.515966,
+        "euftf": 4.813869,
+        "lrscale": 5.934195
+      },
+      {
+        "code": "ME",
+        "trstprl": 4.074598,
+        "trstlgl": 4.173802,
+        "trstplc": 5.268431,
+        "trstplt": 3.533669,
+        "trstprt": 3.64809,
+        "stfgov": 4.490735,
+        "stfdem": 4.239975,
+        "stfeco": 4.262233,
+        "stfhlth": 4.757576,
+        "happy": 6.506274,
+        "ppltrst": 4.189105,
+        "polintr": 2.964956,
+        "sclmeet": 4.836352,
+        "imsmetn": 2.255754,
+        "imdfetn": 2.383877,
+        "imbgeco": 4.279974,
+        "imwbcnt": 4.724093,
+        "euftf": 5.972727,
+        "lrscale": 4.20763
+      },
+      {
+        "code": "NL",
+        "trstprl": 5.329552,
+        "trstlgl": 6.536249,
+        "trstplc": 7.112172,
+        "trstplt": 4.936527,
+        "trstprt": 5.060407,
+        "stfgov": 4.582583,
+        "stfdem": 5.965496,
+        "stfeco": 5.74391,
+        "stfhlth": 6.606802,
+        "happy": 7.928571,
+        "ppltrst": 6.255181,
+        "polintr": 2.270796,
+        "sclmeet": 5.396338,
+        "imsmetn": 2.117117,
+        "imdfetn": 2.169856,
+        "imbgeco": 5.730514,
+        "imwbcnt": 5.4988,
+        "euftf": 5.588558,
+        "lrscale": 5.046584
+      },
+      {
+        "code": "NO",
+        "trstprl": 6.602554,
+        "trstlgl": 7.567119,
+        "trstplc": 7.639369,
+        "trstplt": 5.357895,
+        "trstprt": 5.471031,
+        "stfgov": 4.822021,
+        "stfdem": 7.185575,
+        "stfeco": 5.654628,
+        "stfhlth": 7.0397,
+        "happy": 7.949813,
+        "ppltrst": 6.69985,
+        "polintr": 2.435303,
+        "sclmeet": 5.628272,
+        "imsmetn": 1.677005,
+        "imdfetn": 1.748304,
+        "imbgeco": 6.113379,
+        "imwbcnt": 6.308623,
+        "euftf": 5.191454,
+        "lrscale": 5.134969
+      },
+      {
+        "code": "PL",
+        "trstprl": 3.910905,
+        "trstlgl": 4.063309,
+        "trstplc": 5.261084,
+        "trstplt": 2.862703,
+        "trstprt": 2.945196,
+        "stfgov": 4.533742,
+        "stfdem": 5.154858,
+        "stfeco": 5.263848,
+        "stfhlth": 4.153469,
+        "happy": 7.60028,
+        "ppltrst": 4.553162,
+        "polintr": 2.581526,
+        "sclmeet": 3.972125,
+        "imsmetn": 2.286119,
+        "imdfetn": 2.654365,
+        "imbgeco": 5.486662,
+        "imwbcnt": 5.48963,
+        "euftf": 5.639356,
+        "lrscale": 5.541249
+      },
+      {
+        "code": "PT",
+        "trstprl": 4.298429,
+        "trstlgl": 4.307343,
+        "trstplc": 6.347794,
+        "trstplt": 2.852206,
+        "trstprt": 2.810472,
+        "stfgov": 3.581152,
+        "stfdem": 4.740289,
+        "stfeco": 3.75037,
+        "stfhlth": 3.898243,
+        "happy": 7.071585,
+        "ppltrst": 4.191241,
+        "polintr": 2.852041,
+        "sclmeet": 5.627094,
+        "imsmetn": 2.371662,
+        "imdfetn": 2.459881,
+        "imbgeco": 6.227307,
+        "imwbcnt": 4.682504,
+        "euftf": 6.364785,
+        "lrscale": 4.937112
+      },
+      {
+        "code": "RS",
+        "trstprl": 4.195742,
+        "trstlgl": 4.242798,
+        "trstplc": 5.373663,
+        "trstplt": 2.927946,
+        "trstprt": 2.857724,
+        "stfgov": 4.424221,
+        "stfdem": 4.043321,
+        "stfeco": 4.249004,
+        "stfhlth": 4.24722,
+        "happy": 7.251443,
+        "ppltrst": 4.345981,
+        "polintr": 3.012829,
+        "sclmeet": 5.199487,
+        "imsmetn": 1.892359,
+        "imdfetn": 2.448048,
+        "imbgeco": 4.595655,
+        "imwbcnt": 4.700987,
+        "euftf": 4.730321,
+        "lrscale": 4.663462
+      },
+      {
+        "code": "SE",
+        "trstprl": 6.317253,
+        "trstlgl": 6.671629,
+        "trstplc": 7.166803,
+        "trstplt": 4.890074,
+        "trstprt": 5.042658,
+        "stfgov": 4.216013,
+        "stfdem": 6.586921,
+        "stfeco": 4.834018,
+        "stfhlth": 5.730706,
+        "happy": 7.747145,
+        "ppltrst": 6.263629,
+        "polintr": 2.072476,
+        "sclmeet": 5.402766,
+        "imsmetn": 1.708368,
+        "imdfetn": 1.776949,
+        "imbgeco": 6.027363,
+        "imwbcnt": 6.383921,
+        "euftf": 5.171355,
+        "lrscale": 4.876974
+      },
+      {
+        "code": "SI",
+        "trstprl": 4.206531,
+        "trstlgl": 4.831009,
+        "trstplc": 6.38561,
+        "trstplt": 3.215045,
+        "trstprt": 3.195741,
+        "stfgov": 4.346122,
+        "stfdem": 4.92953,
+        "stfeco": 5.204938,
+        "stfhlth": 4.583604,
+        "happy": 7.780291,
+        "ppltrst": 4.705408,
+        "polintr": 2.737731,
+        "sclmeet": 4.647106,
+        "imsmetn": 1.859235,
+        "imdfetn": 2.208163,
+        "imbgeco": 5.497949,
+        "imwbcnt": 4.897119,
+        "euftf": 5.706806,
+        "lrscale": 4.893983
+      },
+      {
+        "code": "SK",
+        "trstprl": 3.990223,
+        "trstlgl": 4.885934,
+        "trstplc": 5.526942,
+        "trstplt": 3.726448,
+        "trstprt": 3.755446,
+        "stfgov": 4.038489,
+        "stfdem": 4.479122,
+        "stfeco": 3.665245,
+        "stfhlth": 3.84944,
+        "happy": 6.56613,
+        "ppltrst": 4.002085,
+        "polintr": 2.680999,
+        "sclmeet": 4.608484,
+        "imsmetn": 2.629866,
+        "imdfetn": 2.970381,
+        "imbgeco": 3.685385,
+        "imwbcnt": 3.366643,
+        "euftf": 4.135517,
+        "lrscale": 4.532031
+      },
+      {
+        "code": "UA",
+        "trstprl": 2.214148,
+        "trstlgl": 2.585919,
+        "trstplc": 3.481758,
+        "trstplt": 1.994992,
+        "trstprt": 1.89031,
+        "stfgov": 2.525765,
+        "stfdem": 3.023086,
+        "stfeco": 2.791325,
+        "stfhlth": 4.348783,
+        "happy": 6.13891,
+        "ppltrst": 3.772229,
+        "polintr": 2.751419,
+        "sclmeet": 4.402211,
+        "imsmetn": 1.651365,
+        "imdfetn": 2.145433,
+        "imbgeco": 6.017776,
+        "imwbcnt": 5.279021,
+        "euftf": 6.602076,
+        "lrscale": 5.240964
+      }
+    ],
+    "higher_trust_group": ["Austria", "Belgium", "Switzerland", "Germany", "Finland", "Ireland", "Iceland", "Netherlands", "Norway", "Sweden"],
+    "same_2_groups_unweighted": true,
+    "groups": [
+      {
+        "k": 2,
+        "silhouette": 0.427174,
+        "silhouette_unweighted": 0.440674,
+        "wss": 205.188459
+      },
+      {
+        "k": 3,
+        "silhouette": 0.292028,
+        "silhouette_unweighted": 0.341459,
+        "wss": 153.402803
+      },
+      {
+        "k": 4,
+        "silhouette": 0.310473,
+        "silhouette_unweighted": 0.337223,
+        "wss": 116.54495
+      },
+      {
+        "k": 5,
+        "silhouette": 0.292792,
+        "silhouette_unweighted": 0.27894,
+        "wss": 93.869663
+      },
+      {
+        "k": 6,
+        "silhouette": 0.279446,
+        "silhouette_unweighted": 0.294901,
+        "wss": 76.550245
+      }
+    ],
+    "stability": [
+      {
+        "k": 2,
+        "same_when_redrawn": 0.819,
+        "same_when_redrawn_by_sampling_unit": 0.788,
+        "same_without_one_country": 1
+      },
+      {
+        "k": 3,
+        "same_when_redrawn": 0.144,
+        "same_when_redrawn_by_sampling_unit": 0.096,
+        "same_without_one_country": 0.4
+      },
+      {
+        "k": 4,
+        "same_when_redrawn": 0.105,
+        "same_when_redrawn_by_sampling_unit": 0.089,
+        "same_without_one_country": 0.366667
+      }
+    ],
+    "redraws": 1000,
+    "no_groups_test": {
+      "draws": 1000,
+      "typical_silhouette": 0.380975,
+      "share_as_high_as_real": 0.148
+    },
+    "ward_agreement": {
+      "k2": 29,
+      "k4": 21,
+      "k2_unweighted": 29,
+      "k4_unweighted": 26,
+      "k2_differs": "Germany",
+      "last_2_joins": [10.253649, 20.882652]
+    },
+    "lowest_eu_support": ["Slovakia", "Hungary", "Italy"],
+    "lowest_eu_support_unweighted": ["Slovakia", "Austria", "Hungary"],
+    "trust_and_plain_share": {
+      "r2": 0.15436,
+      "p": 0.031737
+    },
+    "bridge": {
+      "people": 37318,
+      "predictors": 21,
+      "between_country_share": 0.171209,
+      "pc1_correlation_without_immigration": 0.981502,
+      "average_trust": {
+        "explained_percent": 7.651118,
+        "p": 0.120892,
+        "r2_with_country_effect": 0.078115,
+        "r2_with_country_effect_weighted": 0.06455
+      },
+      "pc1": {
+        "explained_percent": 24.248077,
+        "p": 0.003939,
+        "r2_with_country_effect": 0.243244,
+        "r2_with_country_effect_weighted": 0.226888
+      },
+      "pc1_no_immigration": {
+        "explained_percent": 12.274246,
+        "p": 0.047285,
+        "r2_with_country_effect": 0.123995,
+        "r2_with_country_effect_weighted": 0.108714
+      }
+    }
+  }
+}

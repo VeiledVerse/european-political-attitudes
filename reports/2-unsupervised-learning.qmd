@@ -1,0 +1,170 @@
+---
+title: "One axis of trust across 30 countries"
+subtitle: "Study 2: how 30 countries group by political attitudes"
+author: "Statistical Learning, University of Milan"
+date: 2026-12-26
+---
+
+```{r}
+source("code/common.R")
+r <- jsonlite::read_json("reports/results.json", simplifyVector = TRUE)$countries
+
+num  <- function(x, digits = 2) {
+  x <- sub("^-(0\\.?0*)$", "\\1", formatC(x, digits, format = "f"))
+  sub("-", "\u2212", x)
+}
+big  <- function(x) format(x, big.mark = ",")
+pval <- function(p) if (p < 0.001) "p < 0.001" else paste("p =", num(p, 3))
+and  <- function(x) paste(paste(head(x, -1), collapse = ", "), "and", tail(x, 1))
+month <- function(day) paste(month.name[as.integer(substr(day, 6, 7))], substr(day, 1, 4))
+
+scores  <- r$scores
+one     <- function(code, column) scores[scores$code == code, column]
+loading <- function(item, axis) r$loadings[r$loadings$item == item, axis]
+mean_of <- function(code, item) r$averages[r$averages$code == code, item]
+# Place of a country among the 30, counted from the lowest average.
+place   <- function(code, item) rank(r$averages[[item]])[r$averages$code == code]
+highest <- function(item) country_names[r$averages$code[which.max(r$averages[[item]])]]
+k       <- function(n, column) r$stability[r$stability$k == n, column]
+sil     <- function(n) r$groups$silhouette[r$groups$k == n]
+trust   <- c("trstprl", "trstlgl", "trstplc", "trstplt", "trstprt")
+trust_size <- range(abs(sapply(trust, loading, "PC1")))
+moved <- abs(scores$PC1 - r$scores_unweighted$PC1)
+nth <- function(n) paste0(n, if (n %in% 11:13) "th" else
+  switch(as.character(n %% 10), "1" = "st", "2" = "nd", "3" = "rd", "th"))
+```
+
+# The question
+
+Study 1 found that people who are alike on 20 other answers still differ by country in whether they want fewer immigrants. This study moves from people to countries and asks three things:
+
+1. Along which lines do `r r$countries` countries differ in their political attitudes?
+2. Do they fall into groups?
+3. Is the country effect of study 1 the main line of difference found here?
+
+In short: one axis, trust in institutions and satisfaction with how things work, holds `r num(r$variance_percent[1], 1)`% of the differences between countries. A split in 2 groups can be repeated, finer ones can't, and even the 2 groups look like a cut through a continuous line. A country's trust explains little of the country effect.
+
+# The data
+
+The European Social Survey, Round 11, asked `r big(r$people)` people in `r r$countries` countries between `r month(r$interview_days[1])` and `r month(r$interview_days[2])`. Of its `r r$columns_in_file` columns I use `r r$questions` questions: trust in 5 institutions, satisfaction with 4 things (government, democracy, the economy, health services), happiness, trust in other people, how often people meet others, interest in politics, 4 questions on immigration, European unification, and left-right position.
+
+Three of them count backwards. Interest in politics runs from 1 (very interested) to 4 (not at all), and the two questions on how many immigrants to allow run from 1 (many) to 4 (none). In the figures I turn these round, so that more always means more of what the label says.
+
+**One row per country.** I average each question within each country, over everyone who answered it. The question most often skipped is left-right position, missing for `r num(100 * r$largest_missing_share, 0)`% of people. The result is a table of `r r$countries` rows and `r r$questions` columns, with no gaps.
+
+**The weights.** A sample is never an exact small copy of its country. If young men answer less often than others, the young men who did answer should count for more. The survey supplies a number for each person that does this: the post-stratification weight, `pspwght`, which brings each country's sample in line with its population by age, gender, education and region. Here it goes from `r num(r$weight_range[1])` to `r num(r$weight_range[2])`, so some people count for a small part of a person and others for several. Every average below uses it. The survey has a second weight for the size of each country. I don't use it, because each country is one row here and counts once, Iceland as much as Germany.
+
+The weights change the main results little and single countries more. Without them the first axis holds `r num(r$variance_percent_unweighted[1], 1)`% in place of `r num(r$variance_percent[1], 1)`%, and the 2 groups are the same. `r country_names[scores$code[which.max(moved)]]` moves most: its place on that axis goes from `r num(r$scores_unweighted$PC1[which.max(moved)])` to `r num(scores$PC1[which.max(moved)])`.
+
+# The main lines of difference
+
+Principal component analysis (PCA) replaces the `r r$questions` questions with a few axes, each a weighted sum of all questions, chosen to hold as much of the differences between countries as possible. I standardise the averages first, because otherwise a 0-10 question would count for more than a 1-4 one.
+
+![Share of the variation between countries on each axis.](/figures/unsupervised-p1-scree.png){#fig-scree width=88%}
+
+The first axis holds `r num(r$variance_percent[1], 1)`%, the second `r num(r$variance_percent[2], 1)`% and the third `r num(r$variance_percent[3], 1)`% (@fig-scree). I keep these 3, which together hold `r num(sum(r$variance_percent), 1)`%. From the fourth on, an axis holds less than a single question does (its eigenvalue is `r num(r$eigenvalues[4])`, below 1).
+
+![How much each question weighs on each axis. Questions that count backwards are turned round.](/figures/unsupervised-p2-loadings.png){#fig-loadings}
+
+**The first axis (PC1) is trust.** The 5 trust questions have loadings between `r num(trust_size[1])` and `r num(trust_size[2])` in size, all on the same side (@fig-loadings). Satisfaction, happiness, trust in other people and interest in politics go with them. A country low on trust also tends to be less satisfied, less happy and less interested in politics. `r highest("polintr")`, where interest in politics is lowest, has the `r nth(rank(scores$average_trust)[scores$country == highest("polintr")])` lowest trust in institutions. High values mean low trust.
+
+**The second axis (PC2) is immigration and the EU.** Countries at the top want fewer immigrants, think less of what immigration brings, want less European unification and are somewhat more satisfied with their government. Openness to immigration and support for unification are linked only loosely, as Austria shows: it's low on support for unification but only a little past the middle on immigration.
+
+**The third axis (PC3) is left and right**, with a loading of `r num(abs(loading("lrscale", "PC3")))` for people's own left-right position. On the first two axes that question weighs `r num(abs(loading("lrscale", "PC1")))` and `r num(abs(loading("lrscale", "PC2")))`. How far right a country puts itself says little about its trust.
+
+# Where the countries are
+
+![The 30 countries on the first two axes. Left is more trust, up is less open to immigration and the EU.](/figures/unsupervised-p3-countries.png){#fig-countries}
+
+`r country_names[scores$code[which.min(scores$PC1)]]`, Norway and Finland are at the trusting end of @fig-countries, `r country_names[scores$code[which.max(scores$PC1)]]` and Ukraine at the other. Some countries break the pattern:
+
+- **Hungary** is the most restrictive country, with `r num(100 * one("HU", "restrictive_share"), 0)`% of its people above the line study 1 draws, "allow some". Its trust in institutions isn't low: averaged over the 5 questions, it's `r num(one("HU", "average_trust"))` standard deviations above the mean of the 30 countries.
+- **Ukraine** has the lowest trust and the strongest support for European unification. On immigration it's `r nth(rank(scores$restrictive_share)[scores$code == "UA"])` of 30, counted from the most open.
+- **Italy** is close to the mean on the same measure (`r num(one("IT", "average_trust"))`). It stands out elsewhere: support for unification is the `r nth(place("IT", "euftf"))` lowest, after `r and(r$lowest_eu_support[1:2])`, and only `r 30 - place("IT", "polintr")` countries are less interested in politics.
+
+# Groups of countries
+
+I look for groups with k-means on the first 3 axes, for 2 to 6 groups. K-means starts from random centres and can stop at a poor answer, so I start it 100 times and keep the best. To choose the number of groups I use the silhouette: how much closer a country is to its own group than to the next one. It's 1 for a perfect fit, 0 for a country halfway, and below 0 for one that would fit better elsewhere.
+
+K-means always returns as many groups as it's asked for, so I test them in three ways. I draw the people of each country again, with replacement, `r big(r$redraws)` times, and repeat everything from the averages on. I do the same with whole sampling units, because the people aren't independent draws: in `r r$countries_with_clusters` of the 30 countries several of them share a sampling unit, often a place, and people from the same place tend to be alike. And I leave out one country at a time.
+
+```{r}
+#| label: tbl-groups
+#| tbl-cap: "Fit of the groups, and how often exactly the same groups come back."
+share <- function(x) c(percent(x, 1), "", "")
+knitr::kable(data.frame(
+  r$groups$k, num(r$groups$silhouette), share(r$stability$same_when_redrawn),
+  share(r$stability$same_when_redrawn_by_sampling_unit),
+  share(r$stability$same_without_one_country)),
+  col.names = c("Groups", "Silhouette", "People redrawn", "Clusters redrawn", "One country out"),
+  align = "rrrrr")
+```
+
+**Two groups hold up, more don't.** With 2 groups the silhouette is highest (`r num(sil(2))`), exactly the same groups come back in `r percent(k(2, "same_when_redrawn"), 1)` of the redraws, and leaving out any one country changes nothing (@tbl-groups, @fig-groups). With 4 groups they come back in `r percent(k(4, "same_when_redrawn"), 1)`. So I don't interpret 4 groups.
+
+![Fit and stability by number of groups.](/figures/unsupervised-p4-how-many-groups.png){#fig-groups width=92%}
+
+The higher-trust group has `r length(r$higher_trust_group)` countries: `r and(sub("Netherlands", "the Netherlands", sort(r$higher_trust_group)))`. The other `r r$countries - length(r$higher_trust_group)` are the lower-trust group. The border runs beside Spain, which changes side in `r percent(one("ES", "changes_side"))` of the redraws and has a silhouette of `r num(one("ES", "silhouette"))`. Germany changes side in `r percent(one("DE", "changes_side"), 1)`.
+
+**A second method agrees.** Ward's method works in another way: it joins the two most similar countries or groups, again and again, until all are one. It uses all `r r$questions` questions, without the PCA. Cut into 2, its tree puts `r r$ward_agreement$k2` of 30 countries where k-means does, all but `r r$ward_agreement$k2_differs` (@fig-tree). Cut into 4, it agrees on `r r$ward_agreement$k4`.
+
+![Ward's tree. Colours are the 2 groups it finds itself.](/figures/unsupervised-p5-tree.png){#fig-tree width=80%}
+
+**Are they groups, or two ends of a line?** @fig-countries has no clear gap between the two. On PC1, Germany and Spain are `r num(one("ES", "PC1") - one("DE", "PC1"))` apart, and there's a wider step inside each group (`r num(max(diff(sort(scores$PC1[scores$group == "Higher trust"]))))` and `r num(max(diff(sort(scores$PC1[scores$group == "Lower trust"]))))`). To test this I made `r big(r$no_groups_test$draws)` sets of 30 invented countries, with the same correlations between questions and no groups in them. Split in 2, they have a typical silhouette of `r num(r$no_groups_test$typical_silhouette)`, and `r percent(r$no_groups_test$share_as_high_as_real)` of them do at least as well as the real countries. So the fit of the 2 groups is no proof of 2 kinds of country. I read them as the two halves of one line, useful as a summary.
+
+![Every country on every question, from most trust to least within each group.](/figures/unsupervised-p6-profiles.png){#fig-profiles width=94%}
+
+@fig-profiles shows what the groups summarise. The rows on trust and satisfaction go from blue to orange together. The rows on unification and on left and right don't follow them.
+
+# Does trust explain the country effect?
+
+Study 1 and this one seem to fit together: country matters for views on immigration, and countries differ most in trust. The country effect could be trust under another name. I tested that, and it doesn't hold.
+
+The test is a multilevel logistic regression on the `r big(r$bridge$people)` people who answered every question it needs. It predicts whether someone is restrictive (above 2, on average, on three questions that go from 1, allow many, to 4, allow none) from the 20 personal predictors of study 1, and gives each country its own level. Those levels hold `r percent(r$bridge$between_country_share)` of the variation the predictors leave, on the log-odds scale. Then I add one fact about each country, its trust. If trust is the reason countries differ, the differences between the levels should shrink.
+
+```{r}
+#| label: tbl-bridge
+#| tbl-cap: "Share of the differences between countries explained by one fact about the country."
+b <- r$bridge[c("average_trust", "pc1_no_immigration", "pc1")]
+knitr::kable(data.frame(
+  c("Average trust in 5 institutions", "PC1 without the 4 immigration questions",
+    "PC1 as it is (circular)"),
+  sapply(b, function(x) paste0(num(x$explained_percent, 1), "%")),
+  sapply(b, function(x) num(x$p, 3))),
+  col.names = c("Fact about the country", "Explained", "p (likelihood ratio)"),
+  align = "lrr", row.names = FALSE)
+```
+
+Put trust next to the plain share of restrictive people and there's a link: it explains `r num(100 * r$trust_and_plain_share$r2, 1)`% of the differences (`r pval(r$trust_and_plain_share$p)`). But countries also differ in who lives there. Among people who give the same personal answers, a country's average trust explains `r num(r$bridge$average_trust$explained_percent, 1)`%, and with only 30 countries that could be chance (`r pval(r$bridge$average_trust$p)`). PC1 itself does better, but 4 of its questions are about immigration, and 2 of those are part of what's being predicted. That test is circular. Rebuilt without them, PC1 is almost the same axis (correlation `r num(r$bridge$pc1_correlation_without_immigration)`) and explains `r num(r$bridge$pc1_no_immigration$explained_percent, 1)`% (`r pval(r$bridge$pc1_no_immigration$p)`). That's borderline, and it leaves nearly nine tenths unexplained (@tbl-bridge).
+
+![Country effect on restrictive views against trust. The line is a plain regression with its 95% band.](/figures/unsupervised-p7-trust-and-immigration.png){#fig-bridge}
+
+@fig-bridge shows why. Finland and Sweden both have high trust, and Finland is far more restrictive. Hungary and Belgium have almost the same trust, and Hungary has the highest country effect of all. Something about countries matters for views on immigration, and most of it isn't their trust.
+
+# Limits
+
+- **Countries, not people.** These are links between country averages. That low-trust countries are less interested in politics doesn't show that a person with low trust is (the ecological fallacy).
+- **Thirty rows.** With 30 countries only strong effects can be seen. Trust could have a modest effect that this test misses.
+- **A partial account of the sampling.** Redrawing whole clusters allows for people in the same place being alike. It leaves out the strata, and it keeps the weights fixed. The multilevel model runs without weights. A plain logistic regression, run both ways, gives the same picture: average trust goes with `r num(100 * r$bridge$average_trust$r2_with_country_effect, 0)`% of the variation in the country effects without weights and `r num(100 * r$bridge$average_trust$r2_with_country_effect_weighted, 0)`% with them.
+- **My choice of questions.** Nine of the 19 are about trust in institutions and satisfaction with how the country is doing, so a large first axis on that theme is partly built in. Other questions would give other axes.
+- **One moment.** The interviews span more than a year and a half, and Ukraine and Israel were at war for some or all of it. Nothing here is about change over time or about causes.
+
+# Conclusion
+
+Countries differ mostly along one axis, from trusting and satisfied to distrustful and dissatisfied. Views on immigration and the EU are a second axis, and left and right a third. A split in 2 groups comes back when people are drawn again and a second method finds nearly the same one, but the countries form a line with no clear gap in it. Four groups don't hold up. And trust, the largest difference between countries, explains little of why people in some countries want fewer immigrants than similar people in others.
+
+# Appendix: the 30 countries {.unnumbered}
+
+```{r}
+#| label: tbl-countries
+#| tbl-colwidths: [20, 9, 8, 8, 8, 8, 14, 13, 12]
+#| tbl-cap: "From most trust (PC1) to least. Trust is the average of 5 standardised questions. Restrictive: share above 2 on the three questions of study 1. Changes side: share of redraws."
+s <- scores[order(scores$PC1), ]
+knitr::kable(data.frame(
+  s$country, sub(" trust", "", s$group), num(s$PC1), num(s$PC2), num(s$PC3),
+  num(s$average_trust), percent(s$restrictive_share), num(s$silhouette),
+  percent(s$changes_side, 1)),
+  col.names = c("Country", "Group", "PC1", "PC2", "PC3", "Trust", "Restrictive",
+                "Silhouette", "Changes side"),
+  align = "llrrrrrrr")
+```

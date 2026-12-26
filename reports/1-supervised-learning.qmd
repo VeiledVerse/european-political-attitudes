@@ -1,0 +1,181 @@
+---
+title: Who wants fewer immigrants?
+subtitle: "Study 1: predicting views on immigration in 30 European countries"
+author: Statistical Learning, University of Milan
+date: 2026-12-26
+---
+
+```{r}
+source("code/common.R")
+r <- jsonlite::read_json("reports/results.json", simplifyVector = TRUE)$people
+
+num   <- function(x, digits = 3) formatC(x, digits, format = "f")
+count <- function(x) format(x, big.mark = ",")
+range_of <- function(x, digits = 3) paste(num(x[1], digits), "to", num(x[2], digits))
+day <- function(x) sub("^0", "", format(as.Date(x), "%d %B %Y"))
+p_value <- function(p) if (p < 0.001) "below 0.001" else num(p, if (p < 0.01) 3 else 2)
+
+country   <- split(r$by_country, r$by_country$code)
+rate      <- function(code) percent(country[[code]]$weighted)
+education <- percent(r$by_education$population)
+leftright <- percent(r$by_leftright$population)
+model     <- split(r$models, r$models$model)
+matters   <- split(r$importance, r$importance$question)
+test      <- r$country_test
+effect    <- split(r$coefficients, r$coefficients$term)
+```
+
+## The question
+
+Some Europeans want many immigrants let in, some want none. This study asks two things. How well can a person's view be predicted from 21 of their survey answers? And how much of that comes from who they are, and how much from the country they live in?
+
+The short answer: a model that knows all 21 answers ranks a restrictive person above an open one `r percent(model[["Gradient boosting"]]$auc)` of the time. No answer matters more than the country.
+
+## The data
+
+The European Social Survey asks the same questions across Europe every two years. Round 11 has `r count(r$data$people)` people in `r r$data$countries` countries and `r r$data$columns` columns. The interviews ran from `r day(r$data$first_interview)` to `r day(r$data$last_interview)`, most of them face to face and `r count(r$data$by_video)` by video.
+
+**What is predicted.** Three questions ask how many immigrants the country should let in: people of the same ethnic group, people of a different one, and people from poorer countries outside Europe. The answers go from 1 (many) to 4 (none). I average the three. They move together closely enough for that (Cronbach's alpha `r num(r$data$alpha, 2)`). A person counts as *restrictive* when their average is above the median of `r r$data$median_score`, which means "allow some". Many people sit exactly there: `r percent(r$data$exactly_median)` answered "some" on average, and all of them count as open. "Open" therefore covers everyone from "some" to "many".
+
+**What predicts it.** Country, and 20 answers about the person: age, gender, education, work, money, religion, internet use, left-right position, interest in politics, view on income gaps and on the EU, trust in politicians, parliament and other people. The full list is in @tbl-effects.
+
+**Who is in the models.** The models need every answer, and `r count(r$data$complete)` people gave them all. `r percent(max(unlist(r$missing[names(r$missing) != "restrictive"])))` of people didn't place themselves from left to right, which costs the most. The loss is uneven (@fig-kept). The people who dropped out are also a little more restrictive: `r percent(r$data$restrictive_dropped)`, against `r percent(r$restrictive$complete)` of those who stayed.
+
+![Share of each country's people who answered every question the models use.](/figures/supervised-p4-answered-everything.png){#fig-kept width=66%}
+
+### Weights
+
+A survey never gets a perfect small copy of a country. Some people are easier to reach than others, and some say no more often. A weight says how many people an answer should stand for. Someone from a group the survey has too few of counts for more than 1, someone from a group it has too many of for less.
+
+The survey comes with two that matter here. One makes each country's sample look like that country, and I use it for every country's rate. The other also gives each country its share of Europe's people. Without it, Iceland counts nearly half as much as Spain, which has over 100 times its people. I use it for every statement about Europeans as a whole.
+
+Weights can move a number a lot. In Austria, `r percent(country$AT$unweighted)` of the people who answered are restrictive. Weighted, it's `r rate("AT")`: the survey reached too many older Austrians there, and too few young ones and graduates.
+
+The models themselves are trained without weights, on people as they come. Each is then scored both ways.
+
+## What people say
+
+**Countries are far apart.** In Sweden `r rate("SE")` are restrictive, in Hungary `r rate("HU")` (@fig-countries). Italy is in the middle, at `r rate("IT")`. Across all 30 countries, by population, it's `r percent(r$restrictive$population)`.
+
+![Share of people with a restrictive view, by country.](/figures/supervised-p1-country-rates.png){#fig-countries width=76%}
+
+**Education goes with openness, with one bump.** The share falls from `r education[1]` among people with the least schooling to `r education[7]` among those with a master's degree or more (@fig-education). It doesn't fall at every step: it's `r education[2]` after lower secondary school and `r education[3]` after an upper secondary school that doesn't lead to university.
+
+![Share of people with a restrictive view, by highest level of education.](/figures/supervised-p2-education-rates.png){#fig-education width=80%}
+
+**The right is more restrictive, and the far left more than the moderate left.** People at 0, the far left, are at `r leftright[1]`. The lowest share is `r percent(min(r$by_leftright$population))`, at `r r$by_leftright$answer[which.min(r$by_leftright$population)]`. It reaches `r percent(max(r$by_leftright$population))` at `r r$by_leftright$answer[which.max(r$by_leftright$population)]` (@fig-leftright).
+
+![Share of people with a restrictive view, from left to right.](/figures/supervised-p3-leftright-rates.png){#fig-leftright width=80%}
+
+## Four models
+
+I trained each model on `r count(r$data$train)` people and scored it on `r count(r$data$test)` it had never seen. The score is the area under the ROC curve, or AUC. Take one restrictive and one open person at random: the AUC is how often the model gives the restrictive one the higher chance. A coin flip gets 0.5.
+
+- **Logistic regression** adds up the effect of each answer. I fitted it with and without country.
+- **Linear discriminant analysis** also draws a straight line between the two groups, starting from the assumption that the answers are normally distributed. They aren't, and it does as well as logistic regression anyway.
+- **A random forest** averages 500 decision trees, each grown on a random part of the data.
+- **Gradient boosting** grows small trees one after another, each on the mistakes of those before it. Cross-validation inside the training set picked `r r$boosting_trees` trees.
+
+```{r}
+#| label: tbl-models
+#| tbl-cap: "Scores on people the models haven't seen. The interval is 95%. The last column counts each country by its population."
+r$models |>
+  transmute(Model = model, AUC = num(auc), Interval = paste(num(low), "to", num(high)),
+            Accuracy = percent(accuracy, 1), `AUC, by population` = num(auc_population)) |>
+  knitr::kable(align = "lrrrr")
+```
+
+Boosting scores best. Its lead over the forest is `r num(r$boosting_lead$gap)`, and a gap that small could be chance (p = `r p_value(r$boosting_lead$p)`). What both have over the straight-line models is that trees can bend and combine answers: age may matter differently in Finland and in Greece.
+
+**A second look at the score.** One split of the data can be lucky. I repeated the boosting model ten times, each time holding out a different tenth of the people. The average AUC is `r num(r$cross_validation$mean)`, with a 95% interval of about `r range_of(r$cross_validation$interval)`.
+
+## How much country adds
+
+Without country, logistic regression reaches `r num(model[["Logistic, without country"]]$auc)`. With it, `r num(model[["Logistic, with country"]]$auc)`. The gain is `r num(r$country_gain$gap)`, with a 95% interval of `r range_of(r$country_gain$interval)` (@fig-roc). With every country counted by its population, the same model goes from `r num(r$population_model$without_country)` to `r num(r$population_model$with_country)`.
+
+![The logistic model with and without country.](/figures/supervised-p5-roc-country.png){#fig-roc width=52%}
+
+No other answer adds as much (@fig-importance). I measured it three ways:
+
+- In the forest, shuffling the countries costs `r num(100 * matters$cntry$forest, 1)` points of accuracy. Shuffling the view on EU unification, which comes next, costs `r num(100 * matters$euftf$forest, 1)`.
+- In boosting, country does `r percent(matters$cntry$boosting)` of the work, and the view on the EU `r percent(matters$euftf$boosting)`. This measure flatters questions with many possible answers, and country has 30.
+- In logistic regression, leaving country out costs `r num(matters$cntry$left_out)` of AUC. Leaving out the view on the EU costs `r num(matters$euftf$left_out)`, left-right position `r num(matters$lrscale$left_out)`, and every other answer under `r num(max(r$importance$left_out[!r$importance$question %in% c("cntry", "euftf", "lrscale")]) + 0.0005)`. This one is scored on new people, so having many possible answers is no advantage.
+
+![How much each question matters, measured three ways.](/figures/supervised-p6-importance.png){#fig-importance}
+
+Country doesn't beat everything else put together. On the same test, country alone scores `r num(r$country_only)`, and the 20 personal answers without country score `r num(model[["Logistic, without country"]]$auc)`.
+
+## Country against three facts about you
+
+Is it better to know only someone's country, or their age, education and left-right position? I ran both through ten-fold cross-validation on `r count(test$people)` people. The answer depends on who counts how much (@fig-test).
+
+```{r}
+#| label: tbl-test
+#| tbl-cap: "AUC of country alone and of three personal facts. In the last column the three may bend and work differently together."
+who <- c(person = "Every person the same", country = "Every country the same",
+         population = "Every country by its population")
+bind_rows(lapply(names(who), function(k) {
+  data.frame(`Who counts how much` = who[[k]], `Country alone` = num(test[[k]]$country),
+             `The three facts` = num(test[[k]]$three),
+             `The three, curved` = num(test[[k]]$three_curved), check.names = FALSE)
+})) |>
+  knitr::kable(align = "lrrr")
+```
+
+When all people or all countries count the same, country wins. For Europeans as a whole it loses. The countries at the far ends, like Hungary, Cyprus and Sweden, are small, and most of the large ones sit near the middle. For a random European, knowing the country says less than for a random person in this survey.
+
+![Country alone against age, education and left-right position together.](/figures/supervised-p7-country-test.png){#fig-test width=92%}
+
+There's a second reason for care. If I draw the people again, 200 times, the same side stays ahead. If I draw the 30 *countries* again, it may not: the 95% interval for country's lead over the three curved facts, with every person counted the same, runs from `r range_of(test$person$gap_curved_other_countries)`. Thirty countries are few.
+
+## What goes with a restrictive view
+
+@tbl-effects shows the logistic model fitted to everyone with complete answers. The errors take into account how the survey drew people, in `r count(r$data$clusters)` clusters, many of them a single person: neighbours are alike, so they carry less information than the same number of strangers. The model also includes country, which the table leaves out.
+
+```{r}
+#| label: tbl-effects
+#| tbl-cap: "Change in the odds of a restrictive view for one step up in each answer, with everything else the same. Above 1 is more restrictive. In italics: could be chance (p above 0.05)."
+labels <- c(gndr2 = "Woman (against man)", agea = "Ten years older", eisced = "Education, one level of 7 up",
+            domicil = "Towards the countryside, one step of 5", hincfel = "Coping on income, one step of 4 harder",
+            pdwrk1 = "In paid work", uempla1 = "Unemployed", lrscale = "One step to the right, of 11",
+            polintr = "Interest in politics, one step of 4 lower",
+            gincdif = "Closing income gaps, one step of 5 more against",
+            trstplt = "Trust in politicians, one step of 11 up", trstprl = "Trust in parliament, one step of 11 up",
+            stfgov = "Satisfied with government, one step of 11 up",
+            euftf = "For more EU unification, one step of 11", ppltrst = "People can be trusted, one step of 11 up",
+            pplfair = "People are fair, one step of 11 up", rlgblg2 = "No religion",
+            rlgatnd = "Attends services, one step of 7 less often", brncntr2 = "Born in another country",
+            netusoft = "Internet use, one step of 5 more often")
+steps <- ifelse(names(labels) == "agea", 10, 1)
+rows <- r$coefficients[match(names(labels), r$coefficients$term), ]
+odds <- data.frame(Answer = unname(labels), Odds = num(exp(steps * rows$estimate), 2),
+                   Interval = paste(num(exp(steps * (rows$estimate - 1.96 * rows$error)), 2), "to",
+                                    num(exp(steps * (rows$estimate + 1.96 * rows$error)), 2)),
+                   strength = abs(rows$estimate / rows$error), chance = rows$p > 0.05)
+odds <- arrange(odds, desc(strength))
+odds$Answer <- ifelse(odds$chance, paste0("*", odds$Answer, "*"), odds$Answer)
+knitr::kable(odds[c("Answer", "Odds", "Interval")], align = "lrr", row.names = FALSE)
+```
+
+The clearest signals are values: the view on the EU and left-right position. Being unemployed makes no difference that can be told from chance. Money isn't absent, though. People who find it hard to live on their income are more restrictive.
+
+Three scales run backwards in the survey, so they're easy to misread. A high number means *little* interest in politics, *against* closing income gaps, and *rarely* at a religious service. Less interest and more opposition to closing the gaps both go with a restrictive view. How often people attend services makes no clear difference.
+
+## Asking it another way
+
+The survey also asks what immigrants do to the economy, to culture and to the country as a place to live. I repeated the boosting model with these three as the target, with `r count(r$second_target$people)` people split at the median. It scores `r num(r$second_target$auc)`, and country leads again, with `r percent(matters$cntry$second_target)` of the work, before the view on the EU with `r percent(matters$euftf$second_target)`. Then the order changes. Trust in other people (`r percent(matters$ppltrst$second_target)`) and in parliament (`r percent(matters$trstprl$second_target)`) come before left-right position (`r percent(matters$lrscale$second_target)`).
+
+## Limits
+
+- **Nothing here is a cause.** Country may stand for history, laws, the news, or who moved there and when. The models can't tell these apart. [Study 2](2-unsupervised-learning.pdf) tests one explanation, trust in institutions, and it doesn't hold.
+- **A quarter of the people are missing from the models**, and more in some countries than in others. The score for Ukraine rests on the `r percent(country$UA$kept)` who answered everything.
+- **"Restrictive" is a line I drew** at the median. Moving it would change every rate, and "some" is a large group right next to it.
+- **The test people come from the same 30 countries.** The scores say nothing about a country the models haven't seen.
+
+## Conclusion
+
+Who wants fewer immigrants can be predicted fairly well, and country is the single most useful thing to know. It isn't more useful than everything about the person together. Whether it beats a few basic facts depends on whether you mean the people in this survey or the people of Europe.
+
+## Source {.unnumbered}
+
+European Social Survey European Research Infrastructure (ESS ERIC). *ESS11 integrated file, edition 4.1.* The methods follow James, Witten, Hastie and Tibshirani, *An Introduction to Statistical Learning*. The code and every number are in this project, in `code/supervised.R` and `reports/results.json`.
