@@ -44,17 +44,13 @@ immigration <- c("imsmetn", "imdfetn", "imbgeco", "imwbcnt")
 # Here a high answer means less of what the name says, so the figures flip the sign.
 backwards <- c("imsmetn", "imdfetn", "polintr")
 
-# Study 1's predictors besides country, and the questions behind its outcome.
-predictors <- c("gndr", "agea", "eisced", "domicil", "hincfel", "pdwrk",
-                "uempla", "lrscale", "polintr", "gincdif", "trstplt", "trstprl",
-                "stfgov", "euftf", "ppltrst", "pplfair", "rlgblg", "rlgatnd",
-                "brncntr", "netusoft")
+# Study 1's predictors besides country.
+predictors <- setdiff(names(question_names), "cntry")
 # Step 6 asks what a country's trust explains. Comparing only people with equal
 # trust would take the answer away before asking, so it leaves these out.
 about_trust <- c("trstplt", "trstprl", "stfgov", "ppltrst", "pplfair")
 background <- c("gndr", "agea", "eisced", "domicil", "hincfel", "pdwrk",
                 "uempla", "brncntr")
-target_items <- c("imsmetn", "imdfetn", "impcntr")
 
 survey <- load_survey(unique(c(names(items), predictors, target_items)))
 
@@ -437,7 +433,7 @@ save_figure("unsupervised-p5-tree", height = 6, plot =
   scale_y_continuous(breaks = 1:30, labels = country_names[countries[ward$order]],
                      expand = expansion(add = 0.7)) +
   labs(title = "A second method finds almost the same split",
-       subtitle = paste("The further right 2 branches join, the more they differ. Not in its k-means group:",
+       subtitle = paste("The further right 2 branches join, the more they differ. The only difference from k-means:",
                         toString(country_names[countries[ward_high != high]])),
        x = "Distance at which branches join (Ward)", y = NULL, caption = SOURCE) +
   theme_study() + theme(panel.grid.major.y = element_blank(),

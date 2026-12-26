@@ -6,25 +6,11 @@ source("code/common.R")
 
 
 # ── STEP 1: The questions ─────────────────────────────────────────────────────
-# The 21 predictors, with the names the figures use. What their answers mean is
-# in common.R.
+# The 21 predictors are country and the 20 personal answers in common.R.
 
-question_names <- c(
-  cntry = "Country", gndr = "Gender", agea = "Age", eisced = "Education",
-  domicil = "City or countryside", hincfel = "Coping on income",
-  pdwrk = "In paid work", uempla = "Unemployed", lrscale = "Left-right position",
-  polintr = "Interest in politics", gincdif = "View on income gaps",
-  trstplt = "Trust in politicians", trstprl = "Trust in parliament",
-  stfgov = "Satisfied with government", euftf = "View on EU unification",
-  ppltrst = "People can be trusted", pplfair = "People are fair",
-  rlgblg = "Belongs to a religion", rlgatnd = "Attends services",
-  brncntr = "Born in the country", netusoft = "Internet use"
-)
 predictors <- names(question_names)
 personal   <- setdiff(predictors, "cntry")
 
-# How many immigrants to allow. High is restrictive.
-target_items <- c("imsmetn", "imdfetn", "impcntr")
 # What immigrants do to the country. High is friendly.
 second_items <- c("imbgeco", "imueclt", "imwbcnt")
 
@@ -436,7 +422,7 @@ p3 <- ggplot(by_leftright, aes(answer, population)) +
   geom_text(aes(label = percent(population)), vjust = -0.6, size = 3.4, colour = INK) +
   scale_x_continuous(breaks = 0:10, labels = c("0\nleft", 1:4, "5\ncentre", 6:9, "10\nright")) +
   scale_y_continuous(labels = percent, limits = c(0, 0.75), expand = from_zero(0)) +
-  labs(title = "The further right, the more restrictive",
+  labs(title = "The right is more restrictive, with a small rise at the far left",
        subtitle = "Share with a restrictive view, by where people put themselves from left to right",
        x = NULL, y = NULL, caption = paste0(SOURCE, ". Weighted by population.")) +
   theme_study() + no_vertical

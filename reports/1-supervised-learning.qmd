@@ -45,7 +45,7 @@ The European Social Survey asks the same questions across Europe every two years
 
 ### Weights
 
-A survey never gets a perfect small copy of a country. Some people are easier to reach than others, and some say no more often. A weight says how many people an answer should stand for. Someone from a group the survey has too few of counts for more than 1, someone from a group it has too many of for less.
+A survey never gets a perfect small copy of a country. Some people are easier to reach than others, and some refuse more often. A weight says how many people an answer should stand for. If the survey has too few people from a group, each of them counts for more than 1. If it has too many, each counts for less.
 
 The survey comes with two that matter here. One makes each country's sample look like that country, and I use it for every country's rate. The other also gives each country its share of Europe's people. Without it, Iceland counts nearly half as much as Spain, which has over 100 times its people. I use it for every statement about Europeans as a whole, by which I mean the people of these 30 countries, Israel included.
 
@@ -72,7 +72,7 @@ The models in @tbl-models are trained without weights, on people as they come. E
 I trained each model on `r count(r$data$train)` people and scored it on `r count(r$data$test)` it had never seen. The score is the area under the ROC curve, or AUC. Take one restrictive and one open person at random: the AUC is how often the model gives the restrictive one the higher chance. A coin flip gets 0.5.
 
 - **Logistic regression** adds up the effect of each answer. I fitted it with and without country.
-- **Linear discriminant analysis** also draws a straight line between the two groups, starting from the assumption that the answers are normally distributed. They aren't, and it does as well as logistic regression anyway.
+- **Linear discriminant analysis** also adds up the answers, but assumes they are normally distributed. They aren't, and it does as well as logistic regression anyway.
 - **A random forest** averages 500 decision trees, each grown on a random part of the data.
 - **Gradient boosting** grows small trees one after another, each on the mistakes of those before it. Cross-validation inside the training set picked `r r$boosting_trees` trees out of at most 1,000. More trees than that change the score by less than 0.001.
 
@@ -85,7 +85,7 @@ r$models |>
   knitr::kable(align = "lrrrr")
 ```
 
-Boosting scores best. Its lead over the forest is `r num(r$boosting_lead$gap)`, and a gap that small could be chance (p = `r p_value(r$boosting_lead$p)`). What both have over the straight-line models is that trees can bend and combine answers: age may matter differently in Finland and in Greece.
+Boosting scores best. Its lead over the forest is `r num(r$boosting_lead$gap)`, and a gap that small could be chance (p = `r p_value(r$boosting_lead$p)`). Both have an advantage over the first two: trees can follow curves and combine answers. Age may matter differently in Finland and in Greece.
 
 **A second look at the score.** One split of the data can be lucky. I repeated the boosting model ten times, each time holding out a different tenth of the people. The average AUC is `r num(r$cross_validation$mean)`, with a 95% interval of about `r range_of(r$cross_validation$interval)`.
 
@@ -98,7 +98,7 @@ Without country, logistic regression reaches `r num(model[["Logistic, without co
 No other answer adds as much (@fig-importance). I measured it three ways:
 
 - In the forest, shuffling the countries costs `r num(100 * matters$cntry$forest, 1)` points of accuracy. Shuffling the view on EU unification, which comes next, costs `r num(100 * matters$euftf$forest, 1)`.
-- In boosting, country does `r percent(matters$cntry$boosting)` of the work, and the view on the EU `r percent(matters$euftf$boosting)`. This measure flatters questions with many possible answers, and country has 30.
+- In boosting, country does `r percent(matters$cntry$boosting)` of the work (its share of the improvement the trees make), and the view on the EU `r percent(matters$euftf$boosting)`. This measure flatters questions with many possible answers, and country has 30.
 - In logistic regression, leaving country out costs `r num(matters$cntry$left_out)` of AUC. Leaving out the view on the EU costs `r num(matters$euftf$left_out)`, left-right position `r num(matters$lrscale$left_out)`, and every other answer under `r num(max(r$importance$left_out[!r$importance$question %in% c("cntry", "euftf", "lrscale")]) + 0.0005)`. This one is scored on new people, so having many possible answers is no advantage.
 
 ![How much each question matters, measured three ways.](/figures/supervised-p6-importance.png){#fig-importance}
@@ -165,17 +165,48 @@ Three scales run backwards in the survey, so they're easy to misread. A high num
 
 The survey also asks what immigrants do to the economy, to culture and to the country as a place to live. I repeated the boosting model with these three as the target, with `r count(r$second_target$people)` people split at the median. It scores `r num(r$second_target$auc)`, and country leads again, with `r percent(matters$cntry$second_target)` of the work, before the view on the EU with `r percent(matters$euftf$second_target)`. Then the order changes. Trust in other people (`r percent(matters$ppltrst$second_target)`) and in parliament (`r percent(matters$trstprl$second_target)`) come before left-right position (`r percent(matters$lrscale$second_target)`).
 
+## A country it hasn't seen
+
+```{r}
+#| include: false
+abroad  <- jsonlite::read_json("reports/results.json", simplifyVector = TRUE)$transfer
+at      <- function(n, model) abroad$curve[abroad$curve$interviews == n, model]
+sk_seen <- function(n) percent(abroad$slovakia$seen$share[abroad$slovakia$seen$interviews == n])
+place   <- split(abroad$by_country, abroad$by_country$code)
+listed  <- function(x) paste(paste(head(x, -1), collapse = ", "), "and", tail(x, 1))
+quick   <- with(abroad$by_country, country[order(break_even)][seq_len(sum(break_even <= 100))])
+fixed   <- function(code, answer) num(abroad$corrected[abroad$corrected$code == code, answer])
+```
+
+All scores so far are for people from countries the models know. What if a country is new? I train the logistic model on 29 countries, about `r count(round(abroad$elsewhere, -3))` people, and use it in the 30th. I call this the imported model. Against it I set a local model, which learns only from a few interviews in that country. A penalty (ridge regression) keeps its weights small, because a few interviews can't settle 20 answers. Both have to rank the same people there, and neither has seen them. I do this for every country, with `r abroad$draws` random draws of interviews each.
+
+**`r count(round(abroad$elsewhere, -3))` interviews from elsewhere can lose to 100 local ones.** In `r abroad$caught_up$by_100` of the 30 countries, 100 local interviews or fewer are enough to match the imported model: `r listed(quick)`. In `r abroad$caught_up$not_by_300`, not even 300 are. The United Kingdom is one: the imported model scores `r num(place$GB$imported)`, and so does one trained on all the British answers. A few countries sit close to 100 or 300. With other random draws, the first number could be `r paste(abroad$caught_up$by_100_range, collapse = " to ")` and the second `r paste(abroad$caught_up$not_by_300_range, collapse = " to ")`.
+
+Averaged over the countries, the two scores meet at `r round(abroad$break_even)` local interviews (@fig-local). That isn't the typical country, since only `r abroad$caught_up$by_200` have caught up by 200. With another set of 30 countries the average could be `r round(abroad$break_even_interval[1])`, or more than the 300 I could test. From 100 interviews on, using both beats either: the imported model, corrected with 100 local interviews, reaches `r num(at(100, "both"))` on average.
+
+![Scores averaged over the 30 countries.](/figures/transfer-p1-local-interviews.png){#fig-local width=80%}
+
+**It fails where an answer means something else.** Both models add up the same 20 answers, so they can only rank people differently by weighing the answers differently. In Austria, being on the right is a strong sign of a restrictive view (@fig-clue). In Slovakia it's the other way round: `r percent(abroad$slovakia$left)` of people on the left (0 to 3) are restrictive, and `r percent(abroad$slovakia$right)` of those on the right (8 to 10). Latvia and Lithuania lean that way too. The other countries together teach a model the opposite.
+
+How much does that one answer matter? I took the imported model and changed only its weight for left-right position to the Slovak one. The score in Slovakia went from `r num(place$SK$imported)` to `r fixed("SK", "lrscale")`, where a model trained on Slovaks gets `r num(place$SK$own)`. It doesn't take many people to see it either: `r sk_seen(50)` of 1,000 draws of 50 Slovak interviews already show the left as more restrictive. In other countries it's another answer: the EU in Greece (`r num(place$GR$imported)` to `r fixed("GR", "euftf")`), religion in Bulgaria (`r num(place$BG$imported)` to `r fixed("BG", "rlgblg")`), age in Estonia (`r num(place$EE$imported)` to `r fixed("EE", "agea")`). Why Slovakia is reversed, the survey can't say. "Left" may mean something else there.
+
+![What left-right position alone says about someone's view, by country.](/figures/transfer-p2-left-right.png){#fig-clue width=58%}
+
+**Two checks.** I dealt the same people at random into 30 made-up countries. There, 300 local interviews don't catch up (`r num(abroad$placebo$local_at_300)` against `r num(abroad$placebo$imported)`). So a few local interviews only win because countries differ. And boosting, the best model above, travels hardly better than logistic regression (`r num(abroad$boosted)` against `r num(abroad$imported)`).
+
+Ranking people is the easier part. On *how many* are restrictive, the imported model is off by `r round(100 * abroad$rate_error)` points on average. Guessing the average of the other countries is off by `r round(100 * abroad$rate_error_of_average)`. For Sweden the model says `r percent(place$SE$predicted_rate)`, and it's `r percent(place$SE$rate)`.
+
 ## Limits
 
 - **Nothing here is a cause.** Country may stand for history, laws, the news, or who moved there and when. The models can't tell these apart. [Study 2](2-unsupervised-learning.pdf) tests one explanation, trust in institutions, and it covers about a seventh.
 - **A quarter of the people are missing from the models**, and more in some countries than in others. The score for Ukraine rests on the `r percent(country$UA$kept)` who answered everything.
 - **"Restrictive" is a line I drew** at the median. Halfway between "some" and "a few", Sweden would be at `r percent(r$higher_line$sweden)` and Hungary at `r percent(r$higher_line$hungary)`. The order of the countries stays nearly the same (rank correlation `r num(r$higher_line$rank_correlation, 2)`).
-- **The test people come from the same 30 countries.** The scores say nothing about a country the models haven't seen.
+- **The numbers of interviews are for this survey.** They hold for these questions, for people picked at random by a careful survey, and for interviews with every answer. Only three in four are complete. A quick local poll would probably need more.
 
 ## Conclusion
 
-Who wants fewer immigrants can be predicted fairly well, and country adds more to the prediction than any other answer. It isn't more useful than everything about the person together. Whether it beats a few basic facts depends on whether you mean the people in this survey or the people of Europe.
+Who wants fewer immigrants can be predicted fairly well, and country adds more to the prediction than any other answer. It isn't more useful than everything about the person together. Whether it beats a few basic facts depends on whether you mean the people in this survey or the people of Europe. And in about half of the 30 countries, a model trained elsewhere does about as well as the country's own. Where an answer means something else, 100 local interviews can match it.
 
 ## Source {.unnumbered}
 
-European Social Survey European Research Infrastructure (ESS ERIC). *ESS11 integrated file, edition 4.1.* The methods follow James, Witten, Hastie and Tibshirani, *An Introduction to Statistical Learning*. The code and every number are in this project, in `code/supervised.R` and `reports/results.json`.
+European Social Survey European Research Infrastructure (ESS ERIC). *ESS11 integrated file, edition 4.1.* The methods follow James, Witten, Hastie and Tibshirani, *An Introduction to Statistical Learning*. The code and every number are in this project, in `code/supervised.R`, `code/transfer.R` and `reports/results.json`.

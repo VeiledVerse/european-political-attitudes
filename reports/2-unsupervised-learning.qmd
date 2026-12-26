@@ -36,11 +36,11 @@ nth <- function(n) paste0(n, if (n %in% 11:13) "th" else
 
 # The question
 
-Study 1 found that people who are alike on 20 other answers still differ by country in whether they want fewer immigrants. This study moves from people to countries and asks three things:
+Study 1 found that people who are alike on 20 other answers still differ by country in whether they want fewer immigrants. I call that the country effect. This study moves on to countries and asks:
 
 1. Along which lines do `r r$countries` countries differ in their political attitudes?
 2. Do they fall into groups?
-3. Is the country effect of study 1 the main line of difference found here?
+3. Does the main line of difference explain the country effect?
 
 In short: one axis, trust in institutions and satisfaction with how things work, holds `r num(r$variance_percent[1], 1)`% of the differences between countries. A split in 2 groups can be repeated, finer ones can't, and even the 2 groups look like a cut through a continuous line. A country's trust explains some of the country effect, but not most of it.
 
@@ -86,7 +86,7 @@ The first axis holds `r num(r$variance_percent[1], 1)`%, the second `r num(r$var
 
 I look for groups with k-means on the first 3 axes, for 2 to 6 groups. K-means starts from random centres and can stop at a poor answer, so I start it 100 times and keep the best. To choose the number of groups I use the silhouette: how much closer a country is to its own group than to the next one. It's 1 for a perfect fit, 0 for a country halfway, and below 0 for one that would fit better elsewhere.
 
-K-means always returns as many groups as it's asked for, so I test them in three ways. I draw the people of each country again, with replacement, `r big(r$redraws)` times, and repeat everything from the averages on. I do the same with whole sampling units, because the people aren't independent draws: in `r r$countries_with_clusters` of the 30 countries several of them share a sampling unit, often a place, and people from the same place tend to be alike. And I leave out one country at a time.
+K-means always returns as many groups as it's asked for, so I test them in three ways. I draw the people of each country again, with replacement, `r big(r$redraws)` times, and repeat everything from the averages on. I do the same with whole clusters, people who were drawn together, often in one place. In `r r$countries_with_clusters` of the 30 countries several people share a cluster, and people from the same place tend to be alike. And I leave out one country at a time.
 
 ```{r}
 #| label: tbl-groups
@@ -120,7 +120,7 @@ The higher-trust group has `r length(r$higher_trust_group)` countries: `r and(su
 
 Study 1 and this one seem to fit together: country matters for views on immigration, and countries differ most in trust. The country effect could be trust under another name. I tested that. Trust is part of it, and most of it is something else.
 
-The test is a multilevel logistic regression on the `r big(r$bridge$people)` people who answered every question it needs. It predicts whether someone is restrictive (above 2, on average, on three questions that go from 1, allow many, to 4, allow none) from `r r$bridge$alike_on` of the 20 personal answers in study 1, and gives each country its own level. The 5 I leave out are about trust and satisfaction with the government: comparing only people with equal trust would take the answer away before I ask. Those levels hold `r percent(r$bridge$between_country_share)` of the variation the predictors leave, on the log-odds scale. Then I add one fact about each country, its trust. As far as trust is the reason countries differ, the differences between the levels shrink.
+The test is a multilevel logistic regression on the `r big(r$bridge$people)` people who answered every question it needs. It predicts whether someone is restrictive (above 2, on average, on three questions that go from 1, allow many, to 4, allow none) from `r r$bridge$alike_on` of the 20 personal answers in study 1, and gives each country its own level. The 5 I leave out are about trust and satisfaction with the government: comparing only people with equal trust would take the answer away before I ask. Those levels hold `r percent(r$bridge$between_country_share)` of the variation the predictors leave, on the log-odds scale. Then I add one fact about each country, its trust. If trust is why countries differ, adding it shrinks the differences between those levels.
 
 ```{r}
 #| label: tbl-bridge

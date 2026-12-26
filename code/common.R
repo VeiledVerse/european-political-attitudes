@@ -60,6 +60,23 @@ valid_range <- list(
   sclmeet  = c(1, 7)     # meets people: 1 never, 7 every day
 )
 
+# Country and 20 answers about the person, which study 1 predicts from, with the
+# names the figures use.
+question_names <- c(
+  cntry = "Country", gndr = "Gender", agea = "Age", eisced = "Education",
+  domicil = "City or countryside", hincfel = "Coping on income",
+  pdwrk = "In paid work", uempla = "Unemployed", lrscale = "Left-right position",
+  polintr = "Interest in politics", gincdif = "View on income gaps",
+  trstplt = "Trust in politicians", trstprl = "Trust in parliament",
+  stfgov = "Satisfied with government", euftf = "View on EU unification",
+  ppltrst = "People can be trusted", pplfair = "People are fair",
+  rlgblg = "Belongs to a religion", rlgatnd = "Attends services",
+  brncntr = "Born in the country", netusoft = "Internet use"
+)
+
+# What study 1 predicts: how many immigrants to allow. High is restrictive.
+target_items <- c("imsmetn", "imdfetn", "impcntr")
+
 design_columns <- c(
   "cntry",
   "pspwght",   # makes a sample look like its country: for one country's rate
