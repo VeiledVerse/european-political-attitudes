@@ -321,6 +321,14 @@ fold_auc <- sapply(names(folds), function(k) {
 # as wide and says how lucky one split can be.
 fold_error <- sd(fold_auc) / sqrt(10)
 
+# The same predictions, scored one country at a time. Across countries, knowing
+# the country does part of the work. Between two people of one country it can't.
+held_out_score <- numeric(nrow(complete))
+for (k in names(folds)) held_out_score[folds[[k]]] <- done[[k]][, trees]
+inside_country <- sapply(split(seq_len(nrow(complete)), complete$cntry), function(i) {
+  auc(complete$restrictive[i], held_out_score[i])
+})
+
 on_test <- function(questions, weight = NULL) {
   w <- function(d) if (is.null(weight)) rep(1, nrow(d)) else d[[weight]]
   auc(test$restrictive, predict(logistic(questions, train, w(train)), test), w(test))
@@ -369,7 +377,8 @@ save_results("people", list(
   country_only = on_test("cntry"),
   cross_validation = list(mean = mean(fold_auc), sd = sd(fold_auc),
                           interval = mean(fold_auc) + qt(c(0.025, 0.975), 9) * fold_error,
-                          folds = unname(fold_auc)),
+                          folds = unname(fold_auc),
+                          inside_one_country = mean(inside_country)),
   importance = importance,
   country_test = c(list(people = nrow(contest)),
                    setNames(done[paste0("test_", names(contest_weights))], names(contest_weights))),

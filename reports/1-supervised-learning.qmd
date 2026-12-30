@@ -1,6 +1,6 @@
 ---
 title: Who wants fewer immigrants?
-subtitle: "Study 1: predicting views on immigration in 30 European countries"
+subtitle: "Study 1: predicting views on immigration in 30 countries"
 author: Statistical Learning, University of Milan
 date: 2026-12-26
 ---
@@ -180,13 +180,15 @@ fixed   <- function(code, answer) num(abroad$corrected[abroad$corrected$code == 
 
 All scores so far are for people from countries the models know. What if a country is new? I train the logistic model on 29 countries, about `r count(round(abroad$elsewhere, -3))` people, and use it in the 30th. I call this the imported model. Against it I set a local model, which learns only from a few interviews in that country. A penalty (ridge regression) keeps its weights small, because a few interviews can't settle 20 answers. Both have to rank the same people there, and neither has seen them. I do this for every country, with `r abroad$draws` random draws of interviews each.
 
+These scores are lower than the ones above because they compare people from the same country, which is harder. Inside one country, the boosting model that scored `r num(model[["Gradient boosting"]]$auc)` gets `r num(r$cross_validation$inside_one_country)` on average.
+
 **`r count(round(abroad$elsewhere, -3))` interviews from elsewhere can lose to 100 local ones.** In `r abroad$caught_up$by_100` of the 30 countries, 100 local interviews or fewer are enough to match the imported model: `r listed(quick)`. In `r abroad$caught_up$not_by_300`, not even 300 are. The United Kingdom is one: the imported model scores `r num(place$GB$imported)`, and so does one trained on all the British answers. A few countries sit close to 100 or 300. With other random draws, the first number could be `r paste(abroad$caught_up$by_100_range, collapse = " to ")` and the second `r paste(abroad$caught_up$not_by_300_range, collapse = " to ")`.
 
 Averaged over the countries, the two scores meet at `r round(abroad$break_even)` local interviews (@fig-local). That isn't the typical country, since only `r abroad$caught_up$by_200` have caught up by 200. With another set of 30 countries the average could be `r round(abroad$break_even_interval[1])`, or more than the 300 I could test. From 100 interviews on, using both beats either: the imported model, corrected with 100 local interviews, reaches `r num(at(100, "both"))` on average.
 
 ![Scores averaged over the 30 countries.](/figures/transfer-p1-local-interviews.png){#fig-local width=80%}
 
-**It fails where an answer means something else.** Both models add up the same 20 answers, so they can only rank people differently by weighing the answers differently. In Austria, being on the right is a strong sign of a restrictive view (@fig-clue). In Slovakia it's the other way round: `r percent(abroad$slovakia$left)` of people on the left (0 to 3) are restrictive, and `r percent(abroad$slovakia$right)` of those on the right (8 to 10). Latvia and Lithuania lean that way too. The other countries together teach a model the opposite.
+**It fails where an answer points the other way, or matters more or less.** Both models add up the same 20 answers, so they can only rank people differently by weighing the answers differently. In Austria, being on the right is a strong sign of a restrictive view (@fig-clue). In Slovakia it's the other way round: `r percent(abroad$slovakia$left)` of people on the left (0 to 3) are restrictive, and `r percent(abroad$slovakia$right)` of those on the right (8 to 10). Latvia and Lithuania lean that way too. The other countries together teach a model the opposite.
 
 How much does that one answer matter? I took the imported model and changed only its weight for left-right position to the Slovak one. The score in Slovakia went from `r num(place$SK$imported)` to `r fixed("SK", "lrscale")`, where a model trained on Slovaks gets `r num(place$SK$own)`. It doesn't take many people to see it either: `r sk_seen(50)` of 1,000 draws of 50 Slovak interviews already show the left as more restrictive. In other countries it's another answer: the EU in Greece (`r num(place$GR$imported)` to `r fixed("GR", "euftf")`), religion in Bulgaria (`r num(place$BG$imported)` to `r fixed("BG", "rlgblg")`), age in Estonia (`r num(place$EE$imported)` to `r fixed("EE", "agea")`). Why Slovakia is reversed, the survey can't say. "Left" may mean something else there.
 
@@ -205,7 +207,7 @@ Ranking people is the easier part. On *how many* are restrictive, the imported m
 
 ## Conclusion
 
-Who wants fewer immigrants can be predicted fairly well, and country adds more to the prediction than any other answer. It isn't more useful than everything about the person together. Whether it beats a few basic facts depends on whether you mean the people in this survey or the people of Europe. And in about half of the 30 countries, a model trained elsewhere does about as well as the country's own. Where an answer means something else, 100 local interviews can match it.
+Who wants fewer immigrants can be predicted fairly well, and country adds more to the prediction than any other answer. It isn't more useful than everything about the person together. Whether it beats a few basic facts depends on whether you mean the people in this survey or the people of Europe. And in about half of the 30 countries, a model trained elsewhere does about as well as the country's own. Where an answer points the other way, or matters more or less, 100 local interviews can match it.
 
 ## Source {.unnumbered}
 
