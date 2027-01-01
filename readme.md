@@ -6,6 +6,8 @@ I read the answers of 50,116 people in 30 countries twice: once to predict who w
 
 There are two reports, on [the people](reports/1-supervised-learning.pdf) and on [the countries](reports/2-unsupervised-learning.pdf), and the [slides](reports/statistical-learning-presentation.pdf). I made the first version for Silvia Salini's statistical learning course at the University of Milan.
 
+The answers come from the European Social Survey: ESS ERIC, [ESS11 integrated file, edition 4.1](https://doi.org/10.21338/ess11e04_1). Anyone can download them for free from their [data portal](https://ess.sikt.no/en/). The files in `data/` are theirs: the answers are under [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/), the codebook under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
+
 ## Run it
 
 With R 4.6.2:
